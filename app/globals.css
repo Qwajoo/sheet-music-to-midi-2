@@ -43,3 +43,6 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* Header/footer share the kit content edge with page sections */
+.ss-shell { box-sizing: border-box; inline-size: min(var(--ss-feature, 1200px), 100% - 2 * var(--ss-gutter, 16px)); margin-inline: auto; }

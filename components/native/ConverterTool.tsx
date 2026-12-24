@@ -305,9 +305,9 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
     }
   }, [exportFile, pages, t]);
 
-  const fileInput = (onFile: (f: File) => void, accept: string, id: string) => (
+  const fileInput = (onFile: (f: File) => void, accept: string, id: string, toolInput?: string) => (
     <Dropzone
-      file={<input id={id} type="file" accept={accept} className="ss-native-file"
+      file={<input id={id} type="file" accept={accept} data-tool-input={toolInput} className="ss-native-file"
         onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); }} />}
       choose={t.chooseFile}
     >
@@ -333,9 +333,10 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
     </div>
   );
 
-  const playRow = (notes: PitchedNote[], extra?: React.ReactNode) => (
+  const playRow = (notes: PitchedNote[], extra?: React.ReactNode, action?: string) => (
     <div className="smt-playrow">
       <button type="button" className="ss-primary smt-play" aria-label={playing ? t.pause : t.playLabel}
+        data-jtbd-action={action}
         onClick={() => toggle(notes, t.playLabel)}>
         {playing ? t.pause : t.play}
       </button>
@@ -366,7 +367,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
           error={preview.phase === "error" ? preview.code : undefined}
           input={
             <>
-              {fileInput((f) => runPreview(f), "application/pdf,image/png,image/jpeg", "preview-file")}
+              {fileInput((f) => runPreview(f), "application/pdf,image/png,image/jpeg", "preview-file", "score")}
               {fileName(preview.phase !== "empty" && preview.phase !== "working" ? preview.file : null)}
               {preview.phase === "working" ? stageLine(preview.stage) : null}
               {preview.phase === "empty" ? (
@@ -427,7 +428,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
                 </div>
               ) : (
                 <>
-                  {fileInput((f) => { setExportFile(f); setExportState({ phase: "idle" }); }, "application/pdf,image/png,image/jpeg", "export-file")}
+                  {fileInput((f) => { setExportFile(f); setExportState({ phase: "idle" }); }, "application/pdf,image/png,image/jpeg", "export-file", undefined)}
                   {fileName(exportFile)}
                   <Fields columns={2}>
                     <Field label={t.exportPick} htmlFor="pages-from">
@@ -481,8 +482,8 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
       </div>
 
       {/* 3 · ABC playback */}
-      <div data-capability="notation-file-playback" data-state={abcRead.phase === "working" ? "working" : abcRead.phase === "done" || abc.notes.length ? "success" : "idle"} hidden={tab !== "abc"} id="panel-abc" role="tabpanel" aria-labelledby="tab-abc">
-        <ToolFrame id="tool-abc" label={t.tabAbcTitle} state="idle"
+      <div data-capability="notation-file-playback" data-operation="tool-spec" data-state={abcRead.phase === "working" ? "working" : abcRead.phase === "done" || abc.notes.length ? "success" : "idle"} hidden={tab !== "abc"} id="panel-abc" role="tabpanel" aria-labelledby="tab-abc">
+        <ToolFrame id="tool-abc" label={t.tabAbcTitle} state={abcRead.phase === "working" ? "working" : abcRead.phase === "error" ? "error" : abcRead.phase === "done" || abc.notes.length ? "success" : "idle"}
           input={
             <>
               <Field label={t.abcLabel} htmlFor="abc-text">
@@ -490,7 +491,12 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
                   onChange={(e) => setAbcText(e.target.value)} />
               </Field>
               <p className="smt-hint">{t.abcHint}</p>
-              {playRow(abc.notes)}
+              <label className="ss-file ss-secondary" htmlFor="abc-file">
+                {t.abcFileLabel}
+                <input id="abc-file" type="file" accept="image/png,image/jpeg" data-tool-input="musicfile" className="ss-native-file"
+                  onChange={(e) => { const f = e.target.files?.[0]; if (f) runAbcFile(f); }} />
+              </label>
+              {playRow(abc.notes, undefined, "play-abc-file")}
               <p className="smt-result-head">
                 <strong>{formatMessage(t.abcNotesFound, { count: abc.notes.length })}</strong>
                 {abc.notes.length ? (
@@ -513,11 +519,6 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
                   <p>{abcRead.message}</p>
                 </div>
               )}
-              <label className="ss-file ss-secondary" htmlFor="abc-file">
-                {t.abcFileLabel}
-                <input id="abc-file" type="file" accept="image/png,image/jpeg" className="ss-native-file"
-                  onChange={(e) => { const f = e.target.files?.[0]; if (f) runAbcFile(f); }} />
-              </label>
             </div>
           )}
         />

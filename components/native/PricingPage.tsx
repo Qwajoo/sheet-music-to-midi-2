@@ -32,17 +32,9 @@ export default function PricingPage() {
               featured={pack.featured}
               features={[`${pack.pages} of sheet music converted to MIDI`, "Multi-page PDF and photo input", "MIDI download plus on-page preview", "Credits never expire"]}
               action={
-                <a
-                  href={checkoutHref(pack.id)}
-                  data-shipsite-checkout
-                  data-product={pack.id}
-                  data-shipsite-cta
-                  data-shipsite-moment="page"
-                  data-shipsite-offer={pack.id}
-                  className="ss-button ss-primary"
-                >
-                  Buy {pack.name} — {pack.price}
-                </a>
+                <button type="button" className="ss-button ss-primary" disabled title="Checkout opens shortly">
+                  Coming soon — {pack.price}
+                </button>
               }
             />
           ))}

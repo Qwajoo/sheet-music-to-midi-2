@@ -1,39 +1,40 @@
+"use client";
 import Link from "next/link";
-import { AccountArea } from "@/components/AccountArea";
+import { usePathname } from "next/navigation";
 import { SiteEvents } from "@/components/SiteEvents";
-import { uiStringsFor } from "@/lib/ui-strings";
+import type { SiteConfig } from "@/lib/content";
 import config from "@/lib/site-config.json";
-
-const t = uiStringsFor((config as { language?: string }).language ?? "en");
 
 type NavLink = { label: string; href: string };
 type NavGroup = { label: string; items: NavLink[] };
 type FooterGroup = { title: string; links: NavLink[] };
 
-const nav = (config as { nav: NavLink[] }).nav;
 const navGroups = (config as { navGroups: NavGroup[] }).navGroups;
-const footerGroups = (config as { footerGroups: FooterGroup[] }).footerGroups;
 const brand = (config as { brandName?: string }).brandName ?? "Sheet Music to MIDI";
-const brandLogo = (config as { brandLogo?: string }).brandLogo ?? "/brand/logo.svg";
+const brandLogo = (config as { brandLogo?: string }).brandLogo;
 
 function ariaCurrent(href: string, path?: string) {
   if (!path) return undefined;
   return path === href || (href !== "/" && path.startsWith(href)) ? "page" : undefined;
 }
 
-export function SiteHeader({ path }: { path?: string }) {
+export function SiteHeader({ config: siteConfig = config as unknown as SiteConfig, currentPath }: { config?: SiteConfig; currentPath?: string } = {}) {
+  const path = usePathname();
+  const nav: NavLink[] = siteConfig.nav ?? [];
   return (
     <header className="site-header">
       <SiteEvents />
       <div className="ss-shell header-row">
         <Link href="/" className="brand" aria-label={`${brand} — home`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={brandLogo} width={30} height={30} alt="" />
+          {brandLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={brandLogo} width={30} height={30} alt="" className="brand-logo" />
+          ) : null}
           <span className="brand-name">{brand}</span>
         </Link>
         <nav className="site-nav" aria-label="Main">
           {nav.map((l) => (
-            <Link key={l.href} href={l.href} className="nav-link" aria-current={ariaCurrent(l.href, path)}>
+            <Link key={l.href} href={l.href} className="nav-link" aria-current={ariaCurrent(l.href, path ?? currentPath)}>
               {l.label}
             </Link>
           ))}
@@ -42,7 +43,7 @@ export function SiteHeader({ path }: { path?: string }) {
               <summary>{g.label}</summary>
               <div className="nav-pop">
                 {g.items.map((l) => (
-                  <Link key={l.href} href={l.href} className="nav-link" aria-current={ariaCurrent(l.href, path)}>
+                  <Link key={l.href} href={l.href} className="nav-link" aria-current={ariaCurrent(l.href, path ?? currentPath)}>
                     {l.label}
                   </Link>
                 ))}
@@ -51,27 +52,22 @@ export function SiteHeader({ path }: { path?: string }) {
           ))}
         </nav>
         <details className="nav-phone">
-          <summary aria-label="Menu">{t.menuOpen}</summary>
+          <summary aria-label="Menu">{/* label from the site's own strings */}Menu</summary>
           <div className="nav-phone-panel">
             {nav.concat(navGroups.flatMap((g) => g.items)).map((l) => (
-              <Link key={l.href} href={l.href} className="nav-link" aria-current={ariaCurrent(l.href, path)}>
+              <Link key={l.href} href={l.href} className="nav-link" aria-current={ariaCurrent(l.href, path ?? currentPath)}>
                 {l.label}
               </Link>
             ))}
           </div>
         </details>
-        <div className="site-account">
-          <AccountArea />
-        </div>
-      </div>
-      <div className="site-account site-account-phone">
-        <AccountArea layout="list" />
       </div>
     </header>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ config: siteConfig = config as unknown as SiteConfig }: { config?: SiteConfig } = {}) {
+  const footerGroups = siteConfig.footerGroups ?? [];
   return (
     <footer className="site-footer">
       <div className="ss-shell footer-grid">
