@@ -1,0 +1,33 @@
+{
+  "title": "Terms of Service | Sheet Music to MIDI",
+  "description": "The terms for using Sheet Music to MIDI: free previews on your device, one-time page credit purchases, credits that never expire, and pages that fail credited back.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover the free preview tool and the paid page credits on this site. The site is an independent service run by its owner; it is not affiliated with any music publisher, notation software maker or scanning app named on these pages.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "What the service does",
+      "body": "The free preview reads the first page or first 12 measures of a score in your browser. Full conversion sends each paid page to the site's server, where a cloud recognition model reads it and returns MIDI (.mid) and MusicXML files. Recognition is automated: accuracy depends on the quality and layout of the input, and the preview exists so you can check a result before paying for the rest."
+    },
+    {
+      "id": "purchases",
+      "title": "Purchases and credits",
+      "body": "Page credits are sold as one-time packs, not subscriptions. Credits never expire, and a page that fails to convert is credited back automatically. Buying credits does not create an ongoing billing relationship. Full terms of refunds are on the [refund policy page](/refund/)."
+    },
+    {
+      "id": "liability",
+      "title": "Use at your own judgment",
+      "body": "Converted output is a starting point for editing, not a certified edition. Check the result against the original before performing, publishing or teaching from it. The service is provided as is, without warranties beyond what these pages state."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    }
+  }
+}

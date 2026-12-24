@@ -1,0 +1,274 @@
+{
+  "title": "Sheet Music to MIDI – Free Online Converter",
+  "description": "Convert sheet music to MIDI free: a page is read in your browser, played back on a piano, then exported to .mid and MusicXML. Full scores from $2.99 once.",
+  "h1": "Sheet Music to MIDI",
+  "heroText": "Upload a page of printed sheet music and this converter reads the notation and turns it into playable note data right in your browser. The free preview recognizes page 1, or the first 12 measures, and plays it back on a built-in piano before you decide anything, and the file never leaves your device. To convert a whole score, a stronger cloud model handles the full PDF or image run and exports .mid and MusicXML files, sold as one-time page credit packs starting at $2.99.",
+  "ctas": [
+    {
+      "label": "Convert a page free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See page credit packs",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "From page to playable notes",
+      "body": "Four steps, and the first three are free on the page you are on.",
+      "steps": [
+        {
+          "title": "Upload one page",
+          "body": "Drop in a [pdf sheet music](/pdf-to-midi/) file, a scan, or a photo taken with your phone. The free conversion reads the first page of the file, up to 12 measures, with no account and nothing to install."
+        },
+        {
+          "title": "The notes are read on your device",
+          "body": "Optical music recognition — software that reads printed notation the way you do — turns the staff lines, noteheads, beams and rests into playable note data, entirely in your browser."
+        },
+        {
+          "title": "Hear it before you download",
+          "body": "In-browser playback plays the recognized notes on a piano sound, with the key, the time signature and the note count shown beside the player, so a misread note shows itself before you spend anything."
+        },
+        {
+          "title": "Unlock the full export",
+          "body": "For the whole score, cloud pages convert the complete PDF or image run and download .mid and MusicXML files. A page that fails to convert returns its credit automatically."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Two files, two programs",
+      "body": "Every unlocked conversion gives you the same notes in both formats, each for the kind of program you are heading to next.",
+      "items": [
+        {
+          "title": "A MIDI file for your DAW",
+          "body": "A MIDI file stores which notes are played, when and how hard — not audio. DAW import into GarageBand, Logic or Ableton lets you change instruments, tempo and mix, or build a track around the part."
+        },
+        {
+          "title": "A MusicXML file for notation software",
+          "body": "MusicXML keeps the notation itself: staves, clefs and every note's pitch and length. Open it in MuseScore or Sibelius to print it, transpose it, or correct a note the recognition misread."
+        },
+        {
+          "title": "And the way back",
+          "body": "Already have a MIDI? Upload a MIDI, MusicXML or ABC file and the tool builds sheet music from it, or plays it back, entirely in your browser — free, with no server call."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What it reads, and what it doesn't",
+      "body": "Recognition is strong on clean printed music and honest about its limits everywhere else. Playback comes before download precisely so a misread note never reaches your files unheard.",
+      "items": [
+        {
+          "title": "Printed notation only",
+          "body": "Engraved scores, method books, hymnals and clean printouts read well. Handwritten manuscripts and handwriting-style fonts are outside what it can read reliably."
+        },
+        {
+          "title": "No audio transcription",
+          "body": "This tool converts notation, not recordings. A song file or a video clip is a different job, and no setting here will turn sound into MIDI."
+        },
+        {
+          "title": "The scan decides a lot",
+          "body": "A sharp, flat, evenly lit page reads far better than a wrinkled or angled photo — see the [image to MIDI converter](/image-to-midi/) for photo-specific guidance, and how to photograph a page in the questions below."
+        }
+      ]
+    },
+    {
+      "id": "why-here",
+      "title": "Why convert here",
+      "body": "The market for this job is real, and paid tools already serve it — so the free preview here is measured against what they charge for.",
+      "items": [
+        {
+          "title": "The free preview works on your own file",
+          "body": "sheetmusictomidi.net's free tier plays built-in samples only, and Songscription's free plan allows one page a day with no download — both as of 27 Dec 2026. Here the preview runs on your own page."
+        },
+        {
+          "title": "You hear the result first",
+          "body": "Playback and the note count come before any download or payment, so you judge the recognition with your own ears before you unlock."
+        },
+        {
+          "title": "Pay once, not forever",
+          "body": "Packs are one-time purchases whose credits never expire. For comparison, Lacuna charges $2.99 to unlock a single download (as of 27 Dec 2026), and sheetmusictomidi.net sells packs from $4.99 for 15 pages whose credits expire after 12 months (as of 27 Dec 2026)."
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "title": "Who uses it, and how to reach us",
+      "body": "This is an independent site run by its owner, built for one job: turning the paper in front of a musician into files their software can use. Three groups use it most, and the contact form on the [contact page](/contact/) is the way to reach the owner for anything else.",
+      "items": [
+        {
+          "title": "Piano learners and parents",
+          "body": "A lesson page is usually one system at a time. Convert that page, hear it at full tempo in the browser, then practice — or send the MIDI to a keyboard's learning mode or Synthesia."
+        },
+        {
+          "title": "Choir and band players",
+          "body": "Turn this week's piece into a file you can transpose or slow down, and rehearse your own line while the full arrangement plays."
+        },
+        {
+          "title": "Arrangers and producers",
+          "body": "Bring an old score or a band part into your project as MIDI instead of playing every line in by hand, then arrange on top of it."
+        }
+      ],
+      "steps": [
+        {
+          "title": "When a result looks wrong",
+          "body": "Write through the contact form and include the file you uploaded and the result you expected — the measure, the note, what the playback got wrong. That is what makes a fix possible."
+        },
+        {
+          "title": "When a page fails to convert",
+          "body": "The credit for a failed page returns to your account automatically, and the rest of the job still finishes. If a credit did not come back, say so in the same form."
+        },
+        {
+          "title": "Refunds and billing",
+          "body": "Charges made in error, duplicate charges and failed unlocks are handled through the refund policy, reachable from the pricing page and the site footer. A billing question starts at the contact form."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Convert a page now",
+      "body": "Scroll back to the tool, drop in a page, and hear the notes before you decide anything."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How should I photograph sheet music so it reads well?",
+      "answer": "Lay the page flat, fill the frame with it, and shoot in even light with no shadow across the staves. Hold the camera square to the page, because an angled shot skews the staff lines. A scan or a PDF beats a photo when you have one."
+    },
+    {
+      "question": "How accurate is the recognition?",
+      "answer": "Clean printed pages convert with very few errors; small print, heavy shadows and handwriting lower the result. Accuracy is never guaranteed, which is exactly why playback and the note count come before any download — your ears sign off on the result first."
+    },
+    {
+      "question": "Why does the preview sound like a synthesizer?",
+      "answer": "A MIDI file holds notes and timing, not recorded sound, so your browser plays the preview with a built-in piano tone. The pitches, rhythms and note count are what matter for checking. Once the file is in your own software, its instruments replace the preview."
+    },
+    {
+      "question": "Should I download MIDI or MusicXML?",
+      "answer": "Choose by the program you are heading to next. Going into a digital audio workstation to produce or rearrange? Take the MIDI. Opening notation software to read, print or correct the score? Take the MusicXML. Most unlocked conversions hand you both."
+    },
+    {
+      "question": "What happens to the file I upload?",
+      "answer": "On the free preview, nothing leaves your device — the recognition runs in your browser and the file is never uploaded. A cloud page for a full export does send your input to the site's server to convert it, and that handling is described on the privacy page."
+    },
+    {
+      "question": "Am I allowed to convert any score I upload?",
+      "answer": "You need the right to use the music you upload. Out-of-copyright editions and your own purchases for personal practice are the normal cases; the terms page sets out what the tool may be used for."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Sheet Music to MIDI",
+        "url": "https://site.example/",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Sheet Music to MIDI",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Sheet Music to MIDI",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "url": "https://site.example/",
+        "description": "Converts printed and PDF sheet music into MIDI and MusicXML with on-device optical music recognition, free in-browser preview playback, and paid cloud export by one-time page credit packs.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Single Score",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "description": "3 cloud pages, one-time purchase, never expires"
+          },
+          {
+            "@type": "Offer",
+            "name": "Starter Pack",
+            "price": "4.99",
+            "priceCurrency": "USD",
+            "description": "15 cloud pages, one-time purchase, never expires"
+          },
+          {
+            "@type": "Offer",
+            "name": "Plus Pack",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "description": "40 cloud pages, one-time purchase, never expires"
+          },
+          {
+            "@type": "Offer",
+            "name": "Max Pack",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "description": "100 cloud pages, one-time purchase, never expires"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How should I photograph sheet music so it reads well?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lay the page flat, fill the frame with it, and shoot in even light with no shadow across the staves. Hold the camera square to the page, because an angled shot skews the staff lines. A scan or a PDF beats a photo when you have one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate is the recognition?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clean printed pages convert with very few errors; small print, heavy shadows and handwriting lower the result. Accuracy is never guaranteed, which is exactly why playback and the note count come before any download — your ears sign off on the result first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the preview sound like a synthesizer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A MIDI file holds notes and timing, not recorded sound, so your browser plays the preview with a built-in piano tone. The pitches, rhythms and note count are what matter for checking. Once the file is in your own software, its instruments replace the preview."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I download MIDI or MusicXML?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose by the program you are heading to next. Going into a digital audio workstation to produce or rearrange? Take the MIDI. Opening notation software to read, print or correct the score? Take the MusicXML. Most unlocked conversions hand you both."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to the file I upload?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On the free preview, nothing leaves your device — the recognition runs in your browser and the file is never uploaded. A cloud page for a full export does send your input to the site's server to convert it, and that handling is described on the privacy page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Am I allowed to convert any score I upload?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You need the right to use the music you upload. Out-of-copyright editions and your own purchases for personal practice are the normal cases; the terms page sets out what the tool may be used for."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Refund Policy — Sheet Music to MIDI",
+  "description": "Refund Policy for Sheet Music to MIDI: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Sheet Music to MIDI. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A one-time pack of page credits never expires, and a page the cloud reader cannot read is credited back to your pack automatically, so most problems resolve themselves without a refund."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners and are used only to identify what the tools work with."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-24"
+  }
+}

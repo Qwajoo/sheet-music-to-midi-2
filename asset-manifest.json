@@ -1,0 +1,17 @@
+{
+  "available": [
+    "/images/entities/pages-converted.svg",
+    "/images/entities/where-it-runs.svg",
+    "/images/entities/playback.svg",
+    "/images/entities/downloads.svg",
+    "/images/entities/img-midi-lane.svg",
+    "/images/entities/img-midi-amount.svg",
+    "/images/entities/img-midi-files.svg",
+    "/images/entities/img-midi-signin.svg",
+    "/images/entities/single-score.svg",
+    "/images/entities/starter-pack.svg",
+    "/images/entities/plus-pack.svg",
+    "/images/entities/max-pack.svg"
+  ],
+  "missing": []
+}

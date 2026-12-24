@@ -1,0 +1,217 @@
+{
+  "title": "PDF to MIDI Converter – Free Preview | Sheet Music to MIDI",
+  "description": "Turn a PDF score into a MIDI file. Page 1 or the first 12 measures converts free in your browser with piano playback; page credits unlock the full export.",
+  "h1": "PDF to MIDI converter",
+  "heroText": "Drop a PDF score in and hear it played back as piano before you download anything. The free page preview converts page 1 or the first 12 measures right in your browser — nothing is uploaded — so you can check the notes, then unlock the complete score as a MIDI file and MusicXML with page credits. The recognition is a specialised optical-music-reading model, not a general AI guessing at the page.",
+  "ctas": [
+    {
+      "label": "Convert my PDF",
+      "href": "/pdf-to-midi/",
+      "primary": true
+    },
+    {
+      "label": "See pricing for full exports",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to",
+      "title": "How to convert a PDF to MIDI",
+      "body": "The whole job is four steps, and the first three cost nothing.",
+      "steps": [
+        {
+          "title": "Drop in your PDF",
+          "body": "Upload the score file. Multi-page PDFs are accepted; the free page preview reads page 1 or the first 12 measures, whichever ends first."
+        },
+        {
+          "title": "Check the preview",
+          "body": "The converted notes show on a staff view. Compare them against the printed notation you uploaded and spot any measure the model misread before paying for anything."
+        },
+        {
+          "title": "Play it back",
+          "body": "Play the preview through the in-browser piano to hear the two hands at tempo. The preview covers only page 1 or the first 12 measures; the download contains the complete score."
+        },
+        {
+          "title": "Unlock the full export",
+          "body": "Spend one page credit per score page to convert the complete PDF and download the MIDI file and MusicXML for your notation software or DAW."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-full",
+      "title": "What the free preview shows and what credits unlock",
+      "body": "One line separates the two, and everything above it is free on your own device.",
+      "table": {
+        "caption": "Free page preview versus a full credit conversion",
+        "columns": [
+          "Free page preview",
+          "Full conversion (credits)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pages converted",
+              "Page 1 or first 12 measures"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Where it runs",
+              "In your browser, nothing uploaded"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Playback",
+              "In-browser piano playback"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Downloads",
+              "None"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "Limits to know before you upload",
+      "body": "Honest limits, because a misread measure costs more time to fix later than to catch in the preview.",
+      "items": [
+        {
+          "title": "Printed notation converts best",
+          "body": "Engraved scores from publishers and notation software are what the recognition model is built for. Clean scans and clear photos of printed notation also work well."
+        },
+        {
+          "title": "Handwritten music is unreliable",
+          "body": "Manuscript copies vary too much in penmanship. Expect wrong or missing notes; check every measure in the preview."
+        },
+        {
+          "title": "Scan quality decides accuracy",
+          "body": "A flat, straight, evenly lit image at 300 dpi reads far better than a warped phone photo of a curved page. Bad input means a bad MIDI file."
+        },
+        {
+          "title": "Each page costs one credit",
+          "body": "A 20-page PDF takes 20 credits. Pages that fail to convert return their credit automatically."
+        }
+      ]
+    },
+    {
+      "id": "other-inputs",
+      "title": "Other files this site reads",
+      "body": "A PDF is not the only starting point, and neither is a score the only destination.",
+      "items": [
+        {
+          "title": "Photos and scans",
+          "body": "Already have scan sheet music as JPG or PNG images? The image converter handles them on the same free-preview basis."
+        },
+        {
+          "title": "The reverse direction",
+          "body": "A MIDI file, MusicXML or ABC notation file can be turned into sheet music entirely in your browser, with no upload at all."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How accurate is PDF to MIDI conversion?",
+      "answer": "For clearly engraved printed notation, accuracy is high and the result usually needs small edits. Handwritten or poorly scanned pages read worse. The free preview exists so you judge accuracy on your own score before spending credits — it shows and plays page 1 or the first 12 measures, while the download contains the complete score."
+    },
+    {
+      "question": "Does the MIDI file have separate hands?",
+      "answer": "Yes. The conversion separates the left-hand and right-hand staves into distinct tracks, so your notation software or DAW can edit, mute or re-voice each hand on its own."
+    },
+    {
+      "question": "Can I use the result in MuseScore or my DAW?",
+      "answer": "Yes. The full conversion downloads both a MIDI file and MusicXML. MusicXML opens in MuseScore, Sibelius and Finale with notation intact; the MIDI file imports into any DAW as playable notes."
+    },
+    {
+      "question": "What happens if a page fails to convert?",
+      "answer": "The page credit is returned automatically, so a failed page costs you nothing. If a result looks plainly wrong on a page that converted, tell us through the contact form with the input file and what you expected."
+    },
+    {
+      "question": "How much does the full PDF export cost?",
+      "answer": "Page credits are one-time packs that never expire, from $2.99 for 3 cloud pages to $19.99 for 100, with the price per page falling as the pack grows. The free page preview needs no credits and no account."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "PDF to MIDI Converter",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "description": "Single Score: 3 cloud page conversions, one-time"
+          },
+          {
+            "@type": "Offer",
+            "price": "4.99",
+            "priceCurrency": "USD",
+            "description": "Starter Pack: 15 cloud pages, one-time"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How accurate is PDF to MIDI conversion?"
+          },
+          {
+            "@type": "Question",
+            "name": "Does the MIDI file have separate hands?"
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the result in MuseScore or my DAW?"
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if a page fails to convert?"
+          },
+          {
+            "@type": "Question",
+            "name": "How much does the full PDF export cost?"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Sheet Music to MIDI",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "PDF to MIDI",
+            "item": "https://site.example/pdf-to-midi/"
+          }
+        ]
+      }
+    ]
+  }
+}

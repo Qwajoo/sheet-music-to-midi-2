@@ -1,0 +1,228 @@
+{
+  "title": "Picture to MIDI – Free Photo & Scan Converter | Sheet Music to MIDI",
+  "description": "Turn a photo or scan of sheet music into MIDI. Free preview of page 1 with playback, then full MIDI and MusicXML export with a page credit pack from $2.99.",
+  "h1": "Image to MIDI: Turn a Picture of Sheet Music into MIDI",
+  "heroText": "Drop in a photo or scan of printed sheet music and this page converts your picture to MIDI. The first page, or the first 12 measures of a longer work, is read on your own device at no cost: you see the notes, hear them on the built-in piano, and decide before any download. Nothing is uploaded for that preview. When the score is right, a page credit pack unlocks the full MIDI (.mid) and MusicXML files.",
+  "ctas": [
+    {
+      "label": "Unlock the full score",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Working from a PDF instead?",
+      "href": "/pdf-to-midi/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "photo-tips",
+      "title": "How to photograph sheet music",
+      "body": "A sheet music photo converts about as well as a clean scan when the camera work is steady. Most poor results are not the recognition failing; they are glare, shadow or a page that was never flat. Four habits cover nearly every case.",
+      "items": [
+        {
+          "title": "Lay the page flat",
+          "body": "Curves near the spine shorten or bend staff lines. Press the book open, or lift the page away from the binding and shoot the page on its own."
+        },
+        {
+          "title": "Light it from the side",
+          "body": "Overhead light reflects off glossy paper and whites out whole measures. Daylight from a window, or a lamp angled from the side, keeps the ink and the paper apart."
+        },
+        {
+          "title": "Shoot straight down",
+          "body": "Hold the camera parallel to the page, not at an angle. A skewed shot stretches the spacing between notes and slows down reading."
+        },
+        {
+          "title": "Fill the frame with the music",
+          "body": "Crop out the desk, the hand and the page edges. The reader needs the staves large and in focus; extra surroundings just shrink them."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this converter reads, and what it doesn't",
+      "body": "The tool is built for printed notation: engraved scores, cleanly printed books and PDF-quality scans set in standard staff layout. Handwritten manuscripts, chalkboard-style lead sheets and photos of handwritten charts are outside what it can read reliably, and an honest tool says so rather than guessing notes. A free run reads page 1 or the first 12 measures, whichever comes first, entirely on your device. Everything past that free preview is cloud work: each additional page is sent to the site's server, where a stronger cloud recognition model reads it, and one page credit converts one page. A page credit pack is a one-time purchase; the credits never expire, and a page that fails to read is credited back automatically.",
+      "table": {
+        "caption": "Free preview and paid export",
+        "columns": [
+          "Free preview",
+          "Full export"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Where it runs",
+              "In your browser"
+            ],
+            "status": "working",
+            "recordKey": "img-midi-lane"
+          },
+          {
+            "cells": [
+              "How much",
+              "Page 1 or first 12 measures"
+            ],
+            "status": "working",
+            "recordKey": "img-midi-amount"
+          },
+          {
+            "cells": [
+              "Files out",
+              "On-screen notes and playback"
+            ],
+            "status": "working",
+            "recordKey": "img-midi-files"
+          },
+          {
+            "cells": [
+              "Sign-in",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "img-midi-signin"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "closing",
+      "title": "Got a good photo?",
+      "body": "Shoot the page flat and lit from the side, then convert it right here. [Unlock the full score](/pricing/) when the preview sounds right."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I download MIDI or MusicXML?",
+      "answer": "Both files come with every full export, so you rarely choose. MIDI (.mid) carries the notes as performance data for a DAW or a practice app. MusicXML carries the notation itself and is the file to use for a MuseScore import, Sibelius or Finale. Take MusicXML when you want the printed score back; take MIDI when you want the notes played."
+    },
+    {
+      "question": "Can I turn the exported MusicXML back into MIDI later?",
+      "answer": "Yes. MusicXML is a lossless notation format, so a musicxml to midi conversion later loses nothing you had at export time. You can also upload a MusicXML file straight back to this site's browser tool, which reads it and plays it without any upload."
+    },
+    {
+      "question": "What photo file types work?",
+      "answer": "Common phone-camera and scanner outputs work, and a saved scan behaves the same way as a photo. If the tool cannot read a file, the preview says so straight away rather than failing silently. For a multi-page PDF, use the PDF converter instead, which handles a whole document page by page."
+    },
+    {
+      "question": "What happens to my photo when the full export runs?",
+      "answer": "The free preview stays on your device and uploads nothing. A full export is different: each paid page is sent to the site's server so its cloud recognition model can read it, and uploads are not shared with anyone else."
+    },
+    {
+      "question": "What if a page fails to convert?",
+      "answer": "A page that cannot be read is credited back to your pack automatically, so a bad scan costs you nothing. If a result looks wrong in a way the preview did not show, write through the form on the contact page and describe the input and the result you expected."
+    },
+    {
+      "question": "Why does the playback sound like a synthesizer?",
+      "answer": "Preview playback uses a built-in browser piano sound, not a recorded instrument. It is there so you can check pitches, timing and voicing before you download; the exported MIDI carries the notes themselves, and any instrument in your DAW or notation app can play them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Sheet Music to MIDI – Image to MIDI",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "description": "Single Score: 3 cloud pages, one-time"
+          },
+          {
+            "@type": "Offer",
+            "price": "4.99",
+            "priceCurrency": "USD",
+            "description": "Starter Pack: 15 cloud pages, one-time"
+          },
+          {
+            "@type": "Offer",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "description": "Plus Pack: 40 cloud pages, one-time"
+          },
+          {
+            "@type": "Offer",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "description": "Max Pack: 100 cloud pages, one-time"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should I download MIDI or MusicXML?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both files come with every full export. MIDI (.mid) carries the notes as performance data for a DAW. MusicXML carries the notation itself and is the file to use for a MuseScore import, Sibelius or Finale."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I turn the exported MusicXML back into MIDI later?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. MusicXML is a lossless notation format, so a later conversion loses nothing you had at export time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What photo file types work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common phone-camera and scanner outputs work, and the preview says so straight away if a file cannot be read."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my photo when the full export runs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free preview stays on your device. Each paid page is sent to the site's server so its cloud recognition model can read it, and uploads are not shared with anyone else."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a page fails to convert?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A page that cannot be read is credited back to your pack automatically, so a bad scan costs you nothing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the playback sound like a synthesizer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Preview playback uses a built-in browser piano sound, not a recorded instrument, so you can check pitches and timing before you download."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Sheet Music to MIDI",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Image to MIDI",
+            "item": "https://site.example/image-to-midi/"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "title": "Pricing – Free Preview & Page Credit Packs | Sheet Music to MIDI",
+  "description": "The free page preview costs nothing. Full multi-page exports run on one-time page credit packs from $2.99, which never expire. Failed pages return their credit.",
+  "h1": "Pricing",
+  "heroText": "Every score converts its first page or first 12 measures free, with playback, before you pay anything. Full multi-page exports run on one-time page credit packs that never expire and stack — buy a pack, use it over months or years, top up only when it runs low.",
+  "ctas": [
+    {
+      "label": "Convert my score free",
+      "href": "/pdf-to-midi/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Page credit packs",
+      "body": "Each credit converts one page of a PDF or image score and returns itself if that page fails. Every pack is a one-time purchase — nothing renews and nothing expires.",
+      "items": [
+        {
+          "title": "Single Score — $2.99",
+          "body": "3 cloud pages, one-time. The one-off choice: convert one full score today, no account needed beyond checkout."
+        },
+        {
+          "title": "Starter Pack — $4.99",
+          "body": "15 cloud pages, one-time. About $0.33 a page, for a songbook or a few multi-page scores."
+        },
+        {
+          "title": "Plus Pack — $9.99",
+          "body": "40 cloud pages, one-time. About $0.25 a page — the everyday pack for a teacher or gigging player."
+        },
+        {
+          "title": "Max Pack — $19.99",
+          "body": "100 cloud pages, one-time. About $0.20 a page, the lowest price per page on the site. Best value for a large library."
+        },
+        {
+          "title": "How checkout works",
+          "body": "Payment runs through Stripe over an encrypted connection. Failed pages return their credit automatically, and unused credits never expire."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Which pack fits",
+      "body": "The packs differ only in size and price per page; every pack unlocks the same full exports.",
+      "table": {
+        "caption": "One-time page credit packs compared",
+        "columns": [
+          "Pack",
+          "Price",
+          "Cloud pages",
+          "Price per page",
+          "Suits"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Single Score",
+              "$2.99",
+              "3",
+              "$1.00",
+              "One score, tried once"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Starter Pack",
+              "$4.99",
+              "15",
+              "$0.33",
+              "A songbook or a few scores"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Plus Pack",
+              "$9.99",
+              "40",
+              "$0.25",
+              "Regular, ongoing converting"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Max Pack",
+              "$19.99",
+              "100",
+              "$0.20",
+              "A large library at the lowest per-page price"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Short answers on buying, refunds and what happens to your credits."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do credits expire?",
+      "answer": "No. Every pack is a one-time purchase and its cloud pages never expire and stack with any credits you already have. Nothing renews automatically and there is no subscription to cancel."
+    },
+    {
+      "question": "What happens when a page fails?",
+      "answer": "The credit returns to your balance automatically, so a failed page costs nothing. If a page converts but the result looks plainly wrong, write through the [contact form](/contact/) with the input file and what you expected."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds are handled case by case through the [contact form](/contact/) within 14 days of purchase, mainly for technical failures we cannot fix. Unused credits on a working account can also be refunded in that window."
+    },
+    {
+      "question": "Do I need an account to use the free preview?",
+      "answer": "No. The free preview of page 1 or the first 12 measures runs in your browser with no sign-in and no credits — try it on the [PDF to MIDI converter](/pdf-to-midi/) right now. An account only exists once you buy a pack, at checkout."
+    },
+    {
+      "question": "Is there a subscription?",
+      "answer": "No. Page credit packs are the only paid product; you buy pages once and use them whenever you like."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Sheet Music to MIDI",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

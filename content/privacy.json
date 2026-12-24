@@ -1,0 +1,46 @@
+{
+  "title": "Privacy Policy | Sheet Music to MIDI",
+  "description": "What the free on-device preview sends nowhere, what a cloud conversion sends to the server, what the contact form keeps, and payments.",
+  "h1": "Privacy policy",
+  "heroText": "This policy states what the site actually does with your files and messages. It covers two different paths, because the free preview and a paid cloud conversion behave differently.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "free-lane",
+      "title": "The free page preview",
+      "body": "The free preview of page 1 or the first 12 measures runs entirely in your browser. The page you drop in for the preview is never uploaded; it does not leave your device, and no sign-in or email is involved."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is off by default: unless you turn it on, no copy of your file is kept after the conversion finishes, and the working copy is deleted within 30 minutes of the run. When the switch is on, the file is kept only so a failed page can be retried without re-uploading it, and you can delete it at any time through the contact form."
+    },
+    {
+      "id": "cloud-lane",
+      "title": "Paid cloud conversion",
+      "body": "A full multi-page conversion sends the pages of your PDF or image to this site's server for recognition by the cloud model. Your file is processed to produce the MIDI file and MusicXML file you download, and is not shared with anyone else."
+    },
+    {
+      "id": "form-payments",
+      "title": "Messages and payments",
+      "body": "Messages sent through the contact form are kept so the owner can read and answer them; include only what you are comfortable storing. Payments are processed by Stripe over an encrypted connection — no card number reaches or is stored by this site. The site runs no advertising trackers; if analytics scripts change, this policy is updated before they do. Questions go through the [contact form](/contact/), and the [terms of service](/terms/) govern use of the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Privacy policy",
+        "author": {
+          "@type": "Organization",
+          "name": "Sheet Music to MIDI"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Sheet Music to MIDI"
+        }
+      }
+    ]
+  }
+}

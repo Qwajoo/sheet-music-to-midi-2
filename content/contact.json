@@ -1,0 +1,58 @@
+{
+  "title": "Contact & Refunds | Sheet Music to MIDI",
+  "description": "Write to the site's owner about a wrong result, a page credit, a refund or a privacy request through the message form.",
+  "h1": "Contact & refunds",
+  "heroText": "This site is run by one person, and the message form below is the way in. Every message is read and answered in order.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Whatever brought you here, these are the messages this form is for.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say which input file you used and what the result should have been. A page credit is returned for any page that fails outright; for a page that converts but reads wrong, the details in your message are what make a fix possible."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you expected and what happened instead."
+        },
+        {
+          "title": "Billing and refunds",
+          "body": "Say which pack you bought, roughly when, and what went wrong. Refunds are handled case by case within 14 days of purchase, as the [terms of service](/terms/) state."
+        },
+        {
+          "title": "Privacy or deletion requests",
+          "body": "Say what you want removed and which purchase or message it belongs to; the [privacy policy](/privacy/) states what the site keeps."
+        },
+        {
+          "title": "Ready to convert instead?",
+          "body": "If your question is answered by trying it, run the [PDF to MIDI converter](/pdf-to-midi/) or the [free preview on the home page](/) first."
+        }
+      ]
+    },
+    {
+      "id": "not-handled",
+      "title": "What this site cannot help with",
+      "body": "Copyright disputes about the sheet music you upload are between you and the rights holder; the site converts files you provide and takes no position on them. General music-theory teaching and notation-software support are outside what one converter site can answer well."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Contact & refunds",
+        "author": {
+          "@type": "Organization",
+          "name": "Sheet Music to MIDI"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Sheet Music to MIDI"
+        }
+      }
+    ]
+  }
+}
