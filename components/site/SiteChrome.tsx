@@ -3,27 +3,29 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/content";
-import config from "@/lib/site-config.json";
+import rawConfig from "@/lib/site-config.json";
+
+const siteConfigJson = rawConfig as unknown as SiteConfig & { brandName?: string; brandLogo?: string; footerGroups?: SiteConfig["footerGroups"] };
 
 function ariaCurrent(href: string, path?: string) {
   if (!path) return undefined;
   return path === href || (href !== "/" && path.startsWith(href)) ? "page" : undefined;
 }
 
-export function SiteHeader({ config: siteConfig = config as unknown as SiteConfig, currentPath }: { config?: SiteConfig; currentPath?: string } = {}) {
+export function SiteHeader({ config = siteConfigJson as SiteConfig, currentPath }: { config?: SiteConfig; currentPath?: string } = {}) {
   const path = usePathname();
-  const nav: { label: string; href: string }[] = siteConfig.nav ?? config.nav ?? [];
-  const navGroups = ((siteConfig as { navGroups?: { label: string; items: { label: string; href: string }[] }[] }).navGroups) ?? [];
-  const brand = (siteConfig as { brandName?: string }).brandName ?? "Sheet Music to MIDI";
-  const brandLogo = (siteConfig as { brandLogo?: string }).brandLogo ?? (config as { brandLogo?: string }).brandLogo;
+  const nav: { label: string; href: string }[] = config.nav ?? [];
+  const navGroups = ((config as { navGroups?: { label: string; items: { label: string; href: string }[] }[] }).navGroups) ?? [];
+  const brand = (config as { brandName?: string }).brandName ?? "Sheet Music to MIDI";
+  const brandLogo = config.brandLogo ?? undefined;
   return (
     <header className="site-header">
       <SiteEvents />
       <div className="ss-shell header-row">
         <Link href="/" className="brand" aria-label={`${brand} — home`}>
-          {brandLogo ? (
+          {config.brandLogo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img className="brand-logo" src={brandLogo} width={30} height={30} alt="" />
+            <img className="brand-logo" src={config.brandLogo} width={30} height={30} alt="" />
           ) : null}
           <span className="brand-name">{brand}</span>
         </Link>
@@ -61,9 +63,9 @@ export function SiteHeader({ config: siteConfig = config as unknown as SiteConfi
   );
 }
 
-export function SiteFooter({ config: siteConfig = config as unknown as SiteConfig }: { config?: SiteConfig } = {}) {
-  const footerGroups = siteConfig.footerGroups ?? config.footerGroups ?? [];
-  const brand = (siteConfig as { brandName?: string }).brandName ?? "Sheet Music to MIDI";
+export function SiteFooter({ config: footerConfig = siteConfigJson as SiteConfig }: { config?: SiteConfig } = {}) {
+  const footerGroups = footerConfig.footerGroups ?? siteConfigJson.footerGroups ?? [];
+  const brand = (footerConfig as { brandName?: string }).brandName ?? "Sheet Music to MIDI";
   return (
     <footer className="site-footer">
       <div className="ss-shell footer-grid">
@@ -83,7 +85,7 @@ export function SiteFooter({ config: siteConfig = config as unknown as SiteConfi
         ))}
       </div>
       <div className="ss-shell footer-smallprint">
-        <p>{(siteConfig as { footerNote?: string }).footerNote}</p>
+        <p>{(footerConfig as { footerNote?: string }).footerNote}</p>
         <p className="footer-copyright">© {new Date().getFullYear()} {brand}</p>
       </div>
     </footer>
