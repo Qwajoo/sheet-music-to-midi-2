@@ -46,3 +46,7 @@
 
 /* Header/footer share the kit content edge with page sections */
 .ss-shell { box-sizing: border-box; inline-size: min(var(--ss-feature, 1200px), 100% - 2 * var(--ss-gutter, 16px)); margin-inline: auto; }
+
+/* Skip link: hidden until focused, then it lands on the page's content edge */
+.ss-skip { position: absolute; left: var(--ss-gutter, 16px); top: 0.75rem; z-index: 60; background: var(--accent, #D0344E); color: var(--on-accent, #fff); padding: 0.5rem 0.9rem; border-radius: 8px; transform: translateY(-250%); text-decoration: none; font-weight: 600; }
+.ss-skip:focus-visible { transform: none; }

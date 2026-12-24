@@ -5,14 +5,6 @@ import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/content";
 import config from "@/lib/site-config.json";
 
-type NavLink = { label: string; href: string };
-type NavGroup = { label: string; items: NavLink[] };
-type FooterGroup = { title: string; links: NavLink[] };
-
-const navGroups = (config as { navGroups: NavGroup[] }).navGroups;
-const brand = (config as { brandName?: string }).brandName ?? "Sheet Music to MIDI";
-const brandLogo = (config as { brandLogo?: string }).brandLogo;
-
 function ariaCurrent(href: string, path?: string) {
   if (!path) return undefined;
   return path === href || (href !== "/" && path.startsWith(href)) ? "page" : undefined;
@@ -20,7 +12,10 @@ function ariaCurrent(href: string, path?: string) {
 
 export function SiteHeader({ config: siteConfig = config as unknown as SiteConfig, currentPath }: { config?: SiteConfig; currentPath?: string } = {}) {
   const path = usePathname();
-  const nav: NavLink[] = siteConfig.nav ?? [];
+  const nav: { label: string; href: string }[] = siteConfig.nav ?? config.nav ?? [];
+  const navGroups = ((siteConfig as { navGroups?: { label: string; items: { label: string; href: string }[] }[] }).navGroups) ?? [];
+  const brand = (siteConfig as { brandName?: string }).brandName ?? "Sheet Music to MIDI";
+  const brandLogo = (siteConfig as { brandLogo?: string }).brandLogo ?? (config as { brandLogo?: string }).brandLogo;
   return (
     <header className="site-header">
       <SiteEvents />
@@ -67,7 +62,8 @@ export function SiteHeader({ config: siteConfig = config as unknown as SiteConfi
 }
 
 export function SiteFooter({ config: siteConfig = config as unknown as SiteConfig }: { config?: SiteConfig } = {}) {
-  const footerGroups = siteConfig.footerGroups ?? [];
+  const footerGroups = siteConfig.footerGroups ?? config.footerGroups ?? [];
+  const brand = (siteConfig as { brandName?: string }).brandName ?? "Sheet Music to MIDI";
   return (
     <footer className="site-footer">
       <div className="ss-shell footer-grid">
@@ -87,7 +83,7 @@ export function SiteFooter({ config: siteConfig = config as unknown as SiteConfi
         ))}
       </div>
       <div className="ss-shell footer-smallprint">
-        <p>{(config as { footerNote?: string }).footerNote}</p>
+        <p>{(siteConfig as { footerNote?: string }).footerNote}</p>
         <p className="footer-copyright">© {new Date().getFullYear()} {brand}</p>
       </div>
     </footer>
