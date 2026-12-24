@@ -63,9 +63,9 @@ export function SiteHeader({ config = siteConfigJson as SiteConfig, currentPath 
   );
 }
 
-export function SiteFooter({ config: footerConfig = siteConfigJson as SiteConfig }: { config?: SiteConfig } = {}) {
-  const footerGroups = footerConfig.footerGroups ?? siteConfigJson.footerGroups ?? [];
-  const brand = (footerConfig as { brandName?: string }).brandName ?? "Sheet Music to MIDI";
+export function SiteFooter({ config = siteConfigJson as SiteConfig }: { config?: SiteConfig } = {}) {
+  const footerGroups = config.footerGroups ?? [];
+  const brand = (config as { brandName?: string }).brandName ?? "Sheet Music to MIDI";
   return (
     <footer className="site-footer">
       <div className="ss-shell footer-grid">
@@ -85,7 +85,7 @@ export function SiteFooter({ config: footerConfig = siteConfigJson as SiteConfig
         ))}
       </div>
       <div className="ss-shell footer-smallprint">
-        <p>{(footerConfig as { footerNote?: string }).footerNote}</p>
+        <p>{(config as { footerNote?: string }).footerNote}</p>
         <p className="footer-copyright">© {new Date().getFullYear()} {brand}</p>
       </div>
     </footer>
