@@ -112,6 +112,10 @@ class PianoPlayer {
     this.onChange?.();
   }
 
+  canResume() {
+    return !!this.ctx && this.from > 0 && this.position() > 0;
+  }
+
   resume() {
     this.playing = true;
     void this.ctx?.resume();
@@ -188,8 +192,13 @@ type ReadState =
   | { phase: "done"; detection: Detection; file: File }
   | { phase: "error"; file: File; code: string; message: string };
 
-export default function ConverterTool({ strings: t }: { strings: UiStrings }) {
-  const [tab, setTab] = useState<Tab>("preview");
+export default function ConverterTool({ strings: t, initialTab = "preview", onlyTabs }: {
+  strings: UiStrings;
+  initialTab?: Tab;
+  onlyTabs?: Tab[];
+}) {
+  const tabs: Tab[] = onlyTabs?.length ? onlyTabs : ["preview", "export", "abc"];
+  const [tab, setTab] = useState<Tab>(initialTab);
   const player = useRef<PianoPlayer>(null);
   if (!player.current) player.current = new PianoPlayer();
   const [, forceRender] = useState(0);
@@ -201,9 +210,11 @@ export default function ConverterTool({ strings: t }: { strings: UiStrings }) {
   const playing = player.current.playing;
 
   const toggle = useCallback((notes: PitchedNote[], label: string) => {
-    if (player.current.playing) player.current.pause();
-    else if (player.current.ctx && player.current.from > 0 && player.current.position() > 0) player.current.resume();
-    else player.current.play(notes);
+    const p = player.current;
+    if (!p) return;
+    if (p.playing) p.pause();
+    else if (p.canResume()) p.resume();
+    else p.play(notes);
     void label;
   }, []);
 
@@ -212,7 +223,7 @@ export default function ConverterTool({ strings: t }: { strings: UiStrings }) {
   const previewNotes = preview.phase === "done" ? preview.detection.notes : [];
 
   const runPreview = useCallback(async (file: File) => {
-    player.current.stop();
+    player.current?.stop();
     setPreview({ phase: "working", file, stage: "staff" });
     try {
       const det = await readPage(file, (stage) => setPreview((s) => (s.phase === "working" ? { ...s, stage } : s)));
@@ -226,7 +237,8 @@ export default function ConverterTool({ strings: t }: { strings: UiStrings }) {
 
   const previewDownload = useMemo(() => {
     if (preview.phase !== "done") return null;
-    return URL.createObjectURL(new Blob([midiFromNotes(previewNotes, previewBpm)], { type: "audio/midi" }));
+    const bytes = midiFromNotes(previewNotes, previewBpm);
+    return URL.createObjectURL(new Blob([bytes.slice()], { type: "audio/midi" }));
   }, [preview, previewNotes, previewBpm]);
 
   /* --- ABC tab --- */
@@ -334,13 +346,13 @@ export default function ConverterTool({ strings: t }: { strings: UiStrings }) {
   const tabButton = (id: Tab, label: string) => (
     <button type="button" className="smt-tab" role="tab" id={`tab-${id}`}
       aria-selected={tab === id} aria-controls={`panel-${id}`}
-      onClick={() => { player.current.stop(); setTab(id); }}>
+      onClick={() => { player.current?.stop(); setTab(id); }}>
       {label}
     </button>
   );
 
   return (
-    <div className="smt-converter">
+    <div className="smt-converter" data-capability="free-page-preview" data-operation="sheet-to-midi">
       <div className="smt-tabs" role="tablist" aria-label="Converter modes">
         {tabButton("preview", t.tabPreview)}
         {tabButton("export", t.tabExport)}
@@ -377,7 +389,7 @@ export default function ConverterTool({ strings: t }: { strings: UiStrings }) {
                 <span> · {t.previewClef}</span>
               </p>
               <StaffSvg detected notes={previewNotes} staves={preview.detection.staves} width={preview.detection.width} height={preview.detection.height} />
-              <div className="smt-chips" aria-label="The notes, in the order read">
+              <div className="smt-chips" role="group" aria-label="The notes, in the order read">
                 {previewNotes.slice(0, 24).map((n, i) => (
                   <span key={i} className="smt-chip">{n.name}</span>
                 ))}
@@ -469,7 +481,7 @@ export default function ConverterTool({ strings: t }: { strings: UiStrings }) {
       </div>
 
       {/* 3 · ABC playback */}
-      <div data-capability="notation-file-playback" data-state={abcRead.phase === "working" ? "working" : abc.phase === "working" ? "working" : abcRead.phase === "done" || abc.notes.length ? "success" : "idle"} hidden={tab !== "abc"} id="panel-abc" role="tabpanel" aria-labelledby="tab-abc">
+      <div data-capability="notation-file-playback" data-state={abcRead.phase === "working" ? "working" : abcRead.phase === "done" || abc.notes.length ? "success" : "idle"} hidden={tab !== "abc"} id="panel-abc" role="tabpanel" aria-labelledby="tab-abc">
         <ToolFrame id="tool-abc" label={t.tabAbcTitle} state="idle"
           input={
             <>

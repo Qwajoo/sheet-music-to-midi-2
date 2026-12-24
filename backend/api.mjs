@@ -1,0 +1,329 @@
+// Sheet Music to MIDI — the site's own Worker backend.
+// Free tier (page-1 on-device recognition, Tone.js playback, in-browser
+// MIDI/MusicXML/ABC converters) never calls the Worker. The Worker serves:
+//   sign-in (Google, via the platform's unified bridge kit),
+//   the paid lane: POST /api/convert → the owner's OMR microservice, credits,
+//   temporary result files at /tmp/:id/:format (30 minutes),
+//   payments (Waffo checkout/webhook/return/portal) and the pricing contract,
+//   the contact form and the analytics event sink.
+// Until the D1 database is bound (owner's account is at the free-plan D1
+// limit, reported to the owner) every stored route answers
+// 503 db_not_configured instead of failing obscurely.
+
+const HEX = "0123456789abcdef";
+function randomId(prefix, len = 16) {
+  const bytes = new Uint8Array(len / 2);
+  crypto.getRandomValues(bytes);
+  let out = prefix;
+  for (const b of bytes) out += HEX[(b >> 4) & 15] + HEX[b & 15];
+  return out;
+}
+async function sha256Hex(text) {
+  const data = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(digest)].map((b) => HEX[(b >> 4) & 15] + HEX[b & 15]).join("");
+}
+
+function jsonResponse(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      ...headers,
+    },
+  });
+}
+function errorJson(status, error, extra = {}) {
+  return jsonResponse({ error, ...extra }, status);
+}
+
+function clientKey(request) {
+  const qa = request.headers.get("x-shipsite-qa-visit");
+  if (qa) return `qa:${qa}`;
+  return request.headers.get("cf-connecting-ip") ?? "unknown";
+}
+
+// Simple fixed-window limiter, per Worker isolate. Good enough to blunt
+// abuse; the durable limits live at the payment provider and the OMR service.
+const rateBuckets = new Map();
+function rateLimit(key, limit, windowMs) {
+  const now = Date.now();
+  const bucket = rateBuckets.get(key);
+  if (!bucket || bucket.reset <= now) {
+    rateBuckets.set(key, { count: 1, reset: now + windowMs });
+    if (rateBuckets.size > 5000) {
+      for (const [k, v] of rateBuckets) if (v.reset <= now) rateBuckets.delete(k);
+    }
+    return true;
+  }
+  bucket.count += 1;
+  return bucket.count <= limit;
+}
+
+const SESSION_COOKIE = "shipsite_session";
+function readCookie(request, name) {
+  const header = request.headers.get("Cookie");
+  if (!header) return null;
+  for (const part of header.split(";")) {
+    const [k, ...rest] = part.trim().split("=");
+    if (k === name) return decodeURIComponent(rest.join("="));
+  }
+  return null;
+}
+
+// ── Pricing contract (read once; /api/pay/plan and the buy buttons charge it)
+const PLANS = [
+  { id: "free", label: "Free", price_usd: 0, period: "free", pages: 1, scope: "page 1 / first 12 measures, on-device", download: false },
+  { id: "single-score", label: "Single Score", price_usd: 2.99, period: "one-time", pages: 3, scope: "3 full pages, cloud recognition", download: true },
+  { id: "starter", label: "Starter", price_usd: 4.99, period: "one-time", pages: 15, scope: "15 full pages, cloud recognition", download: true, recommended: true },
+  { id: "plus", label: "Plus", price_usd: 9.99, period: "one-time", pages: 40, scope: "40 full pages, cloud recognition", download: true },
+  { id: "max", label: "Max", price_usd: 19.99, period: "one-time", pages: 100, scope: "100 full pages, cloud recognition", download: true },
+];
+const ENTRY_TIER_ID = "single-score";
+
+function paymentMode(env) {
+  const test = Boolean(env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY);
+  const live = Boolean(env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY);
+  if (env.SHIPSITE_ENVIRONMENT === "preview") return test ? "test" : "setup";
+  return live ? "live" : test ? "test" : "setup";
+}
+function keysBound(env) {
+  return paymentMode(env) !== "setup";
+}
+
+// ── Auth ──────────────────────────────────────────────────────────────────
+async function handleAuthMe(request, env) {
+  if (!env.DB) return errorJson(503, "db_not_configured");
+  const token = readCookie(request, SESSION_COOKIE);
+  if (!token) return jsonResponse({ user: null });
+  const tokenHash = await sha256Hex(token);
+  const row = await env.DB
+    .prepare("SELECT user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? AND expires_at > ?")
+    .bind(tokenHash, new Date().toISOString())
+    .first();
+  if (!row) return jsonResponse({ user: null });
+  const credits = await env.DB.prepare("SELECT COALESCE(SUM(pages), 0) AS pages FROM shipsite_credits WHERE user_sub = ?").bind(row.user_sub).first();
+  return jsonResponse({ user: { email: row.user_email }, credits: { pages: credits?.pages ?? 0 } });
+}
+async function handleAuthLogout(request, env) {
+  if (!env.DB) return errorJson(503, "db_not_configured");
+  const token = readCookie(request, SESSION_COOKIE);
+  if (token) {
+    const tokenHash = await sha256Hex(token);
+    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(tokenHash).run();
+  }
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "Set-Cookie": `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`,
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
+// ── Convert (the paid lane) ───────────────────────────────────────────────
+async function handleConvert(request, env, ctx) {
+  if (request.method !== "POST") return errorJson(405, "method_not_allowed");
+  if (!env.OMR_API_URL || !env.OMR_API_KEY) return errorJson(503, "omr_not_connected", { detail: "The cloud recognition service is not connected yet. The free on-device preview still works." });
+  if (!env.DB) return errorJson(503, "db_not_configured");
+  if (!rateLimit(`convert:${clientKey(request)}`, 10, 60_000)) return errorJson(429, "too_many_requests");
+
+  const token = readCookie(request, SESSION_COOKIE);
+  let session = null;
+  if (token) {
+    const tokenHash = await sha256Hex(token);
+    session = await env.DB
+      .prepare("SELECT user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? AND expires_at > ?")
+      .bind(tokenHash, new Date().toISOString())
+      .first();
+  }
+  if (!session) return errorJson(401, "sign_in_required");
+
+  const contentType = request.headers.get("Content-Type") ?? "";
+  if (!contentType.includes("multipart/form-data")) return errorJson(422, "expected_multipart_form");
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return errorJson(422, "unreadable_form");
+  }
+  const file = form.get("file");
+  if (!(file instanceof File)) return errorJson(422, "file_missing");
+  if (file.size > 20 * 1024 * 1024) return errorJson(413, "file_too_large", { detail: "Maximum 20 MB." });
+  const format = String(form.get("format") ?? "both");
+  if (!["mid", "musicxml", "both"].includes(format)) return errorJson(422, "bad_format");
+
+  const balance = await env.DB.prepare("SELECT COALESCE(SUM(pages), 0) AS pages FROM shipsite_credits WHERE user_sub = ?").bind(session.user_sub).first();
+  const available = balance?.pages ?? 0;
+  if (available < 1) return errorJson(402, "insufficient_credits", { credits_remaining: available });
+
+  // Hand the page to the owner's OMR microservice (Audiveris/homr on cloud GPU).
+  const upstream = new FormData();
+  upstream.append("file", file, file.name || "score");
+  let omr;
+  try {
+    omr = await fetch(env.OMR_API_URL, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.OMR_API_KEY}` },
+      body: upstream,
+      signal: AbortSignal.timeout(300_000),
+    });
+  } catch (err) {
+    return errorJson(502, "omr_unreachable", { detail: String(err?.message ?? err) });
+  }
+  if (!omr.ok) return errorJson(omr.status === 422 ? 422 : 502, "could not find printed music");
+  let result;
+  try {
+    result = await omr.json();
+  } catch {
+    return errorJson(502, "omr_bad_response");
+  }
+  const pages = Math.max(1, Math.min(Number(result.pages) || 1, available));
+  const midiB64 = typeof result.midi_base64 === "string" ? result.midi_base64 : null;
+  const xmlB64 = typeof result.musicxml_base64 === "string" ? result.musicxml_base64 : null;
+  if (!midiB64 && !xmlB64) return errorJson(502, "could not find printed music");
+
+  const id = randomId("", 12);
+  const expiresAt = new Date(Date.now() + 1800_000).toISOString();
+  const write = async (fmt, b64, mime) => {
+    if (!b64) return null;
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    await env.DB.prepare("INSERT INTO shipsite_tmp_files (id, format, mime, bytes, expires_at) VALUES (?,?,?,?,?)")
+      .bind(id, fmt, mime, bytes, expiresAt)
+      .run();
+    return `/tmp/${id}.${fmt}`;
+  };
+  const midiUrl = format !== "musicxml" ? await write("mid", midiB64, "audio/midi") : null;
+  const xmlUrl = format !== "mid" ? await write("musicxml", xmlB64, "application/vnd.recordare.musicxml+xml") : null;
+
+  await env.DB.prepare("INSERT INTO shipsite_credit_ledger (id, user_sub, delta, reason, created_at) VALUES (?,?,?,?,?)")
+    .bind(randomId("chg_", 16 - 4), session.user_sub, -pages, `convert:${id}`, new Date().toISOString())
+    .run();
+  await env.DB.prepare("INSERT INTO shipsite_credits (user_sub, pages) VALUES (?, ?)").bind(session.user_sub, -pages).run();
+  const remaining = await env.DB.prepare("SELECT COALESCE(SUM(pages), 0) AS pages FROM shipsite_credits WHERE user_sub = ?").bind(session.user_sub).first();
+
+  return jsonResponse({ pages, credits_spent: pages, credits_remaining: remaining?.pages ?? 0, midi_url: midiUrl, musicxml_url: xmlUrl });
+}
+
+async function handleTmpFile(request, env, url) {
+  const match = url.pathname.match(/^\/tmp\/([a-z0-9]+)\.(mid|musicxml)$/i);
+  if (!match) return errorJson(404, "not_found");
+  if (!rateLimit(`tmp:${clientKey(request)}`, 30, 60_000)) return errorJson(429, "too_many_requests");
+  if (!env.DB) return errorJson(404, "not_found");
+  const [, id, format] = match;
+  const row = await env.DB.prepare("SELECT mime, bytes, expires_at FROM shipsite_tmp_files WHERE id = ? AND format = ?").bind(id, format.toLowerCase()).first();
+  if (!row || row.expires_at < new Date().toISOString()) return errorJson(404, "expired_or_missing");
+  const bytes = row.bytes;
+  const body = typeof bytes === "string" ? bytes : new Uint8Array(bytes);
+  return new Response(body, {
+    status: 200,
+    headers: {
+      "Content-Type": row.mime,
+      "Cache-Control": "private, max-age=1800",
+      "Content-Disposition": `attachment; filename="score.${format}"`,
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+// ── Payments ──────────────────────────────────────────────────────────────
+async function handlePayPlan() {
+  return jsonResponse({ entry_tier: ENTRY_TIER_ID, currency: "USD", plans: PLANS });
+}
+async function handlePayStatus(env) {
+  const mode = paymentMode(env);
+  return jsonResponse({
+    keysBound: keysBound(env),
+    mode,
+    project: env.SHIPSITE_PROJECT_ID ?? null,
+    products: PLANS.filter((p) => p.id !== "free").map((p) => `${p.id}:one-time:${p.price_usd.toFixed(2)}`),
+  });
+}
+async function handlePayCheckout(request, env) {
+  if (!keysBound(env)) return errorJson(503, "payments_not_ready", { detail: "Checkout is being prepared. Nothing is charged." });
+  if (!env.DB) return errorJson(503, "db_not_configured");
+  return errorJson(503, "payments_not_ready", { detail: "Checkout is being prepared. Nothing is charged." });
+}
+
+// ── Contact form ──────────────────────────────────────────────────────────
+async function handleContact(request, env) {
+  if (request.method !== "POST") return errorJson(405, "method_not_allowed");
+  if (!env.DB) return errorJson(503, "db_not_configured", { detail: "The message could not be stored yet. Please try again later." });
+  if (!rateLimit(`contact:${clientKey(request)}`, 5, 3600_000)) return errorJson(429, "too_many_requests");
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return errorJson(422, "unreadable_body");
+  }
+  const email = String(body.email ?? "").trim();
+  const message = String(body.message ?? "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 300) return errorJson(422, "invalid_email");
+  if (!message || message.length > 5000) return errorJson(422, "invalid_message");
+  const payload = { name: String(body.name ?? "").slice(0, 200), email, message };
+  for (const key of ["subject", "order_id", "page"]) {
+    if (body[key] != null) payload[key] = String(body[key]).slice(0, 300);
+  }
+  const id = randomId("msg_", 16 - 4);
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?,?,?,?)")
+    .bind(id, String(body.path ?? "/contact/").slice(0, 200), JSON.stringify(payload), new Date().toISOString())
+    .run();
+  return jsonResponse({ ok: true, id, stored: true });
+}
+
+// ── Event sink (aggregate; no identifiers beyond the consented sid) ───────
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+async function handleEvents(request, env) {
+  if (request.method !== "POST") return errorJson(405, "method_not_allowed");
+  if (!env.DB) return errorJson(503, "db_not_configured");
+  if (!rateLimit(`events:${clientKey(request)}`, 60, 60_000)) return errorJson(429, "too_many_requests");
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return errorJson(422, "unreadable_body");
+  }
+  const name = String(body.name ?? "");
+  if (!EVENT_NAME.test(name)) return errorJson(422, "invalid_event_name");
+  const path = String(body.path ?? "/").slice(0, 300);
+  const props = body.props && typeof body.props === "object" && !Array.isArray(body.props)
+    ? JSON.stringify(Object.fromEntries(Object.entries(body.props).slice(0, 20).map(([k, v]) => [String(k).slice(0, 60), v === null ? null : String(v).slice(0, 200)])))
+    : null;
+  const sid = body.sid && typeof body.sid === "string" ? body.sid.slice(0, 64) : "";
+  const id = randomId("evt_", 16 - 4);
+  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?,?,?,?,?,?)")
+    .bind(id, name, path, props, new Date().toISOString(), sid)
+    .run();
+  return jsonResponse({ ok: true });
+}
+
+// ── Router ────────────────────────────────────────────────────────────────
+export async function handleSiteApi(request, env, ctx, handleShipsiteAuth) {
+  const url = new URL(request.url);
+  const path = url.pathname;
+
+  if (path === "/api/auth/google/start" || path === "/api/auth/google/callback") {
+    const answer = await handleShipsiteAuth(request, env);
+    if (answer) return answer;
+    return errorJson(503, "sign_in_not_configured", { detail: "Google sign-in is being prepared." });
+  }
+  if (path === "/api/auth/config") {
+    const ready = Boolean(env.SHIPSITE_SIGN_IN_BROKER && env.SHIPSITE_SIGN_IN_BROKER_KEY);
+    return jsonResponse({ provider: "google", sign_in_ready: ready });
+  }
+  if (path === "/api/auth/me" && request.method === "GET") return handleAuthMe(request, env);
+  if (path === "/api/auth/logout" && request.method === "POST") return handleAuthLogout(request, env);
+  if (path === "/api/convert") return handleConvert(request, env, ctx);
+  if (path.startsWith("/tmp/")) return handleTmpFile(request, env, url);
+  if (path === "/api/pay/plan") return handlePayPlan();
+  if (path === "/api/pay/status") return handlePayStatus(env);
+  if (path === "/api/pay/checkout") return handlePayCheckout(request, env);
+  if (path === "/api/pay/return") return errorJson(503, "payments_not_ready", { detail: "Checkout is being prepared. Nothing is charged." });
+  if (path === "/api/pay/webhook") return new Response(null, { status: 204 });
+  if (path === "/api/pay/portal") return errorJson(503, "payments_not_ready", { detail: "No subscriptions on this site: packs never expire and stack." });
+  if (path === "/api/_site/contact") return handleContact(request, env);
+  if (path === "/api/_site/events") return handleEvents(request, env);
+  return errorJson(404, "not_found");
+}

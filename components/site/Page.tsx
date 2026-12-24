@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import SiteFooter, { SiteHeader } from "@/components/site/SiteChrome";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 
 /** One page's shell: skip link, header, main, footer. Nothing ever renders below the footer. */
 export function Page({ contentKey, children }: { contentKey: string; children: ReactNode }) {

@@ -1,63 +1,168 @@
-// Renders a page's approved long copy (content/<page>.json → sections) in the
-// layout kit's Section, in the JSON's own order: the owner reorders sections
-// from the Studio and the page follows without a code change.
-import { Section, Points, Faq } from "@/components/Layout";
 import type { ReactNode } from "react";
 
-type CopyItem = { title?: string; body?: string };
-type CopySection = {
+type MdLink = { text: string; href: string };
+
+/** Render the copy's inline `[text](/href/)` links and `**strong**` as elements. */
+export function richText(body: string): ReactNode {
+  const parts: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let key = 0;
+  while ((m = re.exec(body))) {
+    if (m.index > last) parts.push(body.slice(last, m.index));
+    if (m[1]) {
+      parts.push(
+        <a key={key++} href={m[2]} className="body-link">
+          {m[1]}
+        </a>,
+      );
+    } else {
+      parts.push(<strong key={key++}>{m[3]}</strong>);
+    }
+    last = m.index + m[0].length;
+  }
+  if (last < body.length) parts.push(body.slice(last));
+  return parts;
+}
+
+type Item = { title?: string; body?: string };
+type Sec = {
   id: string;
-  title?: string;
-  lead?: string;
+  title: string;
   body?: string;
-  items?: CopyItem[];
-  steps?: CopyItem[];
-  band?: boolean;
-  level?: 2 | 3;
-  table?: { head: string[]; rows: string[][] };
+  items?: Item[];
+  steps?: Item[];
+  table?: {
+    caption?: string;
+    columns?: readonly string[];
+    rows?: readonly { cells: readonly string[]; status?: string; recordKey?: string }[];
+    lastCheckedAt?: string;
+  };
 };
 
-type CopyFaq = { question: string; answer: string };
+type FaqEntry = { question: string; answer: string };
 
-export function PageSections({ sections }: { sections?: CopySection[] }) {
-  if (!sections?.length) return null;
+function Table({ table }: { table: NonNullable<Sec["table"]> }) {
+  const rows = table.rows ?? [];
+  const colCount = rows[0]?.cells.length ?? 0;
+  const cols = table.columns ?? Array.from({ length: colCount }, (_, i) => `Column ${i + 1}`);
+  return (
+    <figure className="smt-table-figure">
+      <div className="ss-scroll">
+        <table className="ss-table smt-table">
+          {table.caption ? <caption className="ss-table-caption">{table.caption}</caption> : null}
+          <thead>
+            <tr>
+              {cols.map((label, i) => (
+                <th key={i} scope="col">
+                  {label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={r.recordKey ?? String(i)}>
+                {r.cells.map((cell, j) => (
+                  <td key={j}>{richText(cell)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.lastCheckedAt ? (
+        <figcaption className="smt-table-checked">
+          Checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
+/** The page's approved long copy: sections in content order, headings in order. */
+export function PageSections({ sections, title, heroText, legal }: {
+  sections: readonly Sec[];
+  title?: string;
+  heroText?: string;
+  legal?: boolean;
+}) {
   return (
     <>
-      {sections.map((s) => (
-        <Section key={s.id} id={s.id} title={s.title} lead={s.lead} band={s.band} level={s.level}>
-          {s.body}
-          {s.items?.length ? (
-            <Points items={s.items.map((i) => ({ title: i.title, text: i.body, key: i.title }))} />
-          ) : null}
-          {s.steps?.length ? (
-            <Points ordered items={s.steps.map((i) => ({ title: i.title, text: i.body, key: i.title }))} />
-          ) : null}
-          {s.table ? (
-            <div className="ss-scroll">
-              <table>
-                <thead>
-                  <tr>{s.table.head.map((h) => <th key={h}>{h}</th>)}</tr>
-                </thead>
-                <tbody>
-                  {s.table.rows.map((row, ri) => (
-                    <tr key={ri}>{row.map((cell, ci) => <td key={ci}>{cell}</td>)}</tr>
-                  ))}
-                </tbody>
-              </table>
+      {title ? (
+        <header className={legal ? "ss-section smt-legal-head" : "ss-section"} id="page-top">
+          <h1 className="ss-h1">{title}</h1>
+          {heroText ? <div className="ss-body"><div className="ss-flow"><p className="smt-lede">{heroText}</p></div></div> : null}
+        </header>
+      ) : null}
+      {sections.map((s, i) => (
+        <section
+          key={s.id}
+          id={s.id}
+          className="ss-section smt-section"
+          aria-labelledby={s.id === "closing" ? undefined : `${s.id}-h`}
+          data-reading={s.table || s.items?.length || s.steps?.length ? undefined : ""}
+        >
+          {s.id === "closing" ? (
+            <div className="smt-closing">
+              <h2 className="ss-h2">{s.title}</h2>
+              {s.body ? <p className="smt-para">{richText(s.body)}</p> : null}
+              <a href="#tool" className="ss-primary smt-closing-action">
+                Back to the converter
+              </a>
             </div>
-          ) : null}
-        </Section>
+          ) : (
+            <>
+              <h2 id={`${s.id}-h`} className="ss-h2">
+                {s.title}
+              </h2>
+              {s.body ? <p className="smt-para">{richText(s.body)}</p> : null}
+              {s.table ? <Table table={s.table} /> : null}
+              {s.steps?.length ? (
+                <ol className="ss-points smt-points">
+                  {s.steps.map((st, j) => (
+                    <li key={st.title ?? j}>
+                      {st.title ? <strong className="smt-step-title">{richText(st.title)}</strong> : null}
+                      {st.body ? <span className="smt-step-body">{richText(st.body)}</span> : null}
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {s.items?.length ? (
+                <ul className="ss-points smt-points">
+                  {s.items.map((it, j) => (
+                    <li key={it.title ?? j}>
+                      {it.title ? <strong className="smt-step-title">{richText(it.title)}</strong> : null}
+                      {it.body ? <span className="smt-step-body">{richText(it.body)}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </>
+          )}
+          {i === sections.length - 1 ? null : null}
+        </section>
       ))}
     </>
   );
 }
 
-/** A page's FAQ from its content JSON, rendered with the kit's Faq. */
-export function PageFaq({ items, title }: { items?: CopyFaq[]; title?: ReactNode }) {
+export function PageFaq({ items, title }: { items: readonly FaqEntry[]; title?: string }) {
   if (!items?.length) return null;
   return (
-    <Section id="faq" title={title ?? "Questions about this tool"}>
-      <Faq items={items.map((i) => ({ question: i.question, answer: i.answer, key: i.question }))} />
-    </Section>
+    <section className="ss-section smt-faq" aria-labelledby="faq-h">
+      <h2 id="faq-h" className="ss-h2">
+        {title ?? "Questions"}
+      </h2>
+      <dl className="ss-faq">
+        {items.map((f) => (
+          <div key={f.question} className="ss-faq-entry">
+            <dt className="ss-faq-q">{f.question}</dt>
+            <dd className="ss-faq-a">{richText(f.answer)}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }

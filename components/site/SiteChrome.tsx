@@ -51,7 +51,7 @@ export function SiteHeader({ path }: { path?: string }) {
           ))}
         </nav>
         <details className="nav-phone">
-          <summary aria-label="Menu">{t.menu}</summary>
+          <summary aria-label="Menu">{t.menuOpen}</summary>
           <div className="nav-phone-panel">
             {nav.concat(navGroups.flatMap((g) => g.items)).map((l) => (
               <Link key={l.href} href={l.href} className="nav-link" aria-current={ariaCurrent(l.href, path)}>

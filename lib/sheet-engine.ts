@@ -170,15 +170,24 @@ export function detectNotes(cv: CanvasLike): Detection {
     for (let x = 0; x < w; x++) if (dark(x, y)) c++;
     rows.push(c / w);
   }
+  // Thin full-width rows are staff lines. Collapse adjacent rows into line
+  // centres, then group centres into staves: 4+ lines whose gaps stay similar.
+  const centers: number[] = [];
+  for (let y = 0; y < h; y++) if (rows[y] > 0.35) {
+    const n = centers.length;
+    if (n && y - centers[n - 1] <= 2) centers[n - 1] = (centers[n - 1] + y) / 2;
+    else centers.push(y);
+  }
   const lines: number[][] = [];
   let g: number[] = [];
-  for (let y = 0; y < h; y++) {
-    if (rows[y] > 0.35) {
-      if (g.length && y - g[g.length - 1] <= 2) g.push(y);
-      else {
-        if (g.length >= 4) lines.push(g);
-        g = [y];
-      }
+  for (let i = 0; i < centers.length; i++) {
+    if (!g.length) { g = [centers[i]]; continue; }
+    const gap = centers[i] - g[g.length - 1];
+    const last = g.length >= 2 ? g[g.length - 1] - g[g.length - 2] : gap;
+    if (gap <= Math.min(80, Math.max(30, last * 1.7))) g.push(centers[i]);
+    else {
+      if (g.length >= 4) lines.push(g);
+      g = [centers[i]];
     }
   }
   if (g.length >= 4) lines.push(g);

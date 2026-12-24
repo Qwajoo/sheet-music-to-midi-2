@@ -21,6 +21,8 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6279257d-cbc-sheet-music-to.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_6279257d-cbc"
+WAFFO_STORE_ID = "STO_1GmKC1csvKFyjUEImaeCD8"
 
 [env.preview]
 name = "sheet-music-to-midi-2-preview"
@@ -41,6 +43,8 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6279257d-cbc-sheet-music-to.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_6279257d-cbc"
+WAFFO_STORE_ID = "STO_1GmKC1csvKFyjUEImaeCD8"
 
 [env.production]
 name = "sheet-music-to-midi-2"
@@ -61,3 +65,5 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6279257d-cbc-sheet-music-to.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_6279257d-cbc"
+WAFFO_STORE_ID = "STO_1GmKC1csvKFyjUEImaeCD8"

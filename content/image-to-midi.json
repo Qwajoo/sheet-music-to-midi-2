@@ -42,7 +42,7 @@
     {
       "id": "limits",
       "title": "What this converter reads, and what it doesn't",
-      "body": "The tool is built for printed notation: engraved scores, cleanly printed books and PDF-quality scans set in standard staff layout. Handwritten manuscripts, chalkboard-style lead sheets and photos of handwritten charts are outside what it can read reliably, and an honest tool says so rather than guessing notes. A free run reads page 1 or the first 12 measures, whichever comes first, entirely on your device. Everything past that free preview is cloud work: each additional page is sent to the site's server, where a stronger cloud recognition model reads it, and one page credit converts one page. A page credit pack is a one-time purchase; the credits never expire, and a page that fails to read is credited back automatically.",
+      "body": "The tool is built for printed notation: engraved scores, cleanly printed books and PDF-quality scans set in standard staff layout. Handwritten manuscripts, chalkboard-style lead sheets and photos of handwritten charts are outside what it can read reliably, and an honest tool says so rather than guessing notes. A free run reads page 1 or the first 12 measures, whichever comes first, entirely on your device. A full export is a separate paid job: each additional page is sent to the site's server, where a stronger cloud recognition model reads it, and one page credit converts one page. A page credit pack is a one-time purchase; the credits never expire, and a page that fails to read is credited back automatically.",
       "table": {
         "caption": "Free preview and paid export",
         "columns": [
