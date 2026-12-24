@@ -188,6 +188,7 @@ async function readPage(file: File, setStage: (s: string) => void): Promise<Dete
 
 type ReadState =
   | { phase: "empty" }
+  | { phase: "ready"; file: File }
   | { phase: "working"; file: File; stage: string }
   | { phase: "done"; detection: Detection; file: File }
   | { phase: "error"; file: File; code: string; message: string };
@@ -372,16 +373,22 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
           error={preview.phase === "error" ? preview.code : undefined}
           input={
             <>
-              {fileInput((f) => runPreview(f), "application/pdf,image/png,image/jpeg", "preview-file", "score")}
+              {fileInput((f) => setPreview({ phase: "ready", file: f }), "application/pdf,image/png,image/jpeg", "preview-file", "score")}
               {fileName(preview.phase !== "empty" && preview.phase !== "working" ? preview.file : null)}
               {preview.phase === "working" ? stageLine(preview.stage) : null}
               {preview.phase === "empty" ? (
                 <PrimaryAction aria-disabled="true" hint={t.notReadyFile} onClick={(e) => e.preventDefault()}>
                   {t.notReadyFile}
                 </PrimaryAction>
-              ) : null}
+              ) : (
+                <PrimaryAction className="primary" data-jtbd-action="read-page"
+                  aria-disabled={preview.phase === "working" ? "true" : undefined}
+                  onClick={() => { if (preview.phase !== "working" && "file" in preview) void runPreview(preview.file); }}>
+                  {preview.phase === "working" ? t.working : t.previewAction}
+                </PrimaryAction>
+              )}
               {preview.phase === "error" ? (
-                <div className="smt-error" role="alert" data-error={preview.code}>
+                <div className="smt-error" role="alert" data-error={preview.code} data-tool-error={preview.message}>
                   <p>{preview.message}</p>
                   <button type="button" className="ss-secondary" onClick={() => setPreview({ phase: "empty" })}>{t.retry}</button>
                 </div>
@@ -517,20 +524,18 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
               </p>
             </>
           }
-          result={abcRead.phase === "empty" || abcRead.phase === "working" ? null : (
+          result={abcRead.phase === "done" ? (
             <div data-tool-output="playback" className="smt-result">
-              {abcRead.phase === "done" ? (
-                <>
-                  <StaffSvg detected notes={abcRead.detection.notes} staves={abcRead.detection.staves} width={abcRead.detection.width} height={abcRead.detection.height} />
-                  {playRow(abcRead.detection.notes)}
-                </>
-              ) : (
-                <div className="smt-error" role="alert" data-error={abcRead.code}>
-                  <p>{abcRead.message}</p>
-                </div>
-              )}
+              <StaffSvg detected notes={abcRead.detection.notes} staves={abcRead.detection.staves} width={abcRead.detection.width} height={abcRead.detection.height} />
+              {playRow(abcRead.detection.notes)}
             </div>
-          )}
+          ) : abcRead.phase === "error" ? (
+            <div data-tool-output="playback" className="smt-result">
+              <div className="smt-error" role="alert" data-error={abcRead.code}>
+                <p>{abcRead.message}</p>
+              </div>
+            </div>
+          ) : null}
         />
       </div>
     </div>
