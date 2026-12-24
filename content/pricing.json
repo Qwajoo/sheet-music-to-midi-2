@@ -147,6 +147,51 @@
             "item": "https://site.example/pricing/"
           }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do credits expire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every pack is a one-time purchase and its cloud pages never expire and stack with any credits you already have. Nothing renews automatically and there is no subscription to cancel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when a page fails?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The credit returns to your balance automatically, so a failed page costs nothing. If a page converts but the result looks plainly wrong, write through the [contact form](/contact/) with the input file and what you expected."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds are handled case by case through the [contact form](/contact/) within 14 days of purchase, mainly for technical failures we cannot fix. Unused credits on a working account can also be refunded in that window."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to use the free preview?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The free preview of page 1 or the first 12 measures runs in your browser with no sign-in and no credits — try it on the [PDF to MIDI converter](/pdf-to-midi/) right now. An account only exists once you buy a pack, at checkout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Page credit packs are the only paid product; you buy pages once and use them whenever you like."
+            }
+          }
+        ]
       }
     ]
   }

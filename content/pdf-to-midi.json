@@ -23,26 +23,26 @@
       "steps": [
         {
           "title": "Drop in your PDF",
-          "body": "Upload the score file. Multi-page PDFs are accepted; the free page preview reads page 1 or the first 12 measures, whichever ends first."
+          "body": "Upload the score file. Multi-page PDFs are accepted; the free page preview reads page 1, or the first 12 measures of the first page, whichever ends first."
         },
         {
           "title": "Check the preview",
-          "body": "The converted notes show on a staff view. Compare them against the printed notation you uploaded and spot any measure the model misread before paying for anything."
+          "body": "The converted notes show on a staff view with the detected key and a note count. Compare them against the printed page you uploaded and catch any measure the reader misread before spending anything."
         },
         {
           "title": "Play it back",
-          "body": "Play the preview through the in-browser piano to hear the two hands at tempo. The preview covers only page 1 or the first 12 measures; the download contains the complete score."
+          "body": "Play the preview through the built-in piano to hear both hands at tempo, and take the preview.mid the tool offers if you want the previewed notes in a DAW straight away."
         },
         {
           "title": "Unlock the full export",
-          "body": "Spend one page credit per score page to convert the complete PDF and download the MIDI file and MusicXML for your notation software or DAW."
+          "body": "Spend one page credit per score page to convert the complete PDF on the cloud recognition model, then download the MIDI file and MusicXML for your notation software or DAW."
         }
       ]
     },
     {
       "id": "free-vs-full",
       "title": "What the free preview shows and what credits unlock",
-      "body": "One line separates the two, and everything above it is free on your own device.",
+      "body": "The free preview runs entirely in your browser: you see the notes on a staff, hear them on the piano, and can download a small preview.mid of just the previewed notes. A credit conversion is a different job — each page goes to the cloud reader and the complete score comes back as MIDI and MusicXML.",
       "table": {
         "caption": "Free page preview versus a full credit conversion",
         "columns": [
@@ -116,11 +116,11 @@
       "items": [
         {
           "title": "Photos and scans",
-          "body": "Already have scan sheet music as JPG or PNG images? The image converter handles them on the same free-preview basis."
+          "body": "Already have sheet music as JPG or PNG images? The [image converter](/image-to-midi/) handles them on the same free-preview basis."
         },
         {
-          "title": "The reverse direction",
-          "body": "A MIDI file, MusicXML or ABC notation file can be turned into sheet music entirely in your browser, with no upload at all."
+          "title": "ABC notation playback",
+          "body": "The home tool's Notation tab reads ABC notation — pasted text or a picked file — and plays the notes in your browser with no upload. Going the other way, from a MIDI file back into sheet music, is not something the browser tool does."
         }
       ]
     }
@@ -128,7 +128,7 @@
   "faq": [
     {
       "question": "How accurate is PDF to MIDI conversion?",
-      "answer": "For clearly engraved printed notation, accuracy is high and the result usually needs small edits. Handwritten or poorly scanned pages read worse. The free preview exists so you judge accuracy on your own score before spending credits — it shows and plays page 1 or the first 12 measures, while the download contains the complete score."
+      "answer": "For clearly engraved printed notation, accuracy is high and the result usually needs small edits. Handwritten or poorly scanned pages read worse. The free preview exists so you judge accuracy on your own score before spending credits — it shows and plays page 1 or the first 12 measures, while the paid download contains the complete score."
     },
     {
       "question": "Does the MIDI file have separate hands?",
