@@ -198,7 +198,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
   onlyTabs?: Tab[];
 }) {
   const tabs: Tab[] = onlyTabs?.length ? onlyTabs : ["preview", "export", "abc"];
-  const [tab, setTab] = useState<Tab>(initialTab);
+  const [tab, setTab] = useState<Tab>(tabs.includes(initialTab as Tab) ? (initialTab as Tab) : (tabs[0] as Tab));
   const player = useRef<PianoPlayer>(null);
   if (!player.current) player.current = new PianoPlayer();
   const [, forceRender] = useState(0);
@@ -245,6 +245,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
   const [abcText, setAbcText] = useState(DEFAULT_ABC);
   const abc = useMemo(() => parseAbc(abcText), [abcText]);
   const [abcRead, setAbcRead] = useState<ReadState>({ phase: "empty" });
+  const [abcFile, setAbcFile] = useState<File | null>(null);
   const runAbcFile = useCallback(async (file: File) => {
     setAbcRead({ phase: "working", file, stage: "staff" });
     try {
@@ -269,11 +270,11 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
   >({ phase: "idle" });
 
   useEffect(() => {
-    if (tab !== "export" || me.checked) return;
+    if (me.checked) return;
     fetch("/api/auth/me").then((r) => r.json()).then((d: { user?: { email?: string } | null }) => {
       setMe({ checked: true, signedIn: Boolean(d.user), email: d.user?.email });
     }).catch(() => setMe({ checked: true, signedIn: false }));
-  }, [tab, me.checked]);
+  }, [me.checked]);
 
   const runExport = useCallback(async () => {
     if (!exportFile) return;
@@ -308,7 +309,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
   const fileInput = (onFile: (f: File) => void, accept: string, id: string, toolInput?: string) => (
     <Dropzone
       file={<input id={id} type="file" accept={accept} data-tool-input={toolInput} className="ss-native-file"
-        onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); }} />}
+        onChange={(e) => { const f = e.target.files?.[0]; if (f) { setTab(toolInput === "scorefile" ? "export" : toolInput === "musicfile" ? "abc" : "preview"); onFile(f); } }} />}
       choose={t.chooseFile}
     >
       <input type="file" accept={accept} aria-hidden="true" tabIndex={-1}
@@ -344,24 +345,28 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
     </div>
   );
 
-  const tabButton = (id: Tab, label: string) => (
-    <button type="button" className="smt-tab" role="tab" id={`tab-${id}`}
-      aria-selected={tab === id} aria-controls={`panel-${id}`}
-      onClick={() => { player.current?.stop(); setTab(id); }}>
-      {label}
-    </button>
-  );
+  const chip = (id: Tab, label: string) =>
+    tabs.includes(id) ? (
+      <button type="button" className="smt-tab" role="tab" id={`tab-${id}`} aria-selected={tab === id}
+        aria-controls={`panel-${id}`}
+        onClick={() => { setTab(id); try { history.replaceState(null, "", `#tool-${id}`); } catch { /* ignore */ } }}>
+        {label}
+      </button>
+    ) : null;
 
   return (
-    <div className="smt-converter" data-capability="free-page-preview" data-operation="sheet-to-midi">
+    <div className="smt-converter" data-operation="sheet-to-midi" data-state={preview.phase === "working" ? "working" : preview.phase === "done" ? "success" : preview.phase === "error" ? "error" : "idle"}>
+      {tabs.length > 1 ? (
       <div className="smt-tabs" role="tablist" aria-label="Converter modes">
-        {tabButton("preview", t.tabPreview)}
-        {tabButton("export", t.tabExport)}
-        {tabButton("abc", t.tabAbc)}
+        {chip("preview", t.tabPreview)}
+        {chip("export", t.tabExport)}
+        {chip("abc", t.tabAbc)}
       </div>
+      ) : null}
 
       {/* 1 · Free preview, on the visitor's own device */}
-      <div data-capability="free-page-preview" data-state={preview.phase === "working" ? "working" : preview.phase === "done" ? "success" : preview.phase === "error" ? "error" : "idle"} hidden={tab !== "preview"} id="panel-preview" role="tabpanel" aria-labelledby="tab-preview">
+      {tabs.includes("preview") ? (
+      <div data-capability="free-page-preview" data-operation="free-page-preview" data-state={preview.phase === "working" ? "working" : preview.phase === "done" ? "success" : preview.phase === "error" ? "error" : "idle"} id="panel-preview" role="tabpanel" aria-labelledby="tab-preview" hidden={tab !== "preview"}>
         <ToolFrame id="tool-preview" label={t.tabPreviewTitle}
           state={preview.phase === "working" ? "working" : preview.phase === "done" ? "success" : preview.phase === "error" ? "error" : "idle"}
           error={preview.phase === "error" ? preview.code : undefined}
@@ -412,9 +417,10 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
           </div>
         </ToolFrame>
       </div>
+      ) : null}
 
       {/* 2 · Full export, on the visitor's credits */}
-      <div data-capability="full-score-export" data-state={exportState.phase === "working" ? "working" : exportState.phase === "done" ? "success" : exportState.phase === "error" ? "error" : "idle"} hidden={tab !== "export"} id="panel-export" role="tabpanel" aria-labelledby="tab-export">
+      <div data-capability="full-score-export" data-operation="full-score-export" data-state={exportState.phase === "working" ? "working" : exportState.phase === "done" ? "success" : exportState.phase === "error" ? "error" : "idle"} hidden={tab !== "export"} id="panel-export" role="tabpanel" aria-labelledby="tab-export">
         <ToolFrame id="tool-export" label={t.tabExportTitle}
           state={exportState.phase === "working" ? "working" : exportState.phase === "done" ? "success" : exportState.phase === "error" ? "error" : "idle"}
           error={exportState.phase === "error" ? exportState.code : undefined}
@@ -424,11 +430,10 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
                 <div className="smt-signin">
                   <p>{t.exportNeedsSignIn}</p>
                   <p className="smt-hint">{t.exportSignInHint}</p>
-                  <a className="ss-primary" href="/api/auth/google/start">{t.signinStart}</a>
                 </div>
-              ) : (
+              ) : null}
                 <>
-                  {fileInput((f) => { setExportFile(f); setExportState({ phase: "idle" }); }, "application/pdf,image/png,image/jpeg", "export-file", undefined)}
+                  {fileInput((f) => { setExportFile(f); setExportState({ phase: "idle" }); }, "application/pdf,image/png,image/jpeg", "export-file", "scorefile")}
                   {fileName(exportFile)}
                   <Fields columns={2}>
                     <Field label={t.exportPick} htmlFor="pages-from">
@@ -442,7 +447,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
                   </Fields>
                   <p className="smt-hint">{t.exportCost}</p>
                   {exportFile ? (
-                    <PrimaryAction onClick={runExport} aria-busy={exportState.phase === "working"}
+                    <PrimaryAction className="primary" onClick={runExport} aria-busy={exportState.phase === "working"}
                       {...(exportState.phase === "working" ? { "aria-disabled": "true" as const } : {})}>
                       {exportState.phase === "working" ? t.working : t.exportAction}
                     </PrimaryAction>
@@ -452,7 +457,6 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
                     </PrimaryAction>
                   )}
                 </>
-              )}
               {exportState.phase === "working" ? <div className="smt-working" role="status"><p>{t.working}</p></div> : null}
               {exportState.phase === "error" ? (
                 <div className="smt-error" role="alert" data-error={exportState.code}>
@@ -482,20 +486,26 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
       </div>
 
       {/* 3 · ABC playback */}
-      <div data-capability="notation-file-playback" data-operation="tool-spec" data-state={abcRead.phase === "working" ? "working" : abcRead.phase === "done" || abc.notes.length ? "success" : "idle"} hidden={tab !== "abc"} id="panel-abc" role="tabpanel" aria-labelledby="tab-abc">
+      <div data-capability="notation-file-playback" data-operation="notation-file-playback" data-state={abcRead.phase === "working" ? "working" : abcRead.phase === "done" || abc.notes.length ? "success" : "idle"} hidden={tab !== "abc"} id="panel-abc" role="tabpanel" aria-labelledby="tab-abc">
         <ToolFrame id="tool-abc" label={t.tabAbcTitle} state={abcRead.phase === "working" ? "working" : abcRead.phase === "error" ? "error" : abcRead.phase === "done" || abc.notes.length ? "success" : "idle"}
           input={
             <>
               <Field label={t.abcLabel} htmlFor="abc-text">
-                <textarea id="abc-text" className="ss-input smt-abc" rows={6} value={abcText} spellCheck={false}
+                <textarea id="abc-text" data-tool-input="abctext" className="ss-input smt-abc" rows={6} value={abcText} spellCheck={false}
                   onChange={(e) => setAbcText(e.target.value)} />
               </Field>
               <p className="smt-hint">{t.abcHint}</p>
               <label className="ss-file ss-secondary" htmlFor="abc-file">
                 {t.abcFileLabel}
-                <input id="abc-file" type="file" accept="image/png,image/jpeg" data-tool-input="musicfile" className="ss-native-file"
-                  onChange={(e) => { const f = e.target.files?.[0]; if (f) runAbcFile(f); }} />
+                <input id="abc-file" type="file" accept="image/png,image/jpeg,application/pdf" data-tool-input="musicfile" className="ss-native-file"
+                  onChange={(e) => { const f = e.target.files?.[0]; if (f) { setTab("abc"); setAbcFile(f); } }} />
               </label>
+              {abcFile ? (
+                <PrimaryAction className="primary" data-jtbd-action="read-and-play" onClick={() => { if (abcFile) void runAbcFile(abcFile); }}
+                  aria-busy={abcRead.phase === "working"}>
+                  {abcRead.phase === "working" ? t.working : t.abcPlayFile}
+                </PrimaryAction>
+              ) : null}
               {playRow(abc.notes, undefined, "play-abc-file")}
               <p className="smt-result-head">
                 <strong>{formatMessage(t.abcNotesFound, { count: abc.notes.length })}</strong>

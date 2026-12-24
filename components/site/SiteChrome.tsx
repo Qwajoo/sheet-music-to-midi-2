@@ -23,7 +23,7 @@ export function SiteHeader({ config: siteConfig = config as unknown as SiteConfi
         <Link href="/" className="brand" aria-label={`${brand} — home`}>
           {brandLogo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={brandLogo} width={30} height={30} alt="" className="brand-logo" />
+            <img className="brand-logo" src={brandLogo} width={30} height={30} alt="" />
           ) : null}
           <span className="brand-name">{brand}</span>
         </Link>

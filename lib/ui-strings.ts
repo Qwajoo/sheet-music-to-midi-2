@@ -70,6 +70,7 @@ const primary = {
   abcAction: "Play this tune",
   abcFileLabel: "or load a page image instead",
   abcNotesFound: "{count} notes",
+  abcPlayFile: "Read the page and play it",
   trySample: "Try the sample page",
   signinStart: "Continue with Google",
   // contact form
