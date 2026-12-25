@@ -115,7 +115,22 @@
         },
         {
           "title": "ABC notation playback",
-          "body": "The home tool's Notation tab reads ABC notation — pasted text or a picked file — and plays the notes in your browser with no upload. Going the other way, from a MIDI file back into sheet music, is not something the browser tool does."
+          "body": "The [home tool](/)'s Notation tab reads ABC notation — pasted text or a picked file — and plays the notes in your browser with no upload. Going the other way, from a MIDI file back into sheet music, is not something the browser tool does."
+        }
+      ]
+    },
+    {
+      "id": "musicxml-abc",
+      "title": "MusicXML to MIDI and ABC to MIDI, free in the same tool",
+      "body": "Two file types sit next to the PDF on a musician's desk, and this site covers both from the same [sheet music to MIDI](/) tool.\n\nIf you have ABC notation, paste the text straight into the home tool's Notation tab. The notes turn into chips you can hear on the built-in piano at once — entirely in your browser, with nothing uploaded — so you can check the transcription before you trust it.\n\nMusicXML works the other way round: this tool's full conversions *produce* a .musicxml file (alongside the MIDI download), but the browser tool does not read a MusicXML file you already have. To turn existing MusicXML into MIDI, open it in MuseScore or your notation software and export a MIDI file there — or, if your MusicXML came from a printed score, re-convert that printed page here and take both files from the full export.",
+      "items": [
+        {
+          "title": "ABC notation to MIDI",
+          "body": "Paste ABC text into the Notation tab on the [home tool](/) and hear it played on the browser piano immediately. The preview's MIDI download captures the notes the free preview read."
+        },
+        {
+          "title": "MusicXML to MIDI",
+          "body": "The browser tool does not import .musicxml or .mxl files. Every full conversion here hands you MusicXML as well as MIDI; to convert MusicXML you already hold, use notation software such as MuseScore, or convert the printed source here instead."
         }
       ]
     }
@@ -140,6 +155,14 @@
     {
       "question": "How much does the full PDF export cost?",
       "answer": "Page credits are one-time packs that never expire, from $2.99 for 3 cloud pages to $19.99 for 100, with the price per page falling as the pack grows. The free page preview needs no credits and no account."
+    },
+    {
+      "question": "Can I convert MusicXML to MIDI?",
+      "answer": "Not by importing it: this site's browser tool does not read a .musicxml or .mxl file you already have. MusicXML works the other way round here — every full conversion exports a MusicXML file alongside the MIDI download. To turn existing MusicXML into MIDI, open it in MuseScore or your notation software and export a MIDI file there, or convert the printed source here and take both files from the full export."
+    },
+    {
+      "question": "Can I convert ABC notation to MIDI?",
+      "answer": "Yes. Paste your ABC notation into the home tool's Notation tab — it reads the notes and plays them on the built-in browser piano with no upload, and you can take a MIDI file of the previewed notes from the preview's MIDI download, free."
     }
   ],
   "schema": {

@@ -117,7 +117,16 @@ export function PageSections({ sections, title, heroText, legal }: {
               <h2 id={`${s.id}-h`} className="ss-h2">
                 {s.title}
               </h2>
-              {s.body ? <p className="smt-para">{richText(s.body)}</p> : null}
+              {s.body
+                ? s.body
+                    .split(/\n\n+/)
+                    .filter(Boolean)
+                    .map((para, pi) => (
+                      <p key={pi} className="smt-para">
+                        {richText(para)}
+                      </p>
+                    ))
+                : null}
               {s.table ? <Table table={s.table} /> : null}
               {s.steps?.length ? (
                 <ol className="ss-points smt-points">
