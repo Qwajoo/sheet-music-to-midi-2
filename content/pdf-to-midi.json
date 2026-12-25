@@ -55,35 +55,30 @@
               "Pages converted",
               "Page 1 or first 12 measures"
             ],
-            "status": "working",
-            "observedAt": "2026-12-24"
+            "status": "working"
           },
           {
             "cells": [
               "Where it runs",
               "In your browser, nothing uploaded"
             ],
-            "status": "working",
-            "observedAt": "2026-12-24"
+            "status": "working"
           },
           {
             "cells": [
               "Playback",
               "In-browser piano playback"
             ],
-            "status": "working",
-            "observedAt": "2026-12-24"
+            "status": "working"
           },
           {
             "cells": [
               "Downloads",
               "None"
             ],
-            "status": "working",
-            "observedAt": "2026-12-24"
+            "status": "working"
           }
-        ],
-        "lastCheckedAt": "2026-12-24"
+        ]
       }
     },
     {

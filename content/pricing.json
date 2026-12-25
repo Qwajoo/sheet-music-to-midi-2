@@ -17,22 +17,6 @@
       "body": "Each credit converts one page of a PDF or image score and returns itself if that page fails. Every pack is a one-time purchase — nothing renews and nothing expires.",
       "items": [
         {
-          "title": "Single Score — $2.99",
-          "body": "3 cloud pages, one-time. The one-off choice: convert one full score today, no account needed beyond checkout."
-        },
-        {
-          "title": "Starter Pack — $4.99",
-          "body": "15 cloud pages, one-time. About $0.33 a page, for a songbook or a few multi-page scores."
-        },
-        {
-          "title": "Plus Pack — $9.99",
-          "body": "40 cloud pages, one-time. About $0.25 a page — the everyday pack for a teacher or gigging player."
-        },
-        {
-          "title": "Max Pack — $19.99",
-          "body": "100 cloud pages, one-time. About $0.20 a page, the lowest price per page on the site. Best value for a large library."
-        },
-        {
           "title": "How checkout works",
           "body": "Payment runs through Stripe over an encrypted connection. Failed pages return their credit automatically, and unused credits never expire."
         }
@@ -60,8 +44,7 @@
               "$1.00",
               "One score, tried once"
             ],
-            "status": "working",
-            "observedAt": "2026-12-24"
+            "status": "working"
           },
           {
             "cells": [
@@ -71,8 +54,7 @@
               "$0.33",
               "A songbook or a few scores"
             ],
-            "status": "working",
-            "observedAt": "2026-12-24"
+            "status": "working"
           },
           {
             "cells": [
@@ -82,8 +64,7 @@
               "$0.25",
               "Regular, ongoing converting"
             ],
-            "status": "working",
-            "observedAt": "2026-12-24"
+            "status": "working"
           },
           {
             "cells": [
@@ -93,11 +74,9 @@
               "$0.20",
               "A large library at the lowest per-page price"
             ],
-            "status": "working",
-            "observedAt": "2026-12-24"
+            "status": "working"
           }
-        ],
-        "lastCheckedAt": "2026-12-24"
+        ]
       }
     },
     {

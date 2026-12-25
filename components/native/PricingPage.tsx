@@ -30,7 +30,7 @@ export default function PricingPage() {
               period="one-time"
               terms={pack.terms}
               featured={pack.featured}
-              features={[`${pack.pages} of sheet music converted to MIDI`, "Multi-page PDF and photo input", "MIDI download plus on-page preview", "Credits never expire"]}
+              features={[`${pack.pages} of sheet music converted to MIDI`, "Credits never expire"]}
               action={
                 <button type="button" className="ss-button ss-primary" disabled title="Checkout opens shortly">
                   Coming soon — {pack.price}

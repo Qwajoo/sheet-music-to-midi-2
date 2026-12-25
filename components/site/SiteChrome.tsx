@@ -19,28 +19,28 @@ export function SiteHeader({ config = siteConfigJson as SiteConfig, currentPath 
   const brand = (config as { brandName?: string }).brandName ?? "Sheet Music to MIDI";
   const brandLogo = config.brandLogo ?? undefined;
   return (
-    <header className="site-header">
+    <header className="ss-header ss-lines" data-chrome="site">
       <SiteEvents />
-      <div className="ss-shell header-row">
-        <Link href="/" className="brand" aria-label={`${brand} — home`}>
+      <div className="ss-header-row">
+        <Link href="/" className="ss-brand" aria-label={`${brand} — home`}>
           {config.brandLogo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img className="brand-logo" src={config.brandLogo} width={30} height={30} alt="" />
+            <span className="ss-brand-mark" aria-hidden="true"><img src={config.brandLogo} width={30} height={30} alt="" /></span>
           ) : null}
-          <span className="brand-name">{brand}</span>
+          <span className="ss-brand-name">{brand}</span>
         </Link>
-        <nav className="site-nav" aria-label="Main">
+        <nav className="ss-header-nav" aria-label="Main">
           {nav.map((l) => (
-            <Link key={l.href} href={l.href} className="nav-link" aria-current={ariaCurrent(l.href, path ?? currentPath)}>
+            <Link key={l.href} href={l.href} aria-current={ariaCurrent(l.href, path ?? currentPath)}>
               {l.label}
             </Link>
           ))}
           {navGroups.map((g) => (
-            <details key={g.label} className="nav-details">
+            <details key={g.label} className="ss-header-group">
               <summary>{g.label}</summary>
-              <div className="nav-pop">
+              <div className="ss-header-drop">
                 {g.items.map((l) => (
-                  <Link key={l.href} href={l.href} className="nav-link" aria-current={ariaCurrent(l.href, path ?? currentPath)}>
+                  <Link key={l.href} href={l.href} aria-current={ariaCurrent(l.href, path ?? currentPath)}>
                     {l.label}
                   </Link>
                 ))}
@@ -48,16 +48,20 @@ export function SiteHeader({ config = siteConfigJson as SiteConfig, currentPath 
             </details>
           ))}
         </nav>
-        <details className="nav-phone">
-          <summary aria-label="Menu">{/* label from the site's own strings */}Menu</summary>
-          <div className="nav-phone-panel">
-            {nav.concat(navGroups.flatMap((g) => g.items)).map((l) => (
-              <Link key={l.href} href={l.href} className="nav-link" aria-current={ariaCurrent(l.href, path ?? currentPath)}>
-                {l.label}
-              </Link>
-            ))}
-          </div>
-        </details>
+        <div className="ss-header-actions">
+          <details className="ss-header-menu">
+            <summary aria-label="Menu">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
+            </summary>
+            <nav className="ss-header-drawer" aria-label="Menu">
+              {nav.concat(navGroups.flatMap((g) => g.items)).map((l) => (
+                <Link key={l.href} href={l.href} aria-current={ariaCurrent(l.href, path ?? currentPath)}>
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          </details>
+        </div>
       </div>
     </header>
   );
