@@ -82,11 +82,12 @@ function Table({ table }: { table: NonNullable<Sec["table"]> }) {
 }
 
 /** The page's approved long copy: sections in content order, headings in order. */
-export function PageSections({ sections, title, heroText, legal }: {
+export function PageSections({ sections, title, heroText, legal, lastUpdated }: {
   sections: readonly Sec[];
   title?: string;
   heroText?: string;
   legal?: boolean;
+  lastUpdated?: string;
 }) {
   return (
     <>
@@ -104,6 +105,7 @@ export function PageSections({ sections, title, heroText, legal }: {
           aria-labelledby={s.id === "closing" ? undefined : `${s.id}-h`}
           data-reading={s.table || s.items?.length || s.steps?.length ? undefined : ""}
         >
+            <div className="ss-container">
           {s.id === "closing" ? (
             <div className="smt-closing">
               <h2 className="ss-h2">{s.title}</h2>
@@ -111,6 +113,11 @@ export function PageSections({ sections, title, heroText, legal }: {
               <a href="#panel-preview" className="ss-primary smt-closing-action">
                 Choose file
               </a>
+              {lastUpdated ? (
+                <p className="smt-last-updated">
+                  Last updated <time dateTime={lastUpdated}>{lastUpdated}</time>
+                </p>
+              ) : null}
             </div>
           ) : (
             <>
@@ -151,6 +158,7 @@ export function PageSections({ sections, title, heroText, legal }: {
             </>
           )}
           {i === sections.length - 1 ? null : null}
+            </div>
         </section>
       ))}
     </>
@@ -160,7 +168,8 @@ export function PageSections({ sections, title, heroText, legal }: {
 export function PageFaq({ items, title }: { items: readonly FaqEntry[]; title?: string }) {
   if (!items?.length) return null;
   return (
-    <section className="ss-section smt-faq" aria-labelledby="faq-h">
+    <section className="ss-section smt-faq" data-reading="" aria-labelledby="faq-h">
+      <div className="ss-container">
       <h2 id="faq-h" className="ss-h2">
         {title ?? "Questions"}
       </h2>
@@ -171,7 +180,8 @@ export function PageFaq({ items, title }: { items: readonly FaqEntry[]; title?: 
             <dd className="ss-faq-a">{richText(f.answer)}</dd>
           </div>
         ))}
-      </dl>
+        </dl>
+      </div>
     </section>
   );
 }

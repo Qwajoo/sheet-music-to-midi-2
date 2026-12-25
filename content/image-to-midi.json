@@ -40,6 +40,58 @@
       ]
     },
     {
+      "id": "limits",
+      "title": "What this converter reads, and what it doesn't",
+      "body": "The tool is built for printed notation: engraved scores, cleanly printed books and PDF-quality scans set in standard staff layout. Handwritten manuscripts, chalkboard-style lead sheets and photos of handwritten charts are outside what it can read reliably, and an honest tool says so rather than guessing notes. A free run reads page 1 or the first 12 measures, whichever comes first, entirely on your device. Everything past that free preview is cloud work: each additional page is sent to the site's server, where a stronger cloud recognition model reads it, and one page credit converts one page. A page credit pack is a one-time purchase; the credits never expire, and a page that fails to read is credited back automatically.",
+      "table": {
+        "caption": "Free preview and paid export",
+        "columns": [
+          "",
+          "Free preview",
+          "Full export"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Where it runs",
+              "In your browser",
+              "The site's server"
+            ],
+            "status": "working",
+            "recordKey": "img-midi-lane"
+          },
+          {
+            "cells": [
+              "How much",
+              "Page 1 or first 12 measures",
+              "Whole score, page by page"
+            ],
+            "status": "working",
+            "recordKey": "img-midi-amount"
+          },
+          {
+            "cells": [
+              "Files out",
+              "On-screen notes and playback",
+              "MIDI (.mid) and MusicXML"
+            ],
+            "status": "working",
+            "recordKey": "img-midi-files"
+          },
+          {
+            "cells": [
+              "Sign-in",
+              "None",
+              "None; checkout comes with buying"
+            ],
+            "status": "working",
+            "recordKey": "img-midi-signin"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
       "id": "scan-vs-photo",
       "title": "What a scan gives you that a photo can't",
       "body": "If the sheet music is worth converting well, a scanner beats the best phone shot, and a scan sheet music to MIDI job reads cleaner for reasons no camera setting fixes. When you have the choice, scan; the picture-to-MIDI tool accepts the file either way.\n\nA scanner lamps every square centimetre of the page from its own glass bed, so the lighting is even end to end: no glare hotspot over one measure, no shadow falling off toward the spine. It captures a true 300 dpi grayscale image — real pixel detail instead of the lens blur and automatic sharpening a phone applies — and it feeds the reader pages that come out deskewed and straight, with staff lines running level. A phone photo brings a brightness gradient, perspective tilt and compression artifacts; each one costs the recognition pass accuracy that a scan simply does not spend.",

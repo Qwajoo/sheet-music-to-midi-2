@@ -51,8 +51,29 @@
 .ss-skip { position: absolute; left: var(--ss-gutter, 16px); top: 0.75rem; z-index: 60; background: var(--accent, #D0344E); color: var(--on-accent, #fff); padding: 0.5rem 0.9rem; border-radius: 8px; transform: translateY(-250%); text-decoration: none; font-weight: 600; }
 .ss-skip:focus-visible { transform: none; }
 
-/* Reading measure: body copy and FAQ answers stay at a scannable line length (~45–90 chars) */
-.smt-para, .smt-lede, .ss-faq-a { max-width: 80ch; }
+/* One reading measure per page (post-launch advisories): body copy stays at a
+   scannable line length and every text column — prose, headings, the FAQ dl —
+   sits centred on that same measure, so right edges stop jumping and no
+   text-only section leaves an empty half beside it */
+.smt-para, .smt-lede, .ss-faq-a,
+.smt-section .ss-points,
+.smt-faq .ss-faq {
+  max-width: var(--ss-measure, 50rem);
+}
+/* Headings share the prose measure in px, not ch: their larger type would push
+   80ch past the container and leave headings wider than the text under them.
+   Text-only sections carry data-reading, so frame.css centres their whole
+   .ss-container on the one measure at >=60rem; headings cap at that measure. */
+:where(.smt-section, .smt-faq) > .ss-container > .ss-h2 { max-width: 50rem; }
+
+/* Narrow screens: the label column of the free-vs-full tables keeps its words on
+   one line; the table itself scrolls inside .ss-scroll if it then overflows */
+@media (max-width: 480px) {
+  .smt-table th:first-child, .smt-table td:first-child { min-width: 11rem; white-space: nowrap; }
+}
+
+/* The "Last updated" marker sits inside the closing section, under its action */
+.smt-last-updated { max-width: 80ch; margin-inline: auto; margin-block: var(--ss-related, 0.5rem) 0; color: var(--text-muted, inherit); font-size: 0.875rem; text-align: center; }
 
 /* Step/item lists: each item's bold lead sits on its own line so the list scans */
 .smt-points .smt-step-title { display: block; }

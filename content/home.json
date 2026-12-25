@@ -45,11 +45,33 @@
       "body": "Every unlocked conversion gives you the same notes in both formats.",
       "table": {
         "caption": "What each output is for",
-        "columns": ["File", "Made for", "What it keeps"],
+        "columns": [
+          "File",
+          "Made for",
+          "What it keeps"
+        ],
         "rows": [
-          { "cells": ["MIDI", "DAWs — GarageBand, Logic, Ableton", "Notes, timing, velocity: change instruments, tempo and mix, or build a track around the part"] },
-          { "cells": ["MusicXML", "MuseScore, Sibelius", "The notation itself: staves, clefs, every pitch and length — print, transpose, or correct a misread note"] },
-          { "cells": ["ABC notation", "The tool's Notation tab", "Paste the text and hear it as note chips on the piano, entirely in your browser, no upload"] }
+          {
+            "cells": [
+              "MIDI",
+              "DAWs — GarageBand, Logic, Ableton",
+              "Notes, timing, velocity: change instruments, tempo and mix, or build a track around the part"
+            ]
+          },
+          {
+            "cells": [
+              "MusicXML",
+              "MuseScore, Sibelius",
+              "The notation itself: staves, clefs, every pitch and length — print, transpose, or correct a misread note"
+            ]
+          },
+          {
+            "cells": [
+              "ABC notation",
+              "The tool's Notation tab",
+              "Paste the text and hear it as note chips on the piano, entirely in your browser, no upload"
+            ]
+          }
         ]
       }
     },
@@ -78,10 +100,23 @@
       "body": "The free preview is measured against what paid tools already charge for.",
       "table": {
         "caption": "Here, next to the paid alternatives",
-        "columns": ["On this site", "Typical paid tools"],
+        "columns": [
+          "On this site",
+          "Typical paid tools"
+        ],
         "rows": [
-          { "cells": ["The free preview runs on your own page, and you hear it before any payment", "sheetmusictomidi.net's free tier plays built-in samples only; Songscription's free plan allows one page a day, no download"] },
-          { "cells": ["Packs are one-time purchases whose credits never expire", "Lacuna charges $2.99 to unlock a single download; sheetmusictomidi.net sells packs from $4.99 for 15 pages whose credits expire after 12 months"] }
+          {
+            "cells": [
+              "The free preview runs on your own page, and you hear it before any payment",
+              "sheetmusictomidi.net's free tier plays built-in samples only; Songscription's free plan allows one page a day, no download"
+            ]
+          },
+          {
+            "cells": [
+              "Packs are one-time purchases whose credits never expire",
+              "Lacuna charges $2.99 to unlock a single download; sheetmusictomidi.net sells packs from $4.99 for 15 pages whose credits expire after 12 months"
+            ]
+          }
         ]
       }
     },
@@ -245,5 +280,6 @@
         ]
       }
     ]
-  }
+  },
+  "lastUpdated": "2026-12-24"
 }

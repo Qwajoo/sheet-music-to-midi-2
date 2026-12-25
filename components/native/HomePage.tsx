@@ -14,7 +14,7 @@ export default function HomePage() {
       </HeroTool>
       <PageSections sections={home.sections.filter((s) => s.id !== "closing")} />
       <PageFaq items={home.faq} title="Questions about the converter" />
-      <PageSections sections={home.sections.filter((s) => s.id === "closing")} />
+      <PageSections sections={home.sections.filter((s) => s.id === "closing")} lastUpdated={home.lastUpdated} />
     </Page>
   );
 }
