@@ -12,8 +12,9 @@ export default function PdfToMidiPage() {
       <HeroTool id="tool" title={content.h1} intro={content.heroText}>
         <ConverterTool strings={t} onlyTabs={["preview"]} />
       </HeroTool>
-      <PageSections sections={content.sections} />
+      <PageSections sections={content.sections.filter((s) => s.id !== "closing")} />
       <PageFaq items={content.faq} title="PDF to MIDI questions" />
+      <PageSections sections={content.sections.filter((s) => s.id === "closing")} />
     </Page>
   );
 }

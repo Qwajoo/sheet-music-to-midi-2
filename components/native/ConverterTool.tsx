@@ -384,11 +384,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
               {fileInput((f) => setPreview({ phase: "ready", file: f }), "application/pdf,image/png,image/jpeg", "preview-file", "score")}
               {fileName(preview.phase !== "empty" && preview.phase !== "working" ? preview.file : null)}
               {preview.phase === "working" ? stageLine(preview.stage) : null}
-              {preview.phase === "empty" ? (
-                <PrimaryAction aria-disabled="true" hint={t.notReadyFile} onClick={(e) => e.preventDefault()}>
-                  {t.notReadyFile}
-                </PrimaryAction>
-              ) : (
+              {preview.phase === "empty" ? null : (
                 <PrimaryAction className="primary" data-jtbd-action="read-page"
                   aria-disabled={preview.phase === "working" ? "true" : undefined}
                   onClick={() => { if (preview.phase !== "working" && "file" in preview) void runPreview(preview.file); }}>
@@ -466,11 +462,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
                       {...(exportState.phase === "working" ? { "aria-disabled": "true" as const } : {})}>
                       {exportState.phase === "working" ? t.working : t.exportAction}
                     </PrimaryAction>
-                  ) : (
-                    <PrimaryAction aria-disabled="true" hint={t.notReadyFile} onClick={(e) => e.preventDefault()}>
-                      {t.notReadyFile}
-                    </PrimaryAction>
-                  )}
+                  ) : null}
                 </>
               {exportState.phase === "working" ? <div className="smt-working" role="status"><p>{t.working}</p></div> : null}
               {exportState.phase === "error" ? (

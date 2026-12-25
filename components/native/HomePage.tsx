@@ -12,8 +12,9 @@ export default function HomePage() {
       <HeroTool id="tool" title={home.h1} intro={home.heroText}>
         <ConverterTool strings={t} />
       </HeroTool>
-      <PageSections sections={home.sections} />
+      <PageSections sections={home.sections.filter((s) => s.id !== "closing")} />
       <PageFaq items={home.faq} title="Questions about the converter" />
+      <PageSections sections={home.sections.filter((s) => s.id === "closing")} />
     </Page>
   );
 }

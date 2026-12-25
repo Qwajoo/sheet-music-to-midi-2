@@ -50,3 +50,15 @@
 /* Skip link: hidden until focused, then it lands on the page's content edge */
 .ss-skip { position: absolute; left: var(--ss-gutter, 16px); top: 0.75rem; z-index: 60; background: var(--accent, #D0344E); color: var(--on-accent, #fff); padding: 0.5rem 0.9rem; border-radius: 8px; transform: translateY(-250%); text-decoration: none; font-weight: 600; }
 .ss-skip:focus-visible { transform: none; }
+
+/* Reading measure: body copy and FAQ answers stay at a scannable line length (~45–90 chars) */
+.smt-para, .smt-lede, .ss-faq-a { max-width: 80ch; }
+
+/* Step/item lists: each item's bold lead sits on its own line so the list scans */
+.smt-points .smt-step-title { display: block; }
+.smt-points > li { align-items: start; }
+
+/* In the picker, the available step — choosing a file — carries the primary accent;
+   the next action takes the emphasis once a file is selected */
+.ss-hero-tool .ss-drop > .ss-file { border: 0; background: var(--accent, CanvasText); color: var(--on-accent, Canvas); }
+.ss-hero-tool .ss-drop > .ss-file:where(:hover, :focus-visible) { border-color: transparent; filter: brightness(1.06); }

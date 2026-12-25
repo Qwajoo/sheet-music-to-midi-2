@@ -108,8 +108,8 @@ export function PageSections({ sections, title, heroText, legal }: {
             <div className="smt-closing">
               <h2 className="ss-h2">{s.title}</h2>
               {s.body ? <p className="smt-para">{richText(s.body)}</p> : null}
-              <a href="#tool" className="ss-primary smt-closing-action">
-                Back to the converter
+              <a href="#panel-preview" className="ss-primary smt-closing-action">
+                Choose file
               </a>
             </div>
           ) : (
@@ -129,7 +129,7 @@ export function PageSections({ sections, title, heroText, legal }: {
                 : null}
               {s.table ? <Table table={s.table} /> : null}
               {s.steps?.length ? (
-                <ol className="ss-points smt-points">
+                <ol className="ss-points smt-points" data-columns={(s.steps?.length ?? 0) > 2 ? "2" : undefined}>
                   {s.steps.map((st, j) => (
                     <li key={st.title ?? j}>
                       {st.title ? <strong className="smt-step-title">{richText(st.title)}</strong> : null}
@@ -139,7 +139,7 @@ export function PageSections({ sections, title, heroText, legal }: {
                 </ol>
               ) : null}
               {s.items?.length ? (
-                <ul className="ss-points smt-points">
+                <ul className="ss-points smt-points" data-columns={(s.items?.length ?? 0) > 2 ? "2" : undefined}>
                   {s.items.map((it, j) => (
                     <li key={it.title ?? j}>
                       {it.title ? <strong className="smt-step-title">{richText(it.title)}</strong> : null}
