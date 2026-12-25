@@ -228,6 +228,10 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
     setPreview({ phase: "working", file, stage: "staff" });
     try {
       const det = await readPage(file, (stage) => setPreview((s) => (s.phase === "working" ? { ...s, stage } : s)));
+      if (!det.notes.length) {
+        setPreview({ phase: "error", file, code: "no_notes", message: t.errNoMusic });
+        return;
+      }
       setPreview({ phase: "done", detection: det, file });
     } catch (err) {
       const code = err instanceof SheetReadError ? err.code : "unreadable";
@@ -301,6 +305,10 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
           formats: data.formats ?? ["mid", "musicxml"],
           pageResults: data.pages ?? [],
         });
+        const pageResults = data.pages ?? [];
+        if (pageResults.length > 0 && pageResults.every((p: { ok?: boolean }) => !p.ok)) {
+          setExportState({ phase: "error", code: "no_notes", message: t.errNoMusic });
+        }
       }
     } catch {
       setExportState({ phase: "error", code: "network", message: t.errConvert });
@@ -356,7 +364,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
     ) : null;
 
   return (
-    <div className="smt-converter" data-operation="sheet-to-midi" data-state={preview.phase === "working" ? "working" : preview.phase === "done" ? "success" : preview.phase === "error" ? "error" : "idle"}>
+    <div className="smt-converter" data-tool="sheet-to-midi" data-operation="sheet-to-midi" data-state={preview.phase === "working" ? "working" : preview.phase === "done" ? "success" : preview.phase === "error" ? "error" : "idle"}>
       {tabs.length > 1 ? (
       <div className="smt-tabs" role="tablist" aria-label="Converter modes">
         {chip("preview", t.tabPreview)}
@@ -367,7 +375,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
 
       {/* 1 · Free preview, on the visitor's own device */}
       {tabs.includes("preview") ? (
-      <div data-capability="free-page-preview" data-operation="free-page-preview" data-state={preview.phase === "working" ? "working" : preview.phase === "done" ? "success" : preview.phase === "error" ? "error" : "idle"} id="panel-preview" role="tabpanel" aria-labelledby="tab-preview" hidden={tab !== "preview"}>
+      <div data-tool="sheet-to-midi" data-capability="free-page-preview" data-operation="free-page-preview" data-state={preview.phase === "working" ? "working" : preview.phase === "done" ? "success" : preview.phase === "error" ? "error" : "idle"} id="panel-preview" role="tabpanel" aria-labelledby="tab-preview" hidden={tab !== "preview"}>
         <ToolFrame id="tool-preview" label={t.tabPreviewTitle}
           state={preview.phase === "working" ? "working" : preview.phase === "done" ? "success" : preview.phase === "error" ? "error" : "idle"}
           error={preview.phase === "error" ? preview.code : undefined}
@@ -427,7 +435,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
       ) : null}
 
       {/* 2 · Full export, on the visitor's credits */}
-      <div data-capability="full-score-export" data-operation="full-score-export" data-state={exportState.phase === "working" ? "working" : exportState.phase === "done" ? "success" : exportState.phase === "error" ? "error" : "idle"} hidden={tab !== "export"} id="panel-export" role="tabpanel" aria-labelledby="tab-export">
+      <div data-tool="sheet-to-midi" data-capability="full-score-export" data-operation="full-score-export" data-state={exportState.phase === "working" ? "working" : exportState.phase === "done" ? "success" : exportState.phase === "error" ? "error" : "idle"} hidden={tab !== "export"} id="panel-export" role="tabpanel" aria-labelledby="tab-export">
         <ToolFrame id="tool-export" label={t.tabExportTitle}
           state={exportState.phase === "working" ? "working" : exportState.phase === "done" ? "success" : exportState.phase === "error" ? "error" : "idle"}
           error={exportState.phase === "error" ? exportState.code : undefined}
@@ -493,7 +501,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
       </div>
 
       {/* 3 · ABC playback */}
-      <div data-capability="notation-file-playback" data-operation="notation-file-playback" data-state={abcRead.phase === "working" ? "working" : abcRead.phase === "done" || abc.notes.length ? "success" : "idle"} hidden={tab !== "abc"} id="panel-abc" role="tabpanel" aria-labelledby="tab-abc">
+      <div data-tool="sheet-to-midi" data-capability="notation-file-playback" data-operation="notation-file-playback" data-state={abcRead.phase === "working" ? "working" : abcRead.phase === "done" || abc.notes.length ? "success" : "idle"} hidden={tab !== "abc"} id="panel-abc" role="tabpanel" aria-labelledby="tab-abc">
         <ToolFrame id="tool-abc" label={t.tabAbcTitle} state={abcRead.phase === "working" ? "working" : abcRead.phase === "error" ? "error" : abcRead.phase === "done" || abc.notes.length ? "success" : "idle"}
           input={
             <>
