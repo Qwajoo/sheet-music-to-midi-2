@@ -39,9 +39,31 @@ type Sec = {
     rows?: readonly { cells: readonly string[]; status?: string; recordKey?: string }[];
     lastCheckedAt?: string;
   };
+  flow?: readonly string[];
 };
 
 type FaqEntry = { question: string; answer: string };
+
+/** A small code-drawn pipeline (no photography): the tool's own stages. */
+function FlowDiagram({ stages }: { stages: readonly string[] }) {
+  return (
+    <figure className="smt-flow" aria-label={stages.join(", ")}>
+      {stages.map((label, i) => (
+        <span key={i} className="smt-flow-step">
+          <span className="smt-flow-dot" aria-hidden="true">
+            {i + 1}
+          </span>
+          {label}
+          {i < stages.length - 1 ? (
+            <span className="smt-flow-arrow" aria-hidden="true">
+              →
+            </span>
+          ) : null}
+        </span>
+      ))}
+    </figure>
+  );
+}
 
 function Table({ table }: { table: NonNullable<Sec["table"]> }) {
   const rows = table.rows ?? [];
@@ -134,6 +156,7 @@ export function PageSections({ sections, title, heroText, legal, lastUpdated }: 
                       </p>
                     ))
                 : null}
+              {s.flow?.length ? <FlowDiagram stages={s.flow} /> : null}
               {s.table ? <Table table={s.table} /> : null}
               {s.steps?.length ? (
                 <ol className="ss-points smt-points" data-columns={(s.steps?.length ?? 0) > 2 ? "2" : undefined}>

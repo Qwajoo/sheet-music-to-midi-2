@@ -37,6 +37,12 @@
           "title": "Unlock the full export",
           "body": "Cloud pages convert the whole score and export .mid and MusicXML. A page that fails to convert returns its credit automatically."
         }
+      ],
+      "flow": [
+        "Printed page",
+        "Read in your browser",
+        "Notes as chips",
+        ".mid · MusicXML"
       ]
     },
     {

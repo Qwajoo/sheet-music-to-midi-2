@@ -93,6 +93,14 @@
 .ss-plan-amount { line-height: 1.05; }
 .ss-plan-price .ss-plan-period { line-height: 1.2; }
 
+/* A small code-drawn pipeline figure for text-only sections: gives the eye a
+   resting point inside the same reading measure, styled from the kit's tokens
+   (no photography, no page-local override) */
+.smt-flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 0.6rem; max-width: var(--ss-measure, 50rem); margin-inline: auto; margin-block: var(--ss-related, 1rem); font-size: 0.875rem; color: var(--text-muted, inherit); }
+.smt-flow-step { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--border, color-mix(in srgb, CanvasText 15%, Canvas)); border-radius: var(--radius, 0.5rem); padding: 0.3rem 0.7rem; background: var(--surface, Canvas); color: inherit; }
+.smt-flow-dot { display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; border-radius: 999px; background: var(--accent, CanvasText); color: var(--on-accent, Canvas); font-size: 0.75rem; font-weight: 600; }
+.smt-flow-arrow { color: var(--text-muted, inherit); }
+
 /* In the picker, the available step — choosing a file — carries the primary accent;
    the next action takes the emphasis once a file is selected */
 .ss-hero-tool .ss-drop > .ss-file { border: 0; background: var(--accent, CanvasText); color: var(--on-accent, Canvas); }
