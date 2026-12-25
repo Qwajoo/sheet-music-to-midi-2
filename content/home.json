@@ -23,109 +23,96 @@
       "steps": [
         {
           "title": "Upload one page",
-          "body": "Drop in a [pdf sheet music](/pdf-to-midi/) file, a scan, or a photo taken with your phone. The free conversion reads the first page of the file, up to 12 measures, with no account and nothing to install."
+          "body": "A [PDF](/pdf-to-midi/), a scan or a phone photo. The first page, up to 12 measures, is free with no account."
         },
         {
-          "title": "The notes are read on your device",
-          "body": "The reader finds the five staff lines of each system, then reads the noteheads sitting between them into playable note data — entirely in your browser, so the file never leaves your device during the preview."
+          "title": "Read on your device",
+          "body": "Staff lines and noteheads are read in your browser, so the file never leaves your device."
         },
         {
-          "title": "Hear it before you download",
-          "body": "The result shows the key, the note count and the notes themselves as chips, and a Play button plays them on a built-in piano tone. When the preview sounds right, download preview.mid to keep it."
+          "title": "Hear it first",
+          "body": "The key, the note count and the notes appear as chips; Play sounds them on a built-in piano. Keep preview.mid free."
         },
         {
           "title": "Unlock the full export",
-          "body": "For the whole score, cloud pages convert the complete PDF or image run and download .mid and MusicXML files. A page that fails to convert returns its credit automatically."
+          "body": "Cloud pages convert the whole run to .mid and MusicXML, from $2.99. A failed page returns its credit automatically."
         }
       ]
     },
     {
       "id": "formats",
       "title": "Two files, two programs",
-      "body": "Every unlocked conversion gives you the same notes in both formats, each for the kind of program you are heading to next.",
+      "body": "Every unlocked conversion gives you the same notes in both files.",
+      "table": {
+        "caption": "Two files, two kinds of program",
+        "columns": ["File", "What it holds", "Open it in"],
+        "rows": [
+          { "cells": ["MIDI (.mid)", "Which notes play, when and how hard — not audio", "GarageBand, Logic, Ableton"] },
+          { "cells": ["MusicXML", "The notation itself: staves, clefs, every pitch and length", "MuseScore, Sibelius"] }
+        ]
+      },
       "items": [
         {
-          "title": "A MIDI file for your DAW",
-          "body": "A MIDI file stores which notes are played, when and how hard — not audio. DAW import into GarageBand, Logic or Ableton lets you change instruments, tempo and mix, or build a track around the part."
-        },
-        {
-          "title": "A MusicXML file for notation software",
-          "body": "MusicXML keeps the notation itself: staves, clefs and every note's pitch and length. Open it in MuseScore or Sibelius to print it, transpose it, or correct a note the recognition misread."
-        },
-        {
           "title": "Play ABC notation",
-          "body": "The tool's Notation tab takes ABC notation text — paste it straight in — and turns it into note chips you can hear played on the piano at once, entirely in your browser with no upload."
+          "body": "Paste ABC text into the tool's Notation tab and hear it on the piano at once — no upload."
         }
       ]
     },
     {
       "id": "limits",
       "title": "What it reads, and what it doesn't",
-      "body": "Recognition is strong on clean printed music and honest about its limits everywhere else. Playback comes before download precisely so a misread note never reaches your files unheard.",
-      "items": [
-        {
-          "title": "Printed notation only",
-          "body": "Engraved scores, method books, hymnals and clean printouts read well. Handwritten manuscripts and handwriting-style fonts are outside what it can read reliably."
-        },
-        {
-          "title": "No audio transcription",
-          "body": "This tool converts notation, not recordings. A song file or a video clip is a different job, and no setting here will turn sound into MIDI."
-        },
-        {
-          "title": "The scan decides a lot",
-          "body": "A sharp, flat, evenly lit page reads far better than a wrinkled or angled photo — see the [image to MIDI converter](/image-to-midi/) for photo-specific guidance, and how to photograph a page in the questions below."
-        }
-      ]
+      "body": "Playback comes before download precisely so a misread note never reaches your files unheard.",
+      "table": {
+        "caption": "What the reader can and cannot read",
+        "columns": ["Input", "How it reads"],
+        "rows": [
+          { "cells": ["Engraved scores, method books, hymnals, clean printouts", "Reads well"] },
+          { "cells": ["Handwriting and handwriting-style fonts", "Not supported"] },
+          { "cells": ["Audio or video recordings", "A different job — this reads notation, not sound"] },
+          { "cells": ["Wrinkled, angled or shadowed photos", "Reads poorly — see the [image to MIDI converter](/image-to-midi/)"] }
+        ]
+      }
     },
     {
       "id": "why-here",
       "title": "Why convert here",
-      "body": "The market for this job is real, and paid tools already serve it — so the free preview here is measured against what they charge for.",
+      "body": "Paid tools already serve this job, so the free preview here is measured against what they charge for.",
       "items": [
         {
-          "title": "The free preview works on your own file",
-          "body": "sheetmusictomidi.net's free tier plays built-in samples only, and Songscription's free plan allows one page a day with no download — both as of 27 Dec 2026. Here the preview runs on your own page."
+          "title": "Free preview on your own file",
+          "body": "Others' free tiers play built-in samples only or allow one page a day with no download (as of 27 Dec 2026). Here the preview runs on your page."
         },
         {
           "title": "You hear the result first",
-          "body": "Playback and the note count come before any download or payment, so you judge the recognition with your own ears before you unlock."
+          "body": "Playback and the note count come before any download or payment."
         },
         {
           "title": "Pay once, not forever",
-          "body": "Packs are one-time purchases whose credits never expire. For comparison, Lacuna charges $2.99 to unlock a single download (as of 27 Dec 2026), and sheetmusictomidi.net sells packs from $4.99 for 15 pages whose credits expire after 12 months (as of 27 Dec 2026)."
+          "body": "Packs are one-time from $2.99 and credits never expire; elsewhere a single download can cost $2.99 or packs expire after 12 months (as of 27 Dec 2026). See [pricing](/pricing/)."
         }
       ]
     },
     {
       "id": "support",
       "title": "Who uses it, and how to reach us",
-      "body": "This is an independent site run by its owner, built for one job: turning the paper in front of a musician into files their software can use. Three groups use it most, and the contact form on the [contact page](/contact/) is the way to reach the owner for anything else.",
+      "body": "An independent site run by its owner, built for one job. Reach the owner any time through the [contact form](/contact/).",
       "items": [
-        {
-          "title": "Piano learners and parents",
-          "body": "A lesson page is usually one system at a time. Convert that page, hear it at full tempo in the browser, then practice — or send the MIDI to a keyboard's learning mode or Synthesia."
-        },
-        {
-          "title": "Choir and band players",
-          "body": "Turn this week's piece into a file you can transpose or slow down, and rehearse your own line while the full arrangement plays."
-        },
-        {
-          "title": "Arrangers and producers",
-          "body": "Bring an old score or a band part into your project as MIDI instead of playing every line in by hand, then arrange on top of it."
-        }
+        { "title": "Piano learners and parents", "body": "Convert a lesson page, hear it at full tempo, practise — or send it to Synthesia." },
+        { "title": "Choir and band players", "body": "Transpose or slow down this week's piece and rehearse your own line." },
+        { "title": "Arrangers and producers", "body": "Bring an old score in as MIDI instead of playing every line in by hand." }
       ],
       "steps": [
         {
           "title": "When a result looks wrong",
-          "body": "Write through the contact form and include the file you uploaded and the result you expected — the measure, the note, what the playback got wrong. That is what makes a fix possible."
+          "body": "Write via the contact form with the file, the measure and what the playback got wrong."
         },
         {
-          "title": "When a page fails to convert",
-          "body": "The credit for a failed page returns to your account automatically, and the rest of the job still finishes. If a credit did not come back, say so in the same form."
+          "title": "If a credit did not come back",
+          "body": "A failed page's credit returns automatically; if one did not, say so in the same form."
         },
         {
           "title": "Refunds and billing",
-          "body": "Charges made in error, duplicate charges and failed unlocks are handled through the refund policy, reachable from the pricing page and the site footer. A billing question starts at the contact form."
+          "body": "Charges in error are handled under the refund policy, linked from [pricing](/pricing/) and the footer."
         }
       ]
     },

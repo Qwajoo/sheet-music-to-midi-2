@@ -385,9 +385,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
               {fileName(preview.phase !== "empty" && preview.phase !== "working" ? preview.file : null)}
               {preview.phase === "working" ? stageLine(preview.stage) : null}
               {preview.phase === "empty" ? (
-                <PrimaryAction aria-disabled="true" hint={t.notReadyFile} onClick={(e) => e.preventDefault()}>
-                  {t.notReadyFile}
-                </PrimaryAction>
+                <p className="smt-hint">{t.notReadyFile}</p>
               ) : (
                 <PrimaryAction className="primary" data-jtbd-action="read-page"
                   aria-disabled={preview.phase === "working" ? "true" : undefined}
@@ -467,9 +465,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
                       {exportState.phase === "working" ? t.working : t.exportAction}
                     </PrimaryAction>
                   ) : (
-                    <PrimaryAction aria-disabled="true" hint={t.notReadyFile} onClick={(e) => e.preventDefault()}>
-                      {t.notReadyFile}
-                    </PrimaryAction>
+                    <p className="smt-hint">{t.notReadyFile}</p>
                   )}
                 </>
               {exportState.phase === "working" ? <div className="smt-working" role="status"><p>{t.working}</p></div> : null}

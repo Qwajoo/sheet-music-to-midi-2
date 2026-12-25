@@ -108,8 +108,8 @@ export function PageSections({ sections, title, heroText, legal }: {
             <div className="smt-closing">
               <h2 className="ss-h2">{s.title}</h2>
               {s.body ? <p className="smt-para">{richText(s.body)}</p> : null}
-              <a href="#tool" className="ss-primary smt-closing-action">
-                Back to the converter
+              <a href="#panel-preview" className="ss-primary smt-closing-action">
+                Choose file
               </a>
             </div>
           ) : (

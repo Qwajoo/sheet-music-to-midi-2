@@ -9,11 +9,15 @@ export default function HomePage() {
   const t = uiStringsFor("en");
   return (
     <Page contentKey="home">
-      <HeroTool id="tool" title={home.h1} intro={home.heroText}>
+      <HeroTool id="tool" title={home.h1}>
         <ConverterTool strings={t} />
       </HeroTool>
-      <PageSections sections={home.sections} />
+      <div className="ss-hero-intro">
+        <p className="smt-lede">{home.heroText}</p>
+      </div>
+      <PageSections sections={home.sections.filter((s) => s.id !== "closing")} />
       <PageFaq items={home.faq} title="Questions about the converter" />
+      <PageSections sections={home.sections.filter((s) => s.id === "closing")} />
     </Page>
   );
 }
