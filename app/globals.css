@@ -56,7 +56,11 @@
 
 /* Step/item lists: each item's bold lead sits on its own line so the list scans */
 .smt-points .smt-step-title { display: block; }
-.smt-points > li { align-items: start; }
+/* title and body stay in the content column beside the marker (never separate
+   grid items/rows), so each item reads as one paragraph at the kit's line height */
+.smt-points > li { align-items: start; row-gap: 0; }
+.smt-points > li > .smt-step-title,
+.smt-points > li > .smt-step-body { grid-column: 2; }
 
 /* In the picker, the available step — choosing a file — carries the primary accent;
    the next action takes the emphasis once a file is selected */

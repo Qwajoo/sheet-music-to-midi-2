@@ -78,12 +78,11 @@
       "body": "The free preview is measured against what paid tools already charge for.",
       "table": {
         "caption": "Here, next to the paid alternatives",
-        "columns": ["On this site", "Typical paid tools (checked 27 Dec 2026)"],
+        "columns": ["On this site", "Typical paid tools"],
         "rows": [
           { "cells": ["The free preview runs on your own page, and you hear it before any payment", "sheetmusictomidi.net's free tier plays built-in samples only; Songscription's free plan allows one page a day, no download"] },
           { "cells": ["Packs are one-time purchases whose credits never expire", "Lacuna charges $2.99 to unlock a single download; sheetmusictomidi.net sells packs from $4.99 for 15 pages whose credits expire after 12 months"] }
-        ],
-        "lastCheckedAt": "2026-12-27"
+        ]
       }
     },
     {
