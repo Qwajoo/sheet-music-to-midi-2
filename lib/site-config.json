@@ -5,6 +5,7 @@
   "domain": "sheet-music-to-midi-2.shipsite-preview.dev",
   "language": "en",
   "locales": [],
+  "analyticsTags": { "ga4": "G-T16SEKWF3T" },
   "routes": [
     {
       "path": "/",
@@ -1489,5 +1490,8 @@
       "google_sign_in"
     ],
     "reviewPricing": true
+  },
+  "analyticsTags": {
+    "ga4": "G-T16SEKWF3T"
   }
 }
