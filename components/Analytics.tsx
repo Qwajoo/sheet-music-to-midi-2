@@ -36,8 +36,8 @@ export function Analytics() {
     // GA4
     if (typeof tags.ga4 === "string" && tags.ga4) {
       const dataLayer = ((w.dataLayer as unknown[]) ||= []);
-      w.gtag = function gtag(...args: unknown[]) {
-        dataLayer.push(args);
+      w.gtag = function gtag(this: unknown) {
+        dataLayer.push(arguments);
       };
       const gtag = w.gtag as (...a: unknown[]) => void;
       gtag("js", new Date());
@@ -55,9 +55,9 @@ export function Analytics() {
     if (typeof tags.clarity === "string" && tags.clarity) {
       w.clarity =
         w.clarity ||
-        function (...args: unknown[]) {
+        function (this: unknown) {
           const q = ((w.clarity as { q?: unknown[] }).q ||= []);
-          q.push(args);
+          q.push(arguments);
         };
       script(`https://www.clarity.ms/tag/${tags.clarity}`);
     }

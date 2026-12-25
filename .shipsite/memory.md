@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-25 · Events DB binding missing: POST /api/_site/events returns 503 db_not_configured because the owner's Cloudflare account is at the free-plan D1 limit (10/10 databases, none for this site); a binding must wait until a slot  — why: npx wrangler d1 create fails with the account-limit message on 2026-12-25; borrowing another site's database is forbidden. (from run_d7e8b34c-9b1)
 - 2026-12-24 · sheet-music-to-midi-2: home first-screen render never ran this design (owner Cloudflare browser allowance spent both turns); the validated contract + draft are correct per self_check, so build/QA should judge the Engrave — why: render_draft refused twice with owner_browser_unavailable:daily_allowance_spent; no render exists to compare against. (from run_446be481-1bf-design)
 
 ## Lessons
