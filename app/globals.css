@@ -62,6 +62,16 @@
 .smt-points > li > .smt-step-title,
 .smt-points > li > .smt-step-body { grid-column: 2; }
 
+/* Reading rhythm: the room between list items and FAQ paragraphs stays within a
+   line, so consecutive lines hold one pitch and each block reads as a paragraph
+   (post-launch reading-rhythm finding: 1440px blocks measured looser than 2.2) */
+.ss-points { row-gap: 0.25em; }
+.ss-faq-answer { gap: 0.5em; }
+/* plan price stack ("$19.99" over its period) holds one tight line pitch too */
+.ss-plan-price { gap: 0; }
+.ss-plan-amount { line-height: 1.05; }
+.ss-plan-price .ss-plan-period { line-height: 1.2; }
+
 /* In the picker, the available step — choosing a file — carries the primary accent;
    the next action takes the emphasis once a file is selected */
 .ss-hero-tool .ss-drop > .ss-file { border: 0; background: var(--accent, CanvasText); color: var(--on-accent, Canvas); }
