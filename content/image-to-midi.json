@@ -2,7 +2,7 @@
   "title": "Picture to MIDI – Free Photo & Scan Converter | Sheet Music to MIDI",
   "description": "Turn a photo or scan of sheet music into MIDI. Free preview of page 1 with playback, then full MIDI and MusicXML export with a page credit pack from $2.99.",
   "h1": "Image to MIDI: Turn a Picture of Sheet Music into MIDI",
-  "heroText": "Drop in a photo or scan of printed sheet music and this page converts your picture to MIDI. The first page, or the first 12 measures of a longer work, is read on your own device at no cost: you see the notes, hear them on the built-in piano, and decide before any download. Nothing is uploaded for that preview. When the score is right, a page credit pack unlocks the full MIDI (.mid) and MusicXML files.",
+  "heroText": "Paste or drop in a photo or scan of printed sheet music below. Your browser reads the first page locally at no cost, you audition it on the built-in piano, and a credit pack unlocks the full MIDI and MusicXML export.",
   "ctas": [
     {
       "label": "Unlock the full score",
@@ -18,77 +18,50 @@
   "sections": [
     {
       "id": "photo-tips",
-      "title": "How to photograph sheet music",
-      "body": "A sheet music photo converts about as well as a clean scan when the camera work is steady. Most poor results are not the recognition failing; they are glare, shadow or a page that was never flat. Four habits cover nearly every case.",
+      "title": "Take the photo that reads well",
+      "body": "A phone picture converts as cleanly as a scanner page when the shot is taken with the notation in mind. Almost every bad result traces back to the paper, the light or the angle — not to the reading engine. Four habits cover nearly every picture-to-MIDI conversion.",
       "items": [
         {
-          "title": "Lay the page flat",
-          "body": "Curves near the spine shorten or bend staff lines. Press the book open, or lift the page away from the binding and shoot the page on its own."
+          "title": "Press the page flat",
+          "body": "Paper curling out of a binding bends staff lines before the camera ever sees them. Take the sheet out of the book, or weight it open until the music lies still, and shoot the page on its own."
         },
         {
-          "title": "Light it from the side",
-          "body": "Overhead light reflects off glossy paper and whites out whole measures. Daylight from a window, or a lamp angled from the side, keeps the ink and the paper apart."
+          "title": "Let light come from one side",
+          "body": "A lamp straight overhead bounces off glossy paper and washes whole measures white. Set the page near a window, or angle a lamp so light rakes across the staves and keeps ink and paper apart."
         },
         {
-          "title": "Shoot straight down",
-          "body": "Hold the camera parallel to the page, not at an angle. A skewed shot stretches the spacing between notes and slows down reading."
+          "title": "Hold the camera square to the page",
+          "body": "A tilted shot stretches the spacing between notes and makes the staff finder work harder. Keep the lens parallel to the paper — many camera apps overlay a grid that shows you when you are level."
         },
         {
-          "title": "Fill the frame with the music",
-          "body": "Crop out the desk, the hand and the page edges. The reader needs the staves large and in focus; extra surroundings just shrink them."
+          "title": "Let the staves fill the frame",
+          "body": "Move in until the notation runs nearly edge to edge. The desk, your hand and the page margins only shrink the music the reader has to work with."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "What this converter reads, and what it doesn't",
-      "body": "The tool is built for printed notation: engraved scores, cleanly printed books and PDF-quality scans set in standard staff layout. Handwritten manuscripts and photos of handwritten charts are outside what it can read reliably, and an honest tool says so rather than guessing notes. A free run reads page 1 or the first 12 measures, whichever comes first, entirely on your device. A full export is a separate paid job: each additional page is sent to the site's server, where a stronger cloud recognition model reads it, and one page credit converts one page. Credits come in one-time packs that never expire, and a page that fails to read is credited back automatically.",
-      "table": {
-        "caption": "Free preview and paid export",
-        "columns": [
-          "Free preview",
-          "Full export"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Where it runs",
-              "In your browser"
-            ],
-            "status": "working",
-            "recordKey": "img-midi-lane"
-          },
-          {
-            "cells": [
-              "How much",
-              "Page 1 or first 12 measures"
-            ],
-            "status": "working",
-            "recordKey": "img-midi-amount"
-          },
-          {
-            "cells": [
-              "Files out",
-              "On-screen notes and playback"
-            ],
-            "status": "working",
-            "recordKey": "img-midi-files"
-          },
-          {
-            "cells": [
-              "Sign-in",
-              "None"
-            ],
-            "status": "working",
-            "recordKey": "img-midi-signin"
-          }
-        ]
-      }
+      "id": "scan-vs-photo",
+      "title": "What a scan gives you that a photo can't",
+      "body": "If the sheet music is worth converting well, a scanner beats the best phone shot, and a scan sheet music to MIDI job reads cleaner for reasons no camera setting fixes. When you have the choice, scan; the picture-to-MIDI tool accepts the file either way.\n\nA scanner lamps every square centimetre of the page from its own glass bed, so the lighting is even end to end: no glare hotspot over one measure, no shadow falling off toward the spine. It captures a true 300 dpi grayscale image — real pixel detail instead of the lens blur and automatic sharpening a phone applies — and it feeds the reader pages that come out deskewed and straight, with staff lines running level. A phone photo brings a brightness gradient, perspective tilt and compression artifacts; each one costs the recognition pass accuracy that a scan simply does not spend.",
+      "items": [
+        {
+          "title": "Even lighting, guaranteed",
+          "body": "The scanner's own lamp lights the page uniformly, so there is no glare over one system and no shadow closing in near the binding."
+        },
+        {
+          "title": "True 300 dpi grayscale",
+          "body": "Scanners save at print resolution with clean grayscale separations, so noteheads, stems and slurs keep their edges where a phone's processing smears them."
+        },
+        {
+          "title": "Deskewed, straight pages",
+          "body": "The sheet lies on glass and comes out squared, so staff lines run level and the reader measures spacing without correcting a tilt first."
+        }
+      ]
     },
     {
       "id": "closing",
-      "title": "Got a good photo?",
-      "body": "Shoot the page flat and lit from the side, then convert it right here. [Unlock the full score](/pricing/) when the preview sounds right."
+      "title": "Convert a photo now",
+      "body": "Got a page that lies flat and reads clearly? Convert a photo to MIDI right on this page: the first-page preview is free and plays on the built-in piano, and a credit pack unlocks the full MIDI and MusicXML download."
     }
   ],
   "faq": [
