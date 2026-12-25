@@ -17,6 +17,54 @@
   ],
   "sections": [
     {
+      "id": "how-a-page-becomes-midi",
+      "title": "The 30-second answer: how a page becomes MIDI",
+      "body": "This sheet music to MIDI converter reads a page in three moves. You drop in a PDF, a scan or a phone photo; the reader finds the staff lines and noteheads right in your browser — on the free preview nothing is uploaded; and the recognized notes appear as chips you can play on a built-in piano before anything is downloaded.\n\nTo convert sheet music to MIDI completely — every page of the score, not just the first — the same file goes to the cloud recognition model, which hands back two files: a .mid for your DAW and a MusicXML for MuseScore or Sibelius. Playback comes first in both paths, so a misread note never reaches your files unheard.",
+      "flow": ["Drop in a page", "Read in your browser", "Hear the notes", "Download .mid · MusicXML"]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: one page, checked note by note",
+      "body": "You do not need a score to see how the tool works — it ships with a real, editable example. Open [the Notation tab](#panel-abc) and this four-note phrase is already there:\n\nX:1\nT:Scale\nM:4/4\nL:1/4\nK:C\nCDEF\n\nThat is ABC notation: C, D, E and F as quarter notes in C major. Edit the last line to CDEF GABc, and the staff and note chips redraw as you type — no upload, no account.",
+      "steps": [
+        {
+          "title": "Open the example",
+          "body": "The Notation tab loads with the four-note C major phrase already in place; no file needed."
+        },
+        {
+          "title": "Edit a note",
+          "body": "Change the last line to CDEF GABc — the drawn staff and the chips follow your text."
+        },
+        {
+          "title": "Press play",
+          "body": "Hear your edit on the built-in piano, then run [the same check on a page of your own](#panel-preview)."
+        }
+      ]
+    },
+    {
+      "id": "check-before-download",
+      "title": "Check it yourself before you download",
+      "body": "Every download in this converter is preceded by a check you run with your own eyes and ears — that is why playback sits before the file, not after it.",
+      "items": [
+        {
+          "title": "Play the preview",
+          "body": "The built-in piano is the first listener: if the melody sounds right, the notes were read right."
+        },
+        {
+          "title": "Compare the count",
+          "body": "The note total and key sit above the staff; a four-voice hymn page reads dozens of notes, a single melody line far fewer."
+        },
+        {
+          "title": "Scan the staff",
+          "body": "Each recognized notehead is drawn where it was found; a note sitting oddly off the lines is worth a better scan before you export."
+        },
+        {
+          "title": "Fix, don't restart",
+          "body": "A page that fails to read keeps your file and the last result in place: read it again, or paste the passage you know into the Notation tab."
+        }
+      ]
+    },
+    {
       "id": "how-it-works",
       "title": "From page to playable notes",
       "body": "Four steps, and the first three are free on the page you are on.",
