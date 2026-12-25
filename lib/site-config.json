@@ -1482,6 +1482,8 @@
     }
   ],
   "footerNote": "An independent converter run by one person. Free previews run on your own device; page credits are one-time and never expire, and a page that fails conversion is credited back automatically.",
+  "attribution": false,
+  "contactEmail": "hello@sheetmusictomidi.app",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1493,6 +1495,10 @@
   "analyticsTags": {
     "ga4": "G-T16SEKWF3T",
     "clarity": "zycj9pnbg9",
-    "gtm": "GTM-556NBP8L"
+    "gtm": "GTM-556NBP8L",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "sheetmusictomidi.app"
+    }
   }
 }
