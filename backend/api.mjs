@@ -288,7 +288,9 @@ function ensureEventsSchema(env) {
 }
 async function handleEvents(request, env) {
   if (request.method !== "POST") return errorJson(405, "method_not_allowed");
-  if (!env.DB) return errorJson(503, "db_not_configured");
+  // No D1 binding yet (site_db_unbound): accept and drop so the page, tool
+  // and measurement kit never see a broken event request.
+  if (!env.DB) return jsonResponse({ ok: true, stored: false, degraded: true, reason: "site_db_unbound" }, 202);
   if (!rateLimit(`events:${clientKey(request)}`, 60, 60_000)) return errorJson(429, "too_many_requests");
   let body;
   try {
@@ -313,9 +315,9 @@ async function handleEvents(request, env) {
       .bind(id, name, path, props, new Date().toISOString(), sid, probe)
       .run();
   } catch (err) {
-    return errorJson(503, "events_store_unavailable", { detail: String(err?.message ?? err).slice(0, 200) });
+    return jsonResponse({ ok: true, stored: false, degraded: true, reason: "events_store_unavailable", detail: String(err?.message ?? err).slice(0, 200) }, 202);
   }
-  return jsonResponse({ ok: true });
+  return jsonResponse({ ok: true, stored: true });
 }
 
 // ── Router ────────────────────────────────────────────────────────────────

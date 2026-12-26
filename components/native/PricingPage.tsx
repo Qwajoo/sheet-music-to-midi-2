@@ -42,6 +42,11 @@ export default function PricingPage() {
         <p className="ss-small">
           The cheapest way in is the Single Score at $2.99. Failed pages are credited back automatically. Prices and any tax are shown at checkout; payments are taken by a hosted provider and this site never sees your card.
         </p>
+        <p className="ss-small">
+          Want to see the value first? Run the free page preview on the same sample score — the notes, key and playback you see there are exactly what a credit unlocks for the full export.{" "}
+          <a className="ss-link" href="/#tool">Try the sample page free</a>. After a paid conversion, tell us how it went through the{" "}
+          <a className="ss-link" href="/contact/">contact form</a>.
+        </p>
       </Section>
       <PageSections sections={content.sections} />
       <Faq items={content.faq as readonly FaqEntry[]} />
