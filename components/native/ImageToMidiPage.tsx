@@ -13,6 +13,13 @@ export default function ImageToMidiPage() {
         <ConverterTool strings={t} onlyTabs={["preview"]} />
       </HeroTool>
       <PageSections sections={content.sections.filter((s) => s.id !== "closing")} />
+      <section className="ss-section smt-section" aria-label="Related converter">
+        <div className="ss-container">
+          <p className="smt-para">
+            Also have a flatbed PDF scan or pages you have not photographed yet? <a href="/sheet-music-scanner/">The Sheet Music Scanner</a> takes both PDF scans and camera photos.
+          </p>
+        </div>
+      </section>
       <PageFaq items={content.faq} title="Picture to MIDI questions" />
       <PageSections sections={content.sections.filter((s) => s.id === "closing")} />
     </Page>

@@ -266,6 +266,17 @@
       "copyContractRef": "copy:6cab032d567ea7307f52c7277f41a0a3ded6ff4b8ce26e5f3c5ce25aefa712c8",
       "verdict": "not_applicable",
       "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/sheet-music-scanner/",
+      "contentKey": "sheet-music-scanner",
+      "role": "tool_variant",
+      "title": "Sheet Music Scanner – Turn Scans & Photos into MIDI",
+      "description": "Scan sheet music to MIDI online. Convert a scanned PDF or phone photo with a free page-1 piano preview, then unlock full MIDI and MusicXML downloads.",
+      "index": true,
+      "navLabel": "Sheet Music Scanner",
+      "lastModified": "2026-12-26",
+      "canonical": "/sheet-music-scanner/"
     }
   ],
   "nav": [
@@ -289,6 +300,10 @@
         {
           "label": "Image to MIDI",
           "href": "/image-to-midi/"
+        },
+        {
+          "label": "Sheet Music Scanner",
+          "href": "/sheet-music-scanner/"
         }
       ]
     }
@@ -1443,6 +1458,10 @@
         {
           "label": "Image to MIDI",
           "href": "/image-to-midi/"
+        },
+        {
+          "label": "Sheet Music Scanner",
+          "href": "/sheet-music-scanner/"
         }
       ]
     },

@@ -107,7 +107,7 @@
     {
       "id": "other-inputs",
       "title": "Other files this site reads",
-      "body": "A PDF is not the only starting point, and neither is a score the only destination.",
+      "body": "A PDF is not the only starting point, and neither is a score the only destination. For a PDF scan and camera photos in one place, the [Sheet Music Scanner](/sheet-music-scanner/) handles both.",
       "items": [
         {
           "title": "Photos and scans",

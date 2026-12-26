@@ -12,6 +12,7 @@ import PdfToMidiPage from "./PdfToMidiPage";
 import PricingPage from "./PricingPage";
 import { PrivacyPage } from "./LegalPages";
 import { RefundPage } from "./LegalPages";
+import SheetMusicScannerPage from "./SheetMusicScannerPage";
 import { TermsPage } from "./LegalPages";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -33,6 +34,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
+  "/sheet-music-scanner/": SheetMusicScannerPage,
   "/terms/": TermsPage,
 };
-

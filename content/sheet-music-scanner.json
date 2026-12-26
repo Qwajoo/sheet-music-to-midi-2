@@ -1,0 +1,117 @@
+{
+  "title": "Sheet Music Scanner – Turn Scans & Photos into MIDI",
+  "description": "Scan sheet music to MIDI online. Convert a scanned PDF or phone photo with a free page-1 piano preview, then unlock full MIDI and MusicXML downloads.",
+  "h1": "Sheet Music Scanner: Turn Scans and Photos into MIDI",
+  "heroText": "Use the sheet music scanner above to turn a scanned sheet music PDF or a phone photo of a printed score into MIDI, with MusicXML also available in the full export. Recognition runs automatically, and the free first-page preview lets you inspect and hear the notes on the in-browser piano before deciding whether to export.",
+  "ctas": [
+    {
+      "label": "Convert my sheet music",
+      "href": "/sheet-music-scanner/",
+      "primary": true
+    },
+    {
+      "label": "See page-credit pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-scan",
+      "title": "How to scan sheet music to MIDI",
+      "body": "The scanner is preset for pages from a scanner or phone camera. It accepts PDF files and common photo images such as JPG and PNG, and handles the recognition automatically rather than asking you to enter notes by hand. Working from a PDF specifically? The [PDF to MIDI converter](/pdf-to-midi/) gives that file type its own workflow. Starting from a loose JPG or PNG instead? See [picture to MIDI](/image-to-midi/).",
+      "items": [
+        {
+          "title": "1. Upload the scan or photo",
+          "body": "Choose a scanned PDF or a clear image of one printed page. For a clean sample result, the output shows the recognized notes on a staff view with the detected key and note count, with left-hand and right-hand material available for playback."
+        },
+        {
+          "title": "2. Let recognition run",
+          "body": "Optical music recognition reads the page and turns its notation into timed notes. No manual note placement is needed to produce the result."
+        },
+        {
+          "title": "3. Inspect and play the preview",
+          "body": "Compare the recognized staff against your original, then play the notes on the in-browser piano. Listening at tempo often exposes a missing or wrong note faster than looking at a staff alone."
+        },
+        {
+          "title": "4. Export after checking",
+          "body": "When the preview matches the music you expect, export the complete score. A .mid file suits a DAW or playback device; MusicXML is the format to choose when you want editable notation in MuseScore, Sibelius or Finale."
+        }
+      ]
+    },
+    {
+      "id": "how-omr-works",
+      "title": "How optical music recognition reads a page",
+      "body": "A sheet music scanner uses optical music recognition (OMR), a specialised kind of image recognition for musical notation. First it detects staff lines and their spacing, which gives each position on the page a reference. It then reads symbols such as clefs and key signatures so that positions can be interpreted in the right musical context.\n\nNext, it locates noteheads and recognises their durations from features such as stems, flags, beams, dots and rests. Pitch comes from a notehead's position relative to the staff, clef and accidentals; timing comes from its duration, tempo context and position in the measure. Those readings become pitch and timing events in a MIDI file. MIDI contains those musical instructions, not a picture of the printed page, which is why a MIDI file cannot preserve the score's page layout."
+    },
+    {
+      "id": "where-errors-happen",
+      "title": "Where a sheet music scanner makes mistakes",
+      "body": "OMR is automatic, but it is not infallible. Errors usually come from either a hard-to-read image or notation that is ambiguous once parts of the symbol are obscured.",
+      "items": [
+        {
+          "title": "Page geometry and lighting",
+          "body": "Skewed or curved pages, shadows across staves and uneven contrast can break staff-line detection. When staff positions shift, notes can be assigned to the wrong pitch."
+        },
+        {
+          "title": "Blur and small print",
+          "body": "Blurred noteheads lose the shape cues that separate filled and open notes, and small print makes stems, dots and accidentals harder to distinguish. That can produce extra, missed or wrongly timed notes."
+        },
+        {
+          "title": "Dense or changing notation",
+          "body": "Crowded chords, clef changes, accidentals and ties are common trouble spots. A misread tie can merge notes that should be separate; a missed accidental can affect a pitch without changing its position on the staff."
+        },
+        {
+          "title": "What correction is for",
+          "body": "Manual correction in notation software is fine-tuning after automatic recognition, not re-entering the whole score from scratch. Use MusicXML when you want to make those edits in a notation program."
+        }
+      ]
+    },
+    {
+      "id": "scan-quality",
+      "title": "Scan-quality checklist",
+      "body": "A cleaner image gives the recognition model less to guess about. Before uploading, check these points.",
+      "items": [
+        {
+          "title": "Resolution and focus",
+          "body": "Scan at 300 DPI or higher, or hold your phone close enough for a sharp, high-resolution capture. Noteheads and accidentals should look crisp rather than soft or pixelated."
+        },
+        {
+          "title": "Flat and straight",
+          "body": "Press the page flat and align its edges squarely in the frame. Avoid a curved spine area or a page tilted so that staff lines run diagonally."
+        },
+        {
+          "title": "Even lighting without shadows",
+          "body": "Light the page evenly and keep your hand, phone and surrounding objects from casting shadows across staves."
+        },
+        {
+          "title": "One page per image",
+          "body": "Crop out desks, adjacent pages and decorative background, with high-contrast uncluttered margins where possible. Keep each image to one page of music."
+        }
+      ]
+    },
+    {
+      "id": "free-and-full-export",
+      "title": "Free preview and paid full export",
+      "body": "Page 1 is converted and previewed free in your browser, with piano playback and a staff view for checking the notes; when only the first part of a page fits the preview allowance, the preview ends at the first 12 measures. The free preview runs locally in your browser and does not require an account.\n\nFull multi-page export is paid through one-time page credit packs, with one credit used per score page. Credits never expire, and there is no free trial that unlocks the full export. Current pack prices and page allowances are listed on the [pricing and page credits page](/pricing/)."
+    },
+    {
+      "id": "limits-and-checking",
+      "title": "Know the limits, then check by ear",
+      "body": "This scanner is designed for printed, engraved notation from publishers and notation software. Handwriting is not supported reliably, and it is not an audio-transcription tool: it cannot listen to a recording and transcribe the performance. For the same recognition approach with another starting point, use the main [sheet music to MIDI converter](/).\n\nBefore downloading .mid or MusicXML, listen to the preview and compare problem bars directly against the original page, especially around chords, accidentals, ties and clef changes. The preview is there to catch recognition errors before you commit to an export. [Convert sheet music to MIDI](/sheet-music-scanner/)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the MIDI keep the left and right hands separate?",
+      "answer": "Yes. Full conversions separate the left-hand and right-hand staves into distinct tracks, so a DAW or notation program can handle them independently."
+    },
+    {
+      "question": "Should I download MIDI or MusicXML?",
+      "answer": "Choose MIDI to play the notes in a DAW, practice app or synthesizer. Choose MusicXML when you want to open the score as editable notation in a program such as MuseScore."
+    },
+    {
+      "question": "What happens if a paid page fails to convert?",
+      "answer": "Its page credit is returned automatically. If a converted page looks plainly wrong, send the input file and what you expected through the contact form."
+    }
+  ]
+}
