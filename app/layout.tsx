@@ -9,6 +9,13 @@ import "./frame.css";
 import "./globals.css";
 
 export const metadata = {
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }]
+  },
   // Native home pages can bypass PageRenderer. Stamp the shared layout once.
   other: { "shipsite-version": process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned" },
   title: "Shipsite Generated Site",
