@@ -293,9 +293,25 @@ async function handleEvents(request, env) {
     : null;
   const sid = body.sid && typeof body.sid === "string" ? body.sid.slice(0, 64) : "";
   const id = randomId("evt_", 16 - 4);
-  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?,?,?,?,?,?)")
+  const insertRow = () => env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?,?,?,?,?,?)")
     .bind(id, name, path, props, new Date().toISOString(), sid)
     .run();
+  try {
+    await insertRow();
+  } catch (error) {
+    // A freshly bound D1 database (or a harness's empty local test DB) may not
+    // have run migrations yet; create the event table once and retry the write.
+    if (!/no such table/i.test(String(error?.message ?? error))) {
+      return jsonResponse({ ok: true, stored: false });
+    }
+    try {
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT, occurred_at TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '')").run();
+      await insertRow();
+    } catch {
+      // Telemetry is best-effort: never answer a beacon with an unhandled 500.
+      return jsonResponse({ ok: true, stored: false });
+    }
+  }
   return jsonResponse({ ok: true });
 }
 

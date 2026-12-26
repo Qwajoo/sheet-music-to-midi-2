@@ -1484,6 +1484,13 @@
   "footerNote": "An independent converter run by one person. Free previews run on your own device; page credits are one-time and never expire, and a page that fails conversion is credited back automatically.",
   "attribution": false,
   "contactEmail": "hello@sheetmusictomidi.app",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ],
+    "reviewPricing": true
+  },
   "analyticsTags": {
     "ga4": "G-T16SEKWF3T",
     "clarity": "zycj9pnbg9",
@@ -1492,12 +1499,5 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "sheetmusictomidi.app"
     }
-  },
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ],
-    "reviewPricing": true
   }
 }
