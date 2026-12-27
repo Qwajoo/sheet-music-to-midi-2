@@ -16,7 +16,7 @@ export default function PdfToMidiPage() {
       <section className="ss-section smt-section" aria-label="Related converter">
         <div className="ss-container">
           <p className="smt-para">
-            Working from phone photos or a mixed stack of scanned pages instead of a PDF? <a href="/sheet-music-scanner/">Use the Sheet Music Scanner</a> to convert scans and photos in one place.
+            Working from phone photos or a mixed stack of scanned pages instead of a PDF? <a href="/sheet-music-scanner/">Use the Sheet Music Scanner</a> to convert scans and photos in one place. For a two-staff grand staff score, our <a href="/piano-sheet-music-to-midi/">piano sheet music to MIDI</a> page shows how to check each hand before export.
           </p>
         </div>
       </section>

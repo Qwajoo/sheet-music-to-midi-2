@@ -1,0 +1,67 @@
+{
+  "title": "Piano Sheet Music to MIDI Converter – Free Preview",
+  "description": "Convert piano sheet music to MIDI online. Preview your score in the browser, hear it on a built-in piano, then export MIDI and MusicXML.",
+  "h1": "Piano Sheet Music to MIDI Converter",
+  "heroText": "Drop in a PDF, JPG or PNG of a piano score and hear the first page played back on the built-in piano — free, online, with no sign-up. Page 1, or its first 12 measures, is read locally in your browser rather than uploaded, so you can check the notes before choosing a full export.",
+  "ctas": [
+    {
+      "label": "See full-export plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "free-preview-and-full-export",
+      "title": "What the free preview does, and where it ends",
+      "body": "The converter accepts PDF files and images of printed piano music. Its free page preview runs on a local optical-music-reading model, shows the recognized notes with a staff view, detected key and note count, and plays them through the built-in piano. A small preview.mid covers the notes in that preview. That is the limit of the free page: later pages and the complete score are not included in it. Page credits send each paid page to the cloud recognition model and unlock the complete score as .mid and MusicXML, without watermarks. Credit packs are one-time purchases rather than subscriptions; the live plans and current allowances are shown on the [pricing page](/pricing/), and no account is needed to try the preview here."
+    },
+    {
+      "id": "try-the-piano-example",
+      "title": "Try a two-staff piano example without a file",
+      "body": "Use the example in the converter when you want to test playback first, or when your own scan is still on the scanner. It is a real, editable grand-staff passage with a treble part for the right hand and a bass part for the left, and it loads and plays without an upload.\n\n1. **Open example** to load the two-staff passage into the tool.\n2. **Edit notation** to change a pitch or rhythm and see the notation update.\n3. **Play** to hear the edited result on the built-in piano, then play it again after another change.\n\nWhen you are ready for your own score, this flow is easy to check from start to finish: upload a clear PDF or image, compare the previewed staff and note count with the printed page, listen for the bass line and right-hand melody, play the passage again, and only then export. Keep the preview .mid for the notes the free preview read, or use page credits for the complete MIDI and MusicXML files."
+    },
+    {
+      "id": "left-right-hands-and-midi",
+      "title": "How left and right hands map to MIDI",
+      "body": "A grand staff gives the converter two staves to read, not a guarantee of two MIDI tracks. The treble and bass staves supply pitches, octaves, rhythm and timing: the treble staff will often correspond to right-hand notes and the bass staff to left-hand notes, but ledger lines, clef changes and cross-staff writing can move a hand's notes onto the other staff.\n\nMIDI stores note events rather than staff positions. Those events may be written as separate tracks, placed on different channels within a track, or combined into one track and channel. Do not rely on track count alone to identify the hands. Open the actual exported .mid in your notation app or DAW and inspect its tracks and channels: check which staff or register each one plays, and whether hand parts are mixed together. In a player piano-style arrangement where both hands share registers, a clean staff layout is also not proof that the MIDI events were assigned by hand."
+    },
+    {
+      "id": "chords-fingerings-pedal",
+      "title": "Chords, finger numbers and pedal marks",
+      "body": "Chord noteheads are pitches that can become simultaneous MIDI notes with the durations shown by their note values. That does not by itself capture every performance detail: a rolled chord's strum timing or a phrase's rubato may not survive as a human pianist would play it.\n\nFinger numbers such as 1, 2, 3 and small L.H. or R.H. labels are instructional annotations for the performer. They are not pitches, so do not expect them to become MIDI notes or hand-assignment instructions.\n\nA printed sustain-pedal marking is likewise not a note. Sustain reaches MIDI only as controller data — normally CC64 pedal messages — and it is preserved only if the exported MIDI actually contains those events. Check for CC64 in the exported file before relying on it. This page does not claim pedal marking support beyond that verification."
+    },
+    {
+      "id": "clean-piano-notation",
+      "title": "Clean up piano notation before converting",
+      "body": "Recognition works best on engraved, printed notation. If you control the scan or export, a few checks prevent many of the mistakes you would otherwise have to find by ear.",
+      "items": [
+        {
+          "title": "Straighten and crop the page",
+          "body": "Align staves horizontally and remove dark borders, neighbouring pages and fingers covering the edge of the music."
+        },
+        {
+          "title": "Improve contrast, not blur",
+          "body": "Use even lighting and a sharp image with clearly separated staff lines and noteheads. Avoid heavy smoothing that merges dense notes."
+        },
+        {
+          "title": "Check clefs and signatures",
+          "body": "Confirm that treble and bass clefs, key signatures and time signatures were read as printed. A wrong clef or key signature can shift many notes at once."
+        },
+        {
+          "title": "Flag dense or overlapping writing",
+          "body": "Long runs of ledger lines, cross-staff passages and overlapping voices deserve extra listening checks. Compare each suspect measure with the source rather than trusting the note count alone."
+        }
+      ]
+    },
+    {
+      "id": "scanner-photo-or-pdf",
+      "title": "Choose PDF, photo or scanner input",
+      "body": "Choose by the file you already have and by how clean the page is. A publisher PDF with selectable, sharp notation usually gives the cleanest starting image and avoids camera distortion, so use the [PDF to MIDI converter](/pdf-to-midi/) for that workflow. A phone photograph is more practical when the score is a bound book that will not lie flat; crop and straighten it first, and use the [image to MIDI converter](/image-to-midi/) for JPG or PNG pages. If you are working through loose sheets or a stack of pages, the [sheet music scanner](/sheet-music-scanner/) is the better starting point for capturing and converting them.\n\nWhichever route you take, the job here is the same: piano score to MIDI with playback before you trust the download. You can also convert piano sheet music to MIDI directly in the embedded converter above without changing tools."
+    },
+    {
+      "id": "verify-before-export",
+      "title": "Verify the result before you export",
+      "body": "A reproducible check beats assuming that a good-looking staff view is correct. Play the preview from its opening measure and listen specifically for notes you can see on the page but do not hear, and notes you hear that are not printed. Then compare the tool's note count with a careful count of a short passage, and follow the bass movement measure by measure to catch dropped octaves, wrong clefs and shifted ledger-line notes.\n\nExport only after those checks. Import both the .mid and the MusicXML into your notation app or DAW and confirm pitches, rhythm, tempo and measure alignment there as well. Check the MIDI track and channel layout for hand layout rather than assuming two tracks exist. If the file differs from what you heard in the preview, treat the file inspection as the final word and correct it in your notation software.\n\n[Convert piano sheet music to MIDI](#converter)"
+    }
+  ]
+}

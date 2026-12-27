@@ -277,6 +277,17 @@
       "navLabel": "Sheet Music Scanner",
       "lastModified": "2026-12-26",
       "canonical": "/sheet-music-scanner/"
+    },
+    {
+      "path": "/piano-sheet-music-to-midi/",
+      "contentKey": "piano-sheet-music-to-midi",
+      "role": "landing_variant",
+      "title": "Piano Sheet Music to MIDI Converter – Free Preview",
+      "description": "Convert piano sheet music to MIDI online. Preview your score in the browser, hear it on a built-in piano, then export MIDI and MusicXML.",
+      "index": true,
+      "navLabel": "Piano to MIDI",
+      "lastModified": "2026-12-27",
+      "canonical": "/piano-sheet-music-to-midi/"
     }
   ],
   "nav": [
@@ -304,6 +315,10 @@
         {
           "label": "Sheet Music Scanner",
           "href": "/sheet-music-scanner/"
+        },
+        {
+          "label": "Piano to MIDI",
+          "href": "/piano-sheet-music-to-midi/"
         }
       ]
     }
@@ -1462,6 +1477,10 @@
         {
           "label": "Sheet Music Scanner",
           "href": "/sheet-music-scanner/"
+        },
+        {
+          "label": "Piano to MIDI",
+          "href": "/piano-sheet-music-to-midi/"
         }
       ]
     },

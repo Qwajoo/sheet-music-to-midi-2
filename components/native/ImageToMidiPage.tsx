@@ -16,7 +16,7 @@ export default function ImageToMidiPage() {
       <section className="ss-section smt-section" aria-label="Related converter">
         <div className="ss-container">
           <p className="smt-para">
-            Also have a flatbed PDF scan or pages you have not photographed yet? <a href="/sheet-music-scanner/">The Sheet Music Scanner</a> takes both PDF scans and camera photos. Prefer to convert a PDF directly? Try our <a href="/pdf-to-midi/">pdf to midi</a> converter.
+            Also have a flatbed PDF scan or pages you have not photographed yet? <a href="/sheet-music-scanner/">The Sheet Music Scanner</a> takes both PDF scans and camera photos. Prefer to convert a PDF directly? Try our <a href="/pdf-to-midi/">pdf to midi</a> converter. Working on a piano score? See <a href="/piano-sheet-music-to-midi/">piano sheet music to MIDI</a> for left- and right-hand MIDI tips.
           </p>
         </div>
       </section>
