@@ -29,7 +29,7 @@
       "steps": [
         {
           "title": "Open the example",
-          "body": "The Notation tab loads with the four-note C major phrase already in place; no file needed."
+          "body": "No file needed to load or play it."
         },
         {
           "title": "Edit a note",
@@ -71,7 +71,7 @@
       "steps": [
         {
           "title": "Upload one page",
-          "body": "Drop in a [PDF](/pdf-to-midi/), a scan or a phone photo. Free, no account, nothing to install — the preview reads the first page, up to 12 measures."
+          "body": "Free, no account, nothing to install — the preview reads the first page, up to 12 measures."
         },
         {
           "title": "The notes are read on your device",
