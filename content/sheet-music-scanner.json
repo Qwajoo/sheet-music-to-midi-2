@@ -18,7 +18,7 @@
     {
       "id": "how-to-scan",
       "title": "How to scan sheet music to MIDI",
-      "body": "The scanner is preset for pages from a scanner or phone camera. It accepts PDF files and common photo images such as JPG and PNG, and handles the recognition automatically rather than asking you to enter notes by hand. Working from a PDF specifically? The [PDF to MIDI converter](/pdf-to-midi/) gives that file type its own workflow. Starting from a loose JPG or PNG instead? See [picture to MIDI](/image-to-midi/).",
+      "body": "The scanner is preset for pages from a scanner or phone camera. It accepts PDF files and common photo images such as JPG and PNG, and handles the recognition automatically rather than asking you to enter notes by hand. Working from a PDF specifically? The [PDF to MIDI converter](/pdf-to-midi/) gives that file type its own workflow, or open our [pdf to midi](/pdf-to-midi/) converter directly. Starting from a loose JPG or PNG instead? See [picture to MIDI](/image-to-midi/).",
       "items": [
         {
           "title": "1. Upload the scan or photo",
