@@ -40,11 +40,13 @@ const MEASUREMENT_SCRIPT_HOSTS = [
   "https://www.clarity.ms", "https://*.clarity.ms",
   "https://static.cloudflareinsights.com",
   "https://plausible.io",
+  "https://plausible.shipsolo.io",
 ];
 const MEASUREMENT_CONNECT_HOSTS = [
   ...MEASUREMENT_SCRIPT_HOSTS,
   "https://*.analytics.google.com", "https://www.google.com",
-  "https://cloudflareinsights.com",
+  "https://stats.g.doubleclick.net", "https://*.clarity.ms",
+  "https://cloudflareinsights.com", "https://plausible.shipsolo.io",
 ];
 
 /** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */

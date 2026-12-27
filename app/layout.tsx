@@ -7,6 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import { Analytics } from "@/components/Analytics";
 
 export const metadata = {
   // Native home pages can bypass PageRenderer. Stamp the shared layout once.
@@ -17,5 +18,13 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  // One analytics loader for the whole rendered tree (returns null, so it
+  // stamps nothing into the DOM; PageRenderer owns <html>/<body>). On a
+  // production build its effect appends each configured tag once to <head>.
+  return (
+    <>
+      <Analytics />
+      {children}
+    </>
+  );
 }

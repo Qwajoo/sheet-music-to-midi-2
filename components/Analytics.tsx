@@ -1,8 +1,7 @@
 "use client";
 // The site's analytics tags, read from lib/site-config.json (analyticsTags,
 // kept current by Shipsite). Renders nothing: on a production build one effect
-// appends each configured tag to the head, once. Mount exactly one of these in
-// the rendered body (components/site/Page.tsx does).
+// appends each configured tag to the head, once. Mounted once in app/layout.tsx.
 import { useEffect } from "react";
 import rawConfig from "@/lib/site-config.json";
 
@@ -26,6 +25,7 @@ export function Analytics() {
     w.__shipsiteAnalyticsLoaded = true;
 
     const script = (src: string, attrs: Record<string, string> = {}) => {
+      if (document.head.querySelector(`script[src="${CSS.escape(src)}"]`)) return;
       const el = document.createElement("script");
       el.src = src;
       el.async = true;
