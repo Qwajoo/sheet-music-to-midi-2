@@ -163,6 +163,7 @@ export function PageSections({ sections, title, heroText, legal, lastUpdated }: 
                   {s.steps.map((st, j) => (
                     <li key={st.title ?? j}>
                       {st.title ? <strong className="smt-step-title">{richText(st.title)}</strong> : null}
+                      {st.title && st.body ? " " : null}
                       {st.body ? <span className="smt-step-body">{richText(st.body)}</span> : null}
                     </li>
                   ))}
@@ -173,6 +174,7 @@ export function PageSections({ sections, title, heroText, legal, lastUpdated }: 
                   {s.items.map((it, j) => (
                     <li key={it.title ?? j}>
                       {it.title ? <strong className="smt-step-title">{richText(it.title)}</strong> : null}
+                      {it.title && it.body ? " " : null}
                       {it.body ? <span className="smt-step-body">{richText(it.body)}</span> : null}
                     </li>
                   ))}

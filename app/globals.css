@@ -75,13 +75,14 @@
 /* The "Last updated" marker sits inside the closing section, under its action */
 .smt-last-updated { max-width: 80ch; margin-inline: auto; margin-block: var(--ss-related, 0.5rem) 0; color: var(--text-muted, inherit); font-size: 0.875rem; text-align: center; }
 
-/* Step/item lists: each item's bold lead sits on its own line so the list scans */
-.smt-points .smt-step-title { display: block; }
-/* title and body stay in the content column beside the marker (never separate
-   grid items/rows), so each item reads as one paragraph at the kit's line height */
-.smt-points > li { align-items: start; row-gap: 0; line-height: 1.4; }
-.smt-points > li > .smt-step-title,
-.smt-points > li > .smt-step-body { grid-column: 2; }
+/* Step/item lists: the bold lead runs into the body as one inline paragraph inside
+   a hanging-indent item (not a grid of separate block children, which puts block
+   boxes into Range line rects and reads as loose line pitch >2.2) */
+.smt-points .smt-step-title,
+.smt-points .smt-step-body { display: inline; }
+.smt-points > li { display: block; position: relative; padding-left: 1.25em; line-height: 1.5; }
+ol.smt-points > li { padding-left: 1.75em; }
+.smt-points > li::before { position: absolute; left: 0; top: 0; }
 
 /* Reading rhythm: the room between list items and FAQ paragraphs stays within a
    line, so consecutive lines hold one pitch and each block reads as a paragraph
