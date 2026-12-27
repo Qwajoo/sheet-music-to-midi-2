@@ -7,15 +7,11 @@ type Pack = { id: string; name: string; price: string; pages: string; terms: str
 
 /** The packs exactly as the pricing contract sells them: one product per tier, one-time purchases, no subscription. */
 const PACKS: Pack[] = [
-  { id: "single", name: "Single Score", price: "$2.99", pages: "1 page", terms: "One-time purchase, never expires" },
-  { id: "starter", name: "Starter Pack", price: "$4.99", pages: "3 pages", terms: "$1.66 per page · never expires" },
-  { id: "plus", name: "Plus Pack", price: "$9.99", pages: "10 pages", terms: "$1.00 per page · never expires", featured: true },
-  { id: "max", name: "Max Pack", price: "$19.99", pages: "25 pages", terms: "$0.80 per page · never expires" },
+  { id: "single-3", name: "Single Score", price: "$2.99", pages: "3 pages", terms: "$1.00 per page · never expires" },
+  { id: "starter-15", name: "Starter Pack", price: "$4.99", pages: "15 pages", terms: "$0.33 per page · never expires", featured: true },
+  { id: "plus-40", name: "Plus Pack", price: "$9.99", pages: "40 pages", terms: "$0.25 per page · never expires" },
+  { id: "max-100", name: "Max Pack", price: "$19.99", pages: "100 pages", terms: "$0.20 per page · never expires" },
 ];
-
-function checkoutHref(id: string) {
-  return `/api/pay/checkout?plan=${id}`;
-}
 
 export default function PricingPage() {
   return (
@@ -30,17 +26,13 @@ export default function PricingPage() {
               period="one-time"
               terms={pack.terms}
               featured={pack.featured}
-              features={[`${pack.pages} of sheet music converted to MIDI`, "Credits never expire"]}
-              action={
-                <button type="button" className="ss-button ss-primary" disabled title="Checkout opens shortly">
-                  Coming soon — {pack.price}
-                </button>
-              }
+              features={[`${pack.pages} of sheet music converted to MIDI`, "Credits never expire", "Failed pages credited back"]}
+              action={<p className="ss-small">Coming soon</p>}
             />
           ))}
         </Plans>
         <p className="ss-small">
-          The cheapest way in is the Single Score at $2.99. Failed pages are credited back automatically. Prices and any tax are shown at checkout; payments are taken by a hosted provider and this site never sees your card.
+          The cheapest way in is the Single Score at $2.99 for 3 pages. Every pack is a one-time USD payment, never a subscription, so it never renews and there is nothing to cancel. Failed pages are credited back automatically. Prices and any tax are shown at checkout; payments are taken by Waffo's hosted checkout and this site never sees your card.
         </p>
         <p className="ss-small">
           Want to see the value first? Run the free page preview on the same sample score — the notes, key and playback you see there are exactly what a credit unlocks for the full export.{" "}

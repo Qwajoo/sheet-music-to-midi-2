@@ -20,7 +20,7 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
         body: JSON.stringify({ name: data.get("name"), email: data.get("email"), message: data.get("message") }),
       });
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; stored?: boolean; error?: string };
-      if (res.ok && body.ok) {
+      if (res.ok && body.ok && body.stored !== false) {
         setStatus(t.contactStored);
         form.reset();
       } else if (res.status === 400) {

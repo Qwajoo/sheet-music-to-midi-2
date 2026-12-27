@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "How checkout works",
-          "body": "Payment runs through Stripe over an encrypted connection. Failed pages return their credit automatically, and unused credits never expire."
+          "body": "Payment runs through Waffo’s hosted checkout over an encrypted connection. Failed pages return their credit automatically, and unused credits never expire."
         }
       ]
     },
@@ -87,6 +87,10 @@
   ],
   "faq": [
     {
+      "q": "Does a pack renew, and is there anything to cancel?",
+      "a": "No. Every pack is a one-time payment in USD with no subscription and no automatic renewal, so there is nothing to cancel. Credits never expire and stack with later packs."
+    },
+    {
       "question": "Do credits expire?",
       "answer": "No. Every pack is a one-time purchase and its cloud pages never expire and stack with any credits you already have. Nothing renews automatically and there is no subscription to cancel."
     },
@@ -105,6 +109,10 @@
     {
       "question": "Is there a subscription?",
       "answer": "No. Page credit packs are the only paid product; you buy pages once and use them whenever you like."
+    },
+    {
+      "q": "What is the refund and failed-page policy?",
+      "a": "If a paid page fails to convert, its page credit is returned to your balance automatically — you do not have to contact support for it. Because pack credits never expire and are not a subscription, no recurring charge or cancellation fee applies. Payments use Waffo's hosted checkout when checkout opens."
     }
   ],
   "schema": {

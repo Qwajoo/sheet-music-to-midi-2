@@ -23,7 +23,7 @@
     {
       "id": "form-payments",
       "title": "Messages and payments",
-      "body": "Messages sent through the contact form are kept so the owner can read and answer them; include only what you are comfortable storing. Payments are processed by Stripe over an encrypted connection — no card number reaches or is stored by this site. The site runs no advertising trackers; if analytics scripts change, this policy is updated before they do. Questions go through the [contact form](/contact/), and the [terms of service](/terms/) govern use of the site."
+      "body": "Messages sent through the contact form are kept so the owner can read and answer them; include only what you are comfortable storing. Payments are processed by Waffo over an encrypted connection — no card number reaches or is stored by this site. The site runs no advertising trackers; if analytics scripts change, this policy is updated before they do. Questions go through the [contact form](/contact/), and the [terms of service](/terms/) govern use of the site."
     }
   ],
   "schema": {

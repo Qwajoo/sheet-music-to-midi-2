@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-27 · Preview and production D1 databases (sheet-music-to-midi-2-preview and -production) are provisioned and bound as DB in wrangler.toml; migrations 0001-0005 are applied to both and contact/event storage works. — why: Account upgraded to Workers Paid lifted the 10-DB free limit; earlier db_not_configured open issue is resolved. (from run_fb3eb764-442)
 
 ## Open issues
 - 2026-12-25 · Events DB binding missing: POST /api/_site/events returns 503 db_not_configured because the owner's Cloudflare account is at the free-plan D1 limit (10/10 databases, none for this site); a binding must wait until a slot  — why: npx wrangler d1 create fails with the account-limit message on 2026-12-25; borrowing another site's database is forbidden. (from run_d7e8b34c-9b1)

@@ -28,6 +28,11 @@ WAFFO_STORE_ID = "STO_1GmKC1csvKFyjUEImaeCD8"
 name = "sheet-music-to-midi-2-preview"
 workers_dev = true
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "sheet-music-to-midi-2-preview"
+database_id = "9efc38f1-cc46-4fd0-8d12-1cd61fa446ff"
+
 [env.preview.assets]
 directory = "dist"
 binding = "ASSETS"
@@ -49,6 +54,11 @@ WAFFO_STORE_ID = "STO_1GmKC1csvKFyjUEImaeCD8"
 [env.production]
 name = "sheet-music-to-midi-2"
 workers_dev = true
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "sheet-music-to-midi-2-production"
+database_id = "72b12fcb-3960-4853-83c5-1309dff99b7d"
 
 [env.production.assets]
 directory = "dist"
