@@ -2,7 +2,7 @@
   "title": "PDF to MIDI Converter – Free Preview | Sheet Music to MIDI",
   "description": "Turn a PDF score into a MIDI file. Page 1 or the first 12 measures converts free in your browser with piano playback; page credits unlock the full export.",
   "h1": "PDF to MIDI converter",
-  "heroText": "Drop a PDF score in and hear it played back as piano before you download anything. The free page preview converts page 1 or the first 12 measures right in your browser — nothing is uploaded — so you can check the notes, then unlock the complete score as a MIDI file and MusicXML with page credits. The recognition is a specialised optical-music-reading model, not a general AI guessing at the page.",
+  "heroText": "Drop a PDF score in and hear it played back as piano before you download anything. This pdf to midi converter turns page 1 or the first 12 measures into a free preview right in your browser — nothing is uploaded — so you can check the notes, then unlock the complete score as a MIDI file and MusicXML with page credits. The recognition is a specialised optical-music-reading model, not a general AI guessing at the page.",
   "ctas": [
     {
       "label": "Convert my PDF",
@@ -38,6 +38,11 @@
           "body": "Spend one page credit per score page to convert the complete PDF on the cloud recognition model, then download the MIDI file and MusicXML for your notation software or DAW."
         }
       ]
+    },
+    {
+      "id": "pdf-to-musicxml",
+      "title": "PDF to MusicXML: how it works",
+      "body": "The same conversion also produces MusicXML (.musicxml) alongside the .mid file, so your score opens in notation software such as MuseScore, Sibelius and Finale for editing, transposition and printing.\n\nBefore any unlock, the free browser preview covers page 1 or the first 12 measures, read locally in your browser with nothing uploaded and no account needed. Full multi-page MusicXML export uses page credits on the same recognition model as the full MIDI conversion, then downloads the .musicxml file together with the MIDI file."
     },
     {
       "id": "free-vs-full",
@@ -163,6 +168,14 @@
     {
       "question": "Can I convert ABC notation to MIDI?",
       "answer": "Yes. Paste your ABC notation into the home tool's Notation tab — it reads the notes and plays them on the built-in browser piano with no upload, and you can take a MIDI file of the previewed notes from the preview's MIDI download, free."
+    },
+    {
+      "question": "Can I convert a PDF score to MusicXML instead of MIDI?",
+      "answer": "Yes — the export includes MusicXML (.musicxml) alongside the .mid file, so you can open the score in notation software such as MuseScore, Sibelius or Finale as well as play the MIDI file."
+    },
+    {
+      "question": "Does the free PDF to MusicXML preview need an account?",
+      "answer": "No — page 1 or the first 12 measures are read locally in your browser, with nothing uploaded and no sign-in. You can inspect the notes and hear them played back before any unlock; the downloadable .musicxml file is part of the full export."
     }
   ],
   "schema": {

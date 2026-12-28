@@ -9,7 +9,6 @@ import {
   type Detection, type PitchedNote,
 } from "@/lib/sheet-engine";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { track } from "@/lib/shipsite-events";
 
 type Tab = "preview" | "export" | "abc";
 
@@ -234,7 +233,6 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
         return;
       }
       setPreview({ phase: "done", detection: det, file });
-      track("task_complete");
     } catch (err) {
       const code = err instanceof SheetReadError ? err.code : "unreadable";
       const message = code === "no_staff" || code === "no_notes" ? t.errNoMusic : t.errRead;
@@ -416,7 +414,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
               </div>
               {playRow(previewNotes)}
               {previewDownload ? (
-                <a className="ss-secondary smt-download" href={previewDownload} download="preview.mid" data-shipsite-export="midi" onClick={() => { track("export", { format: "midi" }); }}>{t.previewDownload}</a>
+                <a className="ss-secondary smt-download" href={previewDownload} download="preview.mid" data-shipsite-export="midi">{t.previewDownload}</a>
               ) : null}
             </div>
           ) : preview.phase === "working" ? null : null}
