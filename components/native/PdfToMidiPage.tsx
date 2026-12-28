@@ -4,6 +4,9 @@ import { PageSections, PageFaq } from "@/components/site/PageSections";
 import { Page } from "@/components/site/Page";
 import { uiStringsFor } from "@/lib/ui-strings";
 import content from "@/content/pdf-to-midi.json";
+import routeMeta from "@/lib/site-config.json";
+
+const lastModified = routeMeta.routes.find((r) => r.path === "/pdf-to-midi/")?.lastModified;
 
 export default function PdfToMidiPage() {
   const t = uiStringsFor("en");
@@ -12,7 +15,12 @@ export default function PdfToMidiPage() {
       <HeroTool id="tool" title={content.h1} intro={content.heroText}>
         <ConverterTool strings={t} onlyTabs={["preview"]} />
       </HeroTool>
-      <PageSections sections={content.sections.filter((s) => s.id !== "closing")} />
+      <PageSections sections={content.sections} />
+      {lastModified ? (
+        <p className="smt-last-updated">
+          Last updated <time dateTime={lastModified}>{lastModified}</time>
+        </p>
+      ) : null}
       <section className="ss-section smt-section" aria-label="Related converter">
         <div className="ss-container">
           <p className="smt-para">
@@ -21,7 +29,6 @@ export default function PdfToMidiPage() {
         </div>
       </section>
       <PageFaq items={content.faq} title="PDF to MIDI questions" />
-      <PageSections sections={content.sections.filter((s) => s.id === "closing")} lastUpdated="2026-12-25" />
     </Page>
   );
 }

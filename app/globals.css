@@ -71,7 +71,9 @@
 /* Narrow screens: the label column of the free-vs-full tables keeps its words on
    one line; the table itself scrolls inside .ss-scroll if it then overflows */
 @media (max-width: 480px) {
-  .smt-table th:first-child, .smt-table td:first-child { min-width: 11rem; white-space: nowrap; }
+  .smt-table { min-width: 34rem; }
+  .smt-table th { white-space: nowrap; }
+  .smt-table th:first-child, .smt-table td:first-child { min-width: 9rem; }
 }
 
 /* The "Last updated" marker sits inside the closing section, under its action */
