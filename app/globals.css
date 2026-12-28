@@ -58,7 +58,7 @@
 .smt-para, .smt-lede, .ss-faq-a,
 .smt-section .ss-points,
 .smt-faq .ss-faq {
-  max-width: var(--ss-measure, 50rem);
+  max-width: 62ch;
 }
 /* Headings share the prose measure in px, not ch: their larger type would push
    80ch past the container and leave headings wider than the text under them.
