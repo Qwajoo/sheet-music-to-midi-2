@@ -21,7 +21,7 @@ export default function ImageToMidiPage() {
         </div>
       </section>
       <PageFaq items={content.faq} title="Picture to MIDI questions" />
-      <PageSections sections={content.sections.filter((s) => s.id === "closing")} />
+      <PageSections sections={content.sections.filter((s) => s.id === "closing")} lastUpdated={content.lastUpdated} />
     </Page>
   );
 }

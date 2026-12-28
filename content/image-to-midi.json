@@ -141,6 +141,7 @@
       "answer": "Preview playback uses a built-in browser piano sound, not a recorded instrument. It is there so you can check pitches, timing and voicing before you download; the exported MIDI carries the notes themselves, and any instrument in your DAW or notation app can play them."
     }
   ],
+  "lastUpdated": "2026-12-24",
   "schema": {
     "@context": "https://schema.org",
     "@graph": [

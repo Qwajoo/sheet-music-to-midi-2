@@ -19,7 +19,7 @@
     {
       "id": "how-a-page-becomes-midi",
       "title": "The 30-second answer: how a page becomes MIDI",
-      "body": "This sheet music to MIDI converter reads a page in three moves. You drop in a PDF, a scan or a phone photo; the reader finds the staff lines and noteheads right in your browser — on the free preview nothing is uploaded; and the recognized notes appear as chips you can play on a built-in piano before anything is downloaded.\n\nTo convert sheet music to MIDI completely — every page of the score, not just the first — the same file goes to the cloud recognition model, which hands back two files: a .mid for your DAW and a MusicXML for MuseScore or Sibelius. Playback comes first in both paths, so a misread note never reaches your files unheard.",
+      "body": "This sheet music to MIDI converter reads a page in three moves. You drop in a PDF, a scan or a phone photo; the reader finds the staff lines and noteheads right in your browser — on the free preview nothing is uploaded; and the recognized notes appear as chips you can play on a built-in piano before anything is downloaded.\n\nTo convert sheet music to MIDI completely — every page of the score, not just the first — the same file goes to the cloud recognition model, which hands back two files: a .mid for your DAW and a MusicXML for MuseScore or Sibelius.",
       "flow": ["Drop in a page", "Read in your browser", "Hear the notes", "Download .mid · MusicXML"]
     },
     {
@@ -178,20 +178,33 @@
       "id": "support",
       "title": "Who uses it, and how to reach us",
       "body": "An independent site run by its owner, built for one job: turning the paper in front of a musician into files their software can use. Reach the owner through the contact form on the [contact page](/contact/) — questions, a misread result, or a credit that did not come back. Refunds and billing are covered by the [refund policy on the pricing page](/pricing/).",
-      "items": [
-        {
-          "title": "Piano learners and parents",
-          "body": "Convert the lesson page, hear it at full tempo, send the MIDI to Synthesia or a keyboard's learning mode."
-        },
-        {
-          "title": "Choir and band players",
-          "body": "Turn this week's piece into a file you can transpose or slow down, and rehearse your own line."
-        },
-        {
-          "title": "Arrangers and producers",
-          "body": "Bring an old score into your DAW as MIDI instead of playing every line in by hand."
-        }
-      ]
+      "table": {
+        "caption": "Who converts pages here, and what they do with the files",
+        "columns": [
+          "Who uses it",
+          "How they use it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Piano learners and parents",
+              "Convert the lesson page, hear it at full tempo, send the MIDI to Synthesia or a keyboard's learning mode."
+            ]
+          },
+          {
+            "cells": [
+              "Choir and band players",
+              "Turn this week's piece into a file you can transpose or slow down, and rehearse your own line."
+            ]
+          },
+          {
+            "cells": [
+              "Arrangers and producers",
+              "Bring an old score into your DAW as MIDI instead of playing every line in by hand."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "closing",
