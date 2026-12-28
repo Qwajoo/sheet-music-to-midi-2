@@ -21,7 +21,7 @@ export default function PdfToMidiPage() {
         </div>
       </section>
       <PageFaq items={content.faq} title="PDF to MIDI questions" />
-      <PageSections sections={content.sections.filter((s) => s.id === "closing")} />
+      <PageSections sections={content.sections.filter((s) => s.id === "closing")} lastUpdated="2026-12-25" />
     </Page>
   );
 }
