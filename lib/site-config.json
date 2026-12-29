@@ -1542,11 +1542,10 @@
   "attribution": false,
   "contactEmail": "hello@sheetmusictomidi.app",
   "freeFirstLaunch": {
-    "reason": "accounts_missing",
+    "reason": "owner_chose",
     "deferred": [
       "google_sign_in"
-    ],
-    "reviewPricing": true
+    ]
   },
   "analyticsTags": {
     "ga4": "G-T16SEKWF3T",
