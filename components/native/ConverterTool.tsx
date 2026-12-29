@@ -223,6 +223,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
   const [previewBpm] = useState(120);
   const previewNotes = preview.phase === "done" ? preview.detection.notes : [];
 
+
   const runPreview = useCallback(async (file: File) => {
     player.current?.stop();
     setPreview({ phase: "working", file, stage: "staff" });
@@ -239,6 +240,12 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
       setPreview({ phase: "error", file, code, message });
     }
   }, [t]);
+
+  const runSamplePreview = useCallback(async () => {
+    const res = await fetch("/samples/sample-score.png");
+    const b = await res.blob();
+    await runPreview(new File([b], "sample-score.png", { type: "image/png" }));
+  }, [runPreview]);
 
   const previewDownload = useMemo(() => {
     if (preview.phase !== "done") return null;
@@ -384,13 +391,15 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
               {fileInput((f) => setPreview({ phase: "ready", file: f }), "application/pdf,image/png,image/jpeg", "preview-file", "score")}
               {fileName(preview.phase !== "empty" && preview.phase !== "working" ? preview.file : null)}
               {preview.phase === "working" ? stageLine(preview.stage) : null}
-              {preview.phase === "empty" ? null : (
-                <PrimaryAction className="primary" data-jtbd-action="read-page"
-                  aria-disabled={preview.phase === "working" ? "true" : undefined}
-                  onClick={() => { if (preview.phase !== "working" && "file" in preview) void runPreview(preview.file); }}>
-                  {preview.phase === "working" ? t.working : t.previewAction}
-                </PrimaryAction>
-              )}
+              <PrimaryAction className="primary" data-primary-action="read-page" data-jtbd-action="read-page"
+                aria-disabled={preview.phase === "working" ? "true" : undefined}
+                onClick={() => {
+                  if (preview.phase === "working") return;
+                  if (preview.phase === "empty") void runSamplePreview();
+                  else void runPreview(preview.file);
+                }}>
+                {preview.phase === "working" ? t.working : t.previewAction}
+              </PrimaryAction>
               {preview.phase === "error" ? (
                 <div className="smt-error" role="alert" data-error={preview.code} data-tool-error={preview.message}>
                   <p>{preview.message}</p>
@@ -420,11 +429,7 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
           ) : preview.phase === "working" ? null : null}
         >
           <div className="smt-sample" data-shipsite-sample>
-            <button type="button" className="ss-quiet" onClick={() => {
-              fetch("/samples/sample-score.png")
-                .then((r) => r.blob())
-                .then((b) => runPreview(new File([b], "sample-score.png", { type: "image/png" })));
-            }}>{t.trySample}</button>
+            <button type="button" className="ss-quiet" onClick={() => { if (preview.phase !== "working") void runSamplePreview(); }}>{t.trySample}</button>
           </div>
         </ToolFrame>
       </div>

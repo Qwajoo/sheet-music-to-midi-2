@@ -285,6 +285,7 @@ function ensureEventsSchema(env) {
     eventsSchemaPromise = (async () => {
       await env.DB.prepare("CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT, path TEXT, props TEXT, occurred_at TEXT, sid TEXT, probe INTEGER NOT NULL DEFAULT 0)").run();
       try { await env.DB.prepare("ALTER TABLE shipsite_events ADD COLUMN probe INTEGER NOT NULL DEFAULT 0").run(); } catch {}
+      try { await env.DB.prepare("ALTER TABLE shipsite_events ADD COLUMN version_id TEXT").run(); } catch {}
     })().catch((err) => { eventsSchemaPromise = null; throw err; });
   }
   return eventsSchemaPromise;
@@ -305,17 +306,25 @@ async function handleEvents(request, env) {
   if (SERVER_ONLY_EVENTS.has(name)) return errorJson(400, "server_event_only");
   if (!EVENT_NAME.test(name)) return errorJson(422, "invalid_event_name");
   const path = String(body.path ?? "/").slice(0, 300);
-  const props = body.props && typeof body.props === "object" && !Array.isArray(body.props)
-    ? JSON.stringify(Object.fromEntries(Object.entries(body.props).slice(0, 20).map(([k, v]) => [String(k).slice(0, 60), v === null ? null : String(v).slice(0, 200)])))
-    : null;
+  const rawProps = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : null;
+  const versionId = String(
+    body.version_id || body.versionId || body.site_version_id || body.version ||
+    rawProps?.version_id || rawProps?.versionId || rawProps?.site_version_id || rawProps?.version || ""
+  ).slice(0, 120);
+  const props = rawProps
+    ? JSON.stringify(Object.fromEntries([
+        ...(versionId ? [["version_id", versionId], ["versionId", versionId], ["site_version_id", versionId]] : []),
+        ...Object.entries(rawProps).filter(([k]) => k !== "version_id" && k !== "versionId" && k !== "site_version_id").slice(0, 17),
+      ].map(([k, v]) => [String(k).slice(0, 60), v === null ? null : String(v).slice(0, 200)])))
+    : (versionId ? JSON.stringify({ version_id: versionId, versionId }) : null);
   const sessionMode = String(env.SHIPSITE_MEASURE_MODE ?? "aggregate") === "session";
   const sid = sessionMode && body.sid && typeof body.sid === "string" ? body.sid.slice(0, 64) : "";
   const probe = body.probe === true || request.headers.get("x-shipsite-probe") || request.headers.get("x-shipsite-qa-visit") ? 1 : 0;
   const id = randomId("evt_", 16 - 4);
   try {
     await ensureEventsSchema(env);
-    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, probe) VALUES (?,?,?,?,?,?,?)")
-      .bind(id, name, path, props, new Date().toISOString(), sid, probe)
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, probe, version_id) VALUES (?,?,?,?,?,?,?,?)")
+      .bind(id, name, path, props, new Date().toISOString(), sid, probe, versionId || null)
       .run();
   } catch (err) {
     return jsonResponse({ ok: true, stored: false, degraded: true, reason: "events_store_unavailable", detail: String(err?.message ?? err).slice(0, 200) }, 202);
