@@ -73,7 +73,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-6279257d-cbc-sheet-music-to.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://sheetmusictomidi.app"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_6279257d-cbc"
 WAFFO_STORE_ID = "STO_1GmKC1csvKFyjUEImaeCD8"
