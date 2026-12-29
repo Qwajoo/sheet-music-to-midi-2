@@ -21,18 +21,39 @@ export default function PricingPage() {
     <Page contentKey="pricing">
       <Section id="packs" title={content.h1} lead={content.heroText} band>
         <Plans>
-          {PACKS.map((pack) => (
-            <PlanCard
-              key={pack.id}
-              name={pack.name}
-              price={pack.price}
-              period="one-time"
-              terms={pack.terms}
-              featured={pack.featured}
-              features={[`${pack.pages} of sheet music converted to MIDI`, "Credits never expire", "Failed pages credited back"]}
-              action={<p className="ss-small">Coming soon</p>}
-            />
-          ))}
+          <PlanCard
+            name={PACKS[0].name}
+            price={PACKS[0].price}
+            period="one-time"
+            terms={PACKS[0].terms}
+            features={[`${PACKS[0].pages} of sheet music converted to MIDI`, "Credits never expire", "Failed pages credited back"]}
+            action={<a className="ss-primary" href="/api/pay/checkout?plan=single-3" data-shipsite-checkout="" data-product="single-3" data-shipsite-cta="">Get Single Score</a>}
+          />
+          <PlanCard
+            name={PACKS[1].name}
+            price={PACKS[1].price}
+            period="one-time"
+            terms={PACKS[1].terms}
+            featured={PACKS[1].featured}
+            features={[`${PACKS[1].pages} of sheet music converted to MIDI`, "Credits never expire", "Failed pages credited back"]}
+            action={<a className="ss-primary" href="/api/pay/checkout?plan=starter-15" data-shipsite-checkout="" data-product="starter-15" data-shipsite-cta="">Get Starter Pack</a>}
+          />
+          <PlanCard
+            name={PACKS[2].name}
+            price={PACKS[2].price}
+            period="one-time"
+            terms={PACKS[2].terms}
+            features={[`${PACKS[2].pages} of sheet music converted to MIDI`, "Credits never expire", "Failed pages credited back"]}
+            action={<a className="ss-primary" href="/api/pay/checkout?plan=plus-40" data-shipsite-checkout="" data-product="plus-40" data-shipsite-cta="">Get Plus Pack</a>}
+          />
+          <PlanCard
+            name={PACKS[3].name}
+            price={PACKS[3].price}
+            period="one-time"
+            terms={PACKS[3].terms}
+            features={[`${PACKS[3].pages} of sheet music converted to MIDI`, "Credits never expire", "Failed pages credited back"]}
+            action={<a className="ss-primary" href="/api/pay/checkout?plan=max-100" data-shipsite-checkout="" data-product="max-100" data-shipsite-cta="">Get Max Pack</a>}
+          />
         </Plans>
         <p className="ss-small">
           The cheapest way in is the Single Score at $2.99 for 3 pages. Every pack is a one-time USD payment, never a subscription, so it never renews and there is nothing to cancel. Failed pages are credited back automatically. Prices and any tax are shown at checkout; payments are taken by Waffo's hosted checkout and this site never sees your card.

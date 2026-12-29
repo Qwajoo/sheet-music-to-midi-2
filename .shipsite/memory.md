@@ -21,4 +21,4 @@ _(none yet)_
 - 2026-12-24 · sheet-music-to-midi-2: home first-screen render never ran this design (owner Cloudflare browser allowance spent both turns); the validated contract + draft are correct per self_check, so build/QA should judge the Engrave — why: render_draft refused twice with owner_browser_unavailable:daily_allowance_spent; no render exists to compare against. (from run_446be481-1bf-design)
 
 ## Lessons
-_(none yet)_
+- 2026-12-29 · Waffo switch still unimplemented: PLANS in backend/api.mjs still use old tier ids/Stripe stub and PricingPage PACKS render "Coming soon"; next run must write code in its first turns, not spend 10 turns reading. — why: Run spent turns 1–11 on research and hit the 2-minute hand-in cutoff with zero source edits; /tmp/prev-src contains a prior Waffo implementation reference (backend/waffo.mjs, api.mjs) and scripts/offline-waffo.mjs is the offline verifier (fixture plans:[] = re (from run_6f4c2fe5-e77)
