@@ -85,7 +85,7 @@ async function lookupPlan(db, userSub) {
   }
   try {
     const row = await db.prepare(
-      `SELECT plan FROM shipsite_stripe_orders WHERE buyer_sub = ? AND status IN ('paid', 'completed') ORDER BY updated_at DESC LIMIT 1`,
+      `SELECT tier_id AS plan FROM shipsite_waffo_orders WHERE user_sub = ? AND status = 'paid' ORDER BY updated_at DESC LIMIT 1`,
     ).bind(userSub).first();
     if (row?.plan) return { plan: String(row.plan), subscription: false };
   } catch { /* optional table */ }
