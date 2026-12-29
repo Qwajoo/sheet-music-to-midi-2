@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { AccountArea } from "@/components/AccountArea";
 import { usePathname } from "next/navigation";
 import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/content";
@@ -50,7 +49,6 @@ export function SiteHeader({ config = siteConfigJson as SiteConfig, currentPath 
           ))}
         </nav>
         <div className="ss-header-actions">
-          <AccountArea />
           <details className="ss-header-menu">
             <summary aria-label="Menu">
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
@@ -61,7 +59,6 @@ export function SiteHeader({ config = siteConfigJson as SiteConfig, currentPath 
                   {l.label}
                 </Link>
               ))}
-              <AccountArea layout="list" />
             </nav>
           </details>
         </div>

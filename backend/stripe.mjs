@@ -2,10 +2,10 @@
 // fulfillStripeEvent receives an ALREADY VERIFIED Stripe event.
 
 export const STRIPE_TIERS = {
-  "single-score": { amountCents: 299, currency: "usd", credits: 3, period: "one-time" },
-  starter: { amountCents: 499, currency: "usd", credits: 15, period: "one-time" },
-  plus: { amountCents: 999, currency: "usd", credits: 40, period: "one-time" },
-  max: { amountCents: 1999, currency: "usd", credits: 100, period: "one-time" },
+  "single-3": { amountCents: 299, currency: "usd", credits: 3, period: "one-time" },
+  "starter-15": { amountCents: 499, currency: "usd", credits: 15, period: "one-time" },
+  "plus-40": { amountCents: 999, currency: "usd", credits: 40, period: "one-time" },
+  "max-100": { amountCents: 1999, currency: "usd", credits: 100, period: "one-time" },
 };
 
 export function expectedProjectId(env) {
@@ -99,8 +99,9 @@ export async function fulfillStripeEvent(event, env) {
       return { received: true, duplicateOrder: true };
     }
 
-    const tierId = obj.metadata?.shipsite_tier_id || null;
-    const tier = tierId ? STRIPE_TIERS[tierId] : null;
+    const rawTierId = obj.metadata?.shipsite_tier_id || null;
+    const tier = rawTierId ? tierFor(rawTierId) : null;
+    const tierId = tier ? (STRIPE_TIERS[rawTierId] ? rawTierId : LEGACY_TIER_IDS[rawTierId]) : null;
     if (tierId && !tier) return { received: false, error: "unknown_tier" };
     const currency = String(obj.currency || tier?.currency || "usd").toLowerCase();
     if (tier && currency !== tier.currency) return { received: false, error: "currency_mismatch" };
@@ -168,8 +169,9 @@ export async function fulfillStripeEvent(event, env) {
       db.prepare(`UPDATE shipsite_stripe_orders SET status = 'refunded', refunded_at = ?, updated_at = ? WHERE order_id = ?`).bind(now, now, orderId),
       db.prepare(`UPDATE orders SET status = 'refunded' WHERE id = ? OR provider_order_id = ?`).bind(orderId, pi || orderId),
     ];
-    if (orderRow?.buyer_sub && orderRow?.plan && STRIPE_TIERS[orderRow.plan]) {
-      const credits = STRIPE_TIERS[orderRow.plan].credits;
+    const refundTier = orderRow?.plan ? tierFor(orderRow.plan) : null;
+    if (orderRow?.buyer_sub && refundTier) {
+      const credits = refundTier.credits;
       stmts.push(
         db.prepare(`INSERT OR IGNORE INTO shipsite_credit_ledger (id, user_sub, delta, reason, created_at) VALUES (?, ?, ?, 'stripe_refund', ?)`).bind(`stripe_refund:${orderId}`, orderRow.buyer_sub, -credits, now),
       );
@@ -196,7 +198,7 @@ export async function fulfillStripeEvent(event, env) {
 // Offline-testable checkout request builder for Stripe hosted checkout.
 export function buildStripeCheckoutRequest({ plan, period, interval, priceId, env, origin, orderId, customerEmail } = {}) {
   const tierId = String(plan || "");
-  const tier = STRIPE_TIERS[tierId];
+  const tier = tierFor(tierId);
   if (!tier) return { ok: false, status: 400, error: "unknown_plan" };
   const wantedPeriod = String(period || interval || "one-time").replace("_", "-");
   if (wantedPeriod !== tier.period) return { ok: false, status: 400, error: "wrong_interval" };
@@ -223,4 +225,10 @@ export function buildStripeCheckoutRequest({ plan, period, interval, priceId, en
   body.set("success_url", `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`);
   body.set("cancel_url", `${origin}/pricing/`);
   return { ok: true, oid, metadata, body, tier };
+}
+
+const LEGACY_TIER_IDS = { "single-score": "single-3", "starter": "starter-15", "plus": "plus-40", "max": "max-100" };
+
+function tierFor(id) {
+  return STRIPE_TIERS[id] || STRIPE_TIERS[LEGACY_TIER_IDS[id]] || null;
 }

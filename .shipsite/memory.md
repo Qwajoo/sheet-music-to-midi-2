@@ -14,6 +14,7 @@ _(none yet)_
 - 2026-12-29 · Never create new pages for sheet-music-to-midi (belongs to /), pdf-sheet-music-to-midi (/pdf-to-midi), abc-notation-to-midi (/abc-to-midi), or sheet-music-image-to-midi (/image-to-midi). Reserve new-page budget for the g — why: Owner W53 P0 instruction: block 4 intent-overlapping page plans and keep quota for pdf-to-musicxml. (from dijiang:turn_34b257f0b735430bb232)
 
 ## Product decisions
+- 2026-12-29 · Free-first launch is active: pages must render no data-shipsite-google-login, no data-shipsite-checkout and no /api/pay or /api/auth links; pricing packs show "Coming soon". Backend /api/pay/status plans use contract tie — why: QA free_first_entry_points platform floor and B1–B16 block sign-in/checkout UI while payments keys and Google sign-in are ownerNotAdded; backend PLANS now match contract tier IDs (single-3, starter-15, plus-40, max-100), price_usd and billing_period "none" wit (from run_a493367d-669)
 - 2026-12-27 · Preview and production D1 databases (sheet-music-to-midi-2-preview and -production) are provisioned and bound as DB in wrangler.toml; migrations 0001-0005 are applied to both and contact/event storage works. — why: Account upgraded to Workers Paid lifted the 10-DB free limit; earlier db_not_configured open issue is resolved. (from run_fb3eb764-442)
 
 ## Open issues

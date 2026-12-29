@@ -50,8 +50,8 @@ const primary = {
   // full export tab
   tabExport: "Full export",
   tabExportTitle: "Full score export — MIDI and MusicXML for every page",
-  exportNeedsSignIn: "Sign in to convert full scores",
-  exportSignInHint: "Free accounts get 2 page credits a month; pages that fail are credited back automatically.",
+  exportNeedsSignIn: "Full score export is coming soon",
+  exportSignInHint: "The free page preview works today in your browser without an account; paid credit packs are not on sale yet.",
   exportPick: "Pick pages",
   exportCost: "1 credit per page",
   exportAction: "Convert score",

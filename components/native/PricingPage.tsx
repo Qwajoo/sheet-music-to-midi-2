@@ -27,7 +27,7 @@ export default function PricingPage() {
             period="one-time"
             terms={PACKS[0].terms}
             features={[`${PACKS[0].pages} of sheet music converted to MIDI`, "Credits never expire", "Failed pages credited back"]}
-            action={<a className="ss-primary" href="/api/pay/checkout?plan=single-3" data-shipsite-checkout="" data-product="single-3" data-shipsite-cta="">Get Single Score</a>}
+            action={<p className="ss-plan-terms"><strong>Coming soon</strong></p>}
           />
           <PlanCard
             name={PACKS[1].name}
@@ -36,7 +36,7 @@ export default function PricingPage() {
             terms={PACKS[1].terms}
             featured={PACKS[1].featured}
             features={[`${PACKS[1].pages} of sheet music converted to MIDI`, "Credits never expire", "Failed pages credited back"]}
-            action={<a className="ss-primary" href="/api/pay/checkout?plan=starter-15" data-shipsite-checkout="" data-product="starter-15" data-shipsite-cta="">Get Starter Pack</a>}
+            action={<p className="ss-plan-terms"><strong>Coming soon</strong></p>}
           />
           <PlanCard
             name={PACKS[2].name}
@@ -44,7 +44,7 @@ export default function PricingPage() {
             period="one-time"
             terms={PACKS[2].terms}
             features={[`${PACKS[2].pages} of sheet music converted to MIDI`, "Credits never expire", "Failed pages credited back"]}
-            action={<a className="ss-primary" href="/api/pay/checkout?plan=plus-40" data-shipsite-checkout="" data-product="plus-40" data-shipsite-cta="">Get Plus Pack</a>}
+            action={<p className="ss-plan-terms"><strong>Coming soon</strong></p>}
           />
           <PlanCard
             name={PACKS[3].name}
@@ -52,15 +52,15 @@ export default function PricingPage() {
             period="one-time"
             terms={PACKS[3].terms}
             features={[`${PACKS[3].pages} of sheet music converted to MIDI`, "Credits never expire", "Failed pages credited back"]}
-            action={<a className="ss-primary" href="/api/pay/checkout?plan=max-100" data-shipsite-checkout="" data-product="max-100" data-shipsite-cta="">Get Max Pack</a>}
+            action={<p className="ss-plan-terms"><strong>Coming soon</strong></p>}
           />
         </Plans>
         <p className="ss-small">
-          The cheapest way in is the Single Score at $2.99 for 3 pages. Every pack is a one-time USD payment, never a subscription, so it never renews and there is nothing to cancel. Failed pages are credited back automatically. Prices and any tax are shown at checkout; payments are taken by Waffo's hosted checkout and this site never sees your card.
+          Credit packs are coming soon: the prices above are planned one-time USD prices, and nothing is charged today. Every pack is a one-time payment, never a subscription, so it never renews and there is nothing to cancel. When packs launch, failed pages will be credited back automatically and payments will run through Waffo's hosted checkout, so this site never sees your card. The free page preview works today in your browser with no account.
         </p>
         <p className="ss-small">
           Want to see the value first? Run the free page preview on the same sample score — the notes, key and playback you see there are exactly what a credit unlocks for the full export.{" "}
-          <a className="ss-link" href="/#tool">Try the sample page free</a>. After a paid conversion, tell us how it went through the{" "}
+          <a className="ss-link" href="/#tool">Try the sample page free</a>. When paid packs launch, tell us how your conversion went through the{" "}
           <a className="ss-link" href="/contact/">contact form</a>.
         </p>
       </Section>

@@ -78,13 +78,13 @@ function readCookie(request, name) {
 
 // ── Pricing contract (read once; /api/pay/plan and the buy buttons charge it)
 const PLANS = [
-  { id: "free", label: "Free", price_usd: 0, period: "free", pages: 1, scope: "page 1 / first 12 measures, on-device", download: false },
-  { id: "single-score", label: "Single Score", price_usd: 2.99, period: "one-time", pages: 3, scope: "3 full pages, cloud recognition", download: true },
-  { id: "starter", label: "Starter", price_usd: 4.99, period: "one-time", pages: 15, scope: "15 full pages, cloud recognition", download: true, recommended: true },
-  { id: "plus", label: "Plus", price_usd: 9.99, period: "one-time", pages: 40, scope: "40 full pages, cloud recognition", download: true },
-  { id: "max", label: "Max", price_usd: 19.99, period: "one-time", pages: 100, scope: "100 full pages, cloud recognition", download: true },
+  { id: "free", label: "Free", price_usd: 0, amount_cents: 0, period: "none", billing_period: "none", pages: 1, scope: "page 1 / first 12 measures, on-device", download: false, checkout: "disabled" },
+  { id: "single-3", label: "Single Score", price_usd: 2.99, amount_cents: 299, period: "one-time", billing_period: "none", pages: 3, scope: "3 full pages, cloud recognition", download: true, checkout: "disabled" },
+  { id: "starter-15", label: "Starter Pack", price_usd: 4.99, amount_cents: 499, period: "one-time", billing_period: "none", pages: 15, scope: "15 full pages, cloud recognition", download: true, recommended: true, checkout: "disabled" },
+  { id: "plus-40", label: "Plus Pack", price_usd: 9.99, amount_cents: 999, period: "one-time", billing_period: "none", pages: 40, scope: "40 full pages, cloud recognition", download: true, checkout: "disabled" },
+  { id: "max-100", label: "Max Pack", price_usd: 19.99, amount_cents: 1999, period: "one-time", billing_period: "none", pages: 100, scope: "100 full pages, cloud recognition", download: true, checkout: "disabled" },
 ];
-const ENTRY_TIER_ID = "single-score";
+const ENTRY_TIER_ID = "single-3";
 
 function paymentMode(env) {
   const test = Boolean(env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY);
@@ -237,15 +237,31 @@ async function handlePayPlan() {
 }
 async function handlePayStatus(env) {
   const mode = paymentMode(env);
+  const products = {};
+  for (const tier of PLANS) {
+    if (tier.id === "free") continue;
+    const pid = env[`STRIPE_PRICE_${tier.id.toUpperCase().replace(/-/g, "_")}`];
+    if (typeof pid === "string" && pid.trim()) products[tier.id] = pid.trim();
+  }
   return jsonResponse({
     keysBound: keysBound(env),
     mode,
     project: env.SHIPSITE_PROJECT_ID ?? null,
-    products: PLANS.filter((p) => p.id !== "free").map((p) => `${p.id}:one-time:${p.price_usd.toFixed(2)}`),
+    ready: false,
+    plans: PLANS,
+    products,
   });
 }
 async function handlePayCheckout(request, env) {
-  if (!keysBound(env)) return errorJson(503, "payments_not_ready", { detail: "Checkout is being prepared. Nothing is charged." });
+  const accept = request.headers.get("accept") || "";
+  const isNavigation = request.headers.get("sec-fetch-mode") === "navigate" || accept.includes("text/html");
+  if (!keysBound(env)) {
+    if (isNavigation) {
+      const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Credit packs coming soon</title></head><body><main><h1>Credit packs are coming soon</h1><p>Paid credit packs are not on sale yet, and nothing has been charged. The free page preview works today without an account.</p><p><a href="/pricing/">Back to pricing</a> · <a href="/">Try the free converter</a></p></main></body></html>';
+      return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+    }
+    return errorJson(503, "payments_not_ready", { detail: "Checkout is being prepared. Nothing is charged." });
+  }
   if (!env.DB) return errorJson(503, "db_not_configured");
   return errorJson(503, "payments_not_ready", { detail: "Checkout is being prepared. Nothing is charged." });
 }
