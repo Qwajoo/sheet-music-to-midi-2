@@ -2,6 +2,9 @@ import { Section, Plans, PlanCard, Faq, Closing, type FaqEntry } from "@/compone
 import { PageSections } from "@/components/site/PageSections";
 import { Page } from "@/components/site/Page";
 import content from "@/content/pricing.json";
+import routeMeta from "@/lib/site-config.json";
+
+const lastModified = routeMeta.routes.find((r) => r.path === "/pricing/")?.lastModified;
 
 type Pack = { id: string; name: string; price: string; pages: string; terms: string; featured?: boolean };
 
@@ -43,6 +46,11 @@ export default function PricingPage() {
       <PageSections sections={content.sections} />
       <Faq items={content.faq as readonly FaqEntry[]} />
       <Closing id="start" title={content.h1} line="Run the free page preview first — one page, no account, no credit." action={<a className="ss-link" href="/#tool">Convert a page free</a>} />
+      {lastModified ? (
+        <p className="smt-last-updated">
+          Last updated <time dateTime={lastModified}>{lastModified}</time>
+        </p>
+      ) : null}
     </Page>
   );
 }
