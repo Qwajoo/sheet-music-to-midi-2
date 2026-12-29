@@ -152,8 +152,9 @@ export function PageSections({ sections, title, heroText, legal, lastUpdated }: 
             </>
           );
           const hasSupporting = Boolean(s.flow?.length || s.steps?.length || s.items?.length);
+          const wideTable = Boolean(s.table && (s.table.columns?.length ?? 0) >= 4);
           const asideNode =
-            s.table && paragraphs.length > 0 ? (
+            s.table && !wideTable && paragraphs.length > 0 ? (
               <Table table={s.table} />
             ) : hasSupporting && paragraphs.length > 0 ? (
               supporting
