@@ -2,11 +2,11 @@
   "title": "ABC to MIDI: Play and Edit ABC Notation in Your Browser",
   "description": "What ABC to MIDI means, how to edit and play ABC notation melodies with in-browser playback, and when to use optical music recognition on PDF or photo scores instead.",
   "h1": "ABC to MIDI: Play and Edit ABC Notation Melodies in Your Browser",
-  "heroText": "ABC to MIDI turns text instructions for pitches and rhythm into music you can hear. Use the live ABC editor on this page to type or paste a melody, inspect the staff and note chips, and check it with piano playback in your browser. If your music is still locked inside a PDF or a photo, jump to the recognition tools that read printed notation instead.",
+  "heroText": "Paste or edit ABC notation below and press Play to hear it — this abc to midi converter runs free in your browser with no sign-up.",
   "ctas": [
     {
-      "label": "Open the ABC notation tool",
-      "href": "/#panel-abc",
+      "label": "Open the ABC to MIDI editor",
+      "href": "#abc-tool",
       "primary": true
     },
     {
@@ -16,88 +16,130 @@
   ],
   "sections": [
     {
-      "id": "abc-explainer",
-      "title": "What ABC to MIDI means",
-      "body": "ABC notation is music written as plain text rather than drawn symbols. Capital letters A through G name notes, duration numbers and modifiers set how long those notes last, and header fields describe the rules for reading the lines below them. Two headers matter immediately: K: sets the key, such as K:C for C major, and L: sets the default note length, such as L:1/4 when a plain letter stands for a quarter note.\n\nPrinted notation communicates the same musical ideas with staff lines, noteheads, stems, beams, accidentals and bar lines. A reader sees height on the staff and interprets rhythm from the shape of each symbol. ABC gives a computer — or another musician — explicit instructions instead. For example, a letter chooses a pitch class and octave register, while the surrounding L: field and any duration number determine its length.\n\nSo an abc to midi workflow translates those written text instructions into a sequence of pitches and timings that software can perform. On this page, that translation is immediate and audible: the browser draws the melody on a staff, shows note chips and plays it through a piano sound. Think of the ABC text as the editable source, the staff as the visual reading of it, and in-browser playback as the quickest test of whether your instructions match the tune in your head."
+      "id": "what-abc-to-midi-does",
+      "title": "What ABC to MIDI conversion can do",
+      "body": "ABC notation writes music as code-like plain text: letters A through G name pitches, numbers and slashes set note lengths relative to the L: header, and header fields such as K: record the key. An abc to midi conversion reads those text instructions and turns them into timed pitch events — which notes start, when they start and how long they hold. Because the input is exact characters rather than a picture of a page, there is no optical recognition step between what you type and what plays.\n\nIn the live editor at the top of this page, that conversion happens on your device. The tool draws the parsed notes on a treble staff, lists note chips and a note count, plays the phrase back with piano-like tones and encodes a standard single-track .mid file you can download. What it checks is pitch letters, octave marks and explicit durations; bar-line totals and automatic key-signature sharps are not verified for you, so a quick listen and a glance at the note count remain part of a good conversion. If your starting material is a PDF or a photo of printed sheet music rather than text, let optical music recognition read the page first with [PDF to MIDI](/pdf-to-midi/) instead of retyping every measure."
     },
     {
-      "id": "live-example",
-      "title": "Try a live ABC melody and edit it",
-      "body": "The ABC box below is the same Notation tab component used in the #panel-abc pattern on the homepage. It opens with its real preloaded four-note example already loaded, so you can hear a working melody before typing anything. Press Play first, then look at how the drawn staff and the note chips correspond to the letters in the text.\n\nNow try a worked edit. Replace the last line of the preloaded example with CDEF GABc and watch the display update: the staff redraws and the note chips change to follow the new letters. With K:C and L:1/4 in the headers, those letters give C, D, E, F, G, A, B and the higher c — an eight-note ascent that finishes one octave above its starting pitch class.\n\nNext, make the rhythm explicit by grouping the notes into bars: change the melody line to CDEF | GABc. The space between F and G only separates characters for human readers; the bar line | tells the reader where the first measure ends. Press Play again and listen for the two balanced groups of four quarter notes. This small experiment shows the basic editing loop: change plain text, inspect the notation that appears, and confirm the result by ear.",
-      "items": [
+      "id": "convert-and-check-steps",
+      "title": "Three steps to convert and check by listening",
+      "body": "From a blank cursor to a .mid file you trust, keep the loop short: convert, listen, and compare what you hear against what you meant to write.",
+      "steps": [
         {
-          "title": "Input: one changed line",
-          "body": "Replace only the final melody line of the preloaded ABC with CDEF GABc, leaving the header lines intact so the key and default note length stay clear."
+          "title": "Paste or load ABC with its headers",
+          "body": "Keep the L: default length and K: key lines above the melody and type note letters A–G on the lines below. Use C' for the octave above C and C, for the octave below, and add ^ or _ for sharps and flats. The Notes count above the staff updates as you type."
         },
         {
-          "title": "Checked output: staff, chips and sound",
-          "body": "Confirm that the staff and note chips show C, D, E, F, G, A, B and c, then use Play to hear a steady stepwise climb rather than jumps."
+          "title": "Listen and compare staff, chips and bars",
+          "body": "Press Play to hear the phrase with its note durations, then match what you hear against the staff and note chips. Change one letter or one duration at a time and press Play again: small single edits make wrong pitches and uneven bars easy to catch by ear."
         },
         {
-          "title": "Clean rhythm: add the bar line",
-          "body": "Use CDEF | GABc when the default note length is a quarter note. Each side of the bar line then contains four matching beat units."
+          "title": "Download the .mid and keep your source text",
+          "body": "When pitch contour and rhythm both sound right, press Download .mid to save a standard MIDI file. Keep the ABC text alongside it: plain text stays easy to edit and re-convert whenever you later change a note or reshape the phrase."
         }
       ]
     },
     {
-      "id": "playback-check",
-      "title": "How to check melody and rhythm with in-browser playback",
-      "body": "A staff view helps you spot typos, but your ear catches musical intent faster. In-browser playback runs right where you are editing, with no need to send the melody anywhere just to listen to it. Work in small passes rather than rewriting the whole line at once.",
+      "id": "editable-examples",
+      "title": "Two ABC examples you can edit right now",
+      "body": "Both examples below are real ABC strings wired to the live editor at the top of this page. Choose Load in ABC box on either card to put its text into the editor, then press Play for piano playback — no upload and no account. If you have unsaved edits in the box, the page asks before replacing them.",
       "items": [
         {
-          "title": "Press Play before changing anything",
-          "body": "Listen to the pitch contour first: where the tune rises, where it falls and where it returns. Hum the starting note if you can. Having that first impression makes a later edit easier to judge because you are comparing against a sound you already know."
+          "title": "Example 1: Morning Walk in C major",
+          "body": "An 11-note melody in 4/4 built on C D E F, a held G4 bar, a step back down A G F E and a D2 C2 ending. Load it, then change G4 to G2 G2 to split the held note into two half notes and listen for the extra attack in the phrase."
         },
         {
-          "title": "Change one letter, then re-listen",
-          "body": "If a phrase sounds wrong, edit a single note letter and press Play again. Changing several letters together creates a new melody that may sound different for the wrong reason. Moving one letter by one step — for example D to E — gives a clear before-and-after comparison."
-        },
-        {
-          "title": "Adjust durations against L: and bar lines",
-          "body": "Duration numbers only make sense relative to the L: default unit. When L: is 1/4, a plain letter is a quarter note and C2 lasts twice that unit; a different L: setting changes what a plain letter means. Check the bar lines | as you go so every bar adds up to the same total length. If one bar sounds rushed or leaves an awkward pause before the next phrase, count its letter values against L: before adding or deleting notes."
-        },
-        {
-          "title": "Cross-check the note total and key readout",
-          "body": "Above the staff, check the note total and key readout against what you intended to type. A note total that is off by one often points to an accidental extra character, a deleted letter or a typo in the melody line. A key readout you did not expect points back to the K: header. Fix the header or character first, then play the passage again to confirm both pitch and rhythm."
+          "title": "Example 2: Little Waltz in G major with F♯",
+          "body": "A 7-note 3/4 phrase (G2 ^F | E3 | D E ^F | G3) that shows why explicit sharps matter: K:G names the key, while ^F plays F♯ in this lightweight parser. Try deleting the ^ from ^F and press Play again to hear how one accidental changes the colour of the tune."
         }
       ]
     },
     {
-      "id": "export-formats",
-      "title": "What this ABC box exports — and what MIDI and MusicXML are",
-      "body": "Keep the boundaries of the ABC editor clear: the verified behavior here is editing ABC text, seeing the staff and note chips, and hearing piano playback. Do not expect a .mid or MusicXML download button on this ABC box. Those controls are not part of the verified ABC editing and playback experience described on this page.\n\nThe formats themselves serve different jobs. A MIDI file holds performance events: instructions about which pitches start and stop, when they happen and how they are timed. A synthesizer, piano roll or DAW can turn those events into sound, which is why MIDI is useful for playback and production work.\n\nMusicXML holds structured notation. It represents musical information such as pitches, rhythms, measures, keys and note relationships in a form notation programs can read as an editable score. If your goal is to open, arrange and print a score in notation software, MusicXML preserves that musical structure when it moves into that software. On the homepage conversion workflow, full PDF recognition downloads both a MIDI file and a MusicXML file; that is a separate recognition and export path from editing text in the ABC box. Use the ABC box here to write, correct and hear a melody, then choose a score tool when your end goal is a downloadable notation or performance file."
+      "id": "syntax-errors-fixes",
+      "title": "Common syntax errors and how to fix them",
+      "body": "Most failed or strange-sounding ABC conversions come from a small set of text habits. Compare the line that caused trouble with its corrected version below — every fix assumes the headers stay above the melody line.",
+      "table": {
+        "caption": "ABC lines that fail or sound wrong, and the corrected text to type",
+        "columns": ["What you notice", "Cause", "Line to avoid", "Corrected ABC"],
+        "rows": [
+          {
+            "cells": ["Notes: 0 and nothing to play", "The lines contain only header fields (X:, T:, M:, L:, K:) or symbols without A–G note letters.", "Headers only, with no melody letters underneath", "Add a melody line such as C D E F | G2 G2"]
+          },
+          {
+            "cells": ["Notes play twice or half as fast as intended", "L: sets the default length of a plain letter; L:1/8 makes a plain letter an eighth note, not a quarter.", "L:1/8 with C D E expecting quarter notes", "Use L:1/4 for quarter notes, or write C2 D2 E2 when L:1/8"]
+          },
+          {
+            "cells": ["A note jumps an octave in the wrong direction", "In this player lowercase c sits an octave below uppercase C; explicit octave marks remove case guesswork.", "Typing c for the octave above C", "Write C' for one octave above C and C, for one octave below"]
+          },
+          {
+            "cells": ["F plays natural in a G-major tune", "K:G names the key in the readout, but only explicit ^ and _ accidentals in the melody alter pitch here.", "K:G in the header with a plain F in the melody", "Write ^F wherever F♯ is wanted, such as G2 ^F"]
+          },
+          {
+            "cells": ["A bar feels too long or drags into the next", "Duration numbers multiply L:; in 3/4 at L:1/4 a G4 note adds four beats to a three-beat bar.", "M:3/4 with G4 inside one measure", "Write G3 for three quarter-note beats in 3/4"]
+          },
+          {
+            "cells": ["Rests disappear or brackets play in sequence", "This lightweight player reads single melodic lines and skips rest and chord symbols rather than engraving them.", "[CEG] for a chord or z for a rest", "Write one melodic line per part (C E G as a broken triad)"]
+          }
+        ]
+      }
     },
     {
-      "id": "abc-vs-omr",
-      "title": "ABC text versus optical music recognition",
-      "body": "ABC text is exact typed input. If the text says E, the editor has an explicit E instruction to draw and play; there is no page image between your intention and the melody. That precision also means responsibility sits with the text: a wrong letter, a misplaced bar line or an unsuitable L: value will be rendered faithfully. That is why listening and checking the note total are part of the process.\n\nOptical music recognition does a different job. It interprets printed notation from pdf sheet music or a sheet music photo and estimates what symbols are on the page. A notehead in the wrong staff position, a stem attached to the wrong symbol, a blur or an awkward shadow can lead to a misread pitch or rhythm. Recognition is not retyping guaranteed characters; it is interpretation of a visual document.\n\nThe two approaches meet at the same practical habit: ear-check before you download or rely on the result. For typed ABC, play the edited passage and compare it with the tune you intended. For a recognized score, play the preview against the printed page and inspect doubtful measures. A clean scan improves recognition input, while clear ABC text removes visual interpretation altogether — but neither removes the value of listening."
+      "id": "no-result-troubleshooting",
+      "title": "Troubleshooting order when conversion gives no result",
+      "body": "Work down this order before rewriting your whole melody. At each step the editor keeps your text in place, so a failed Play or export never wipes what you typed.",
+      "steps": [
+        {
+          "title": "Check the Notes count first",
+          "body": "Look at the Notes readout above the staff. A zero usually means the melody lines hold no ASCII A–G letters — for example only headers, or lookalike letters pasted from another alphabet (a Cyrillic С is not Latin C). Retype one line as plain C D E F and confirm the count rises to four."
+        },
+        {
+          "title": "Fix the L: line and duration fractions",
+          "body": "Make sure L: has a numeric denominator, such as L:1/4 or L:1/8. Then check duration marks on notes: C/2 means half the default unit and C2 means twice it. If every phrase sounds rushed or drawn out, correct L: once before editing individual notes."
+        },
+        {
+          "title": "Read the error message and change one line back",
+          "body": "If an error box appears, read what it says failed to start or parse. Your text and last good staff stay on screen; undo only your most recent edit or change one character back, then press Play again."
+        },
+        {
+          "title": "Retry Play directly if audio was silent",
+          "body": "Browsers only start sound after a direct click on the page. If a tab switch or a blocked audio prompt left the melody silent, press Play again in place without reloading. Loading one of the two example cards also resets a stubborn line back to a known working melody."
+        },
+        {
+          "title": "Isolate with a four-note test line",
+          "body": "Still nothing? Temporarily replace the melody body with C D E F under L:1/4 and K:C. Once that plays and downloads as MIDI, paste your original melody back one line at a time until the exact line causing trouble stands out."
+        }
+      ]
     },
     {
-      "id": "start-with-a-score",
-      "title": "Holding a PDF, scan or photo instead of ABC text?",
-      "body": "Do not transcribe a whole page into letters just to use this editor. Choose the input path that matches what is already in your hands.\n\nFor a multi-page document or an exported score file, use [PDF to MIDI](/pdf-to-midi/) to upload the PDF, inspect the free preview and hear the recognized notes. For a camera image or a single saved scan, use [picture to MIDI](/image-to-midi/) with JPG or PNG input. If you have both kinds of material or simply want to start on the main converter, open the [Sheet Music to MIDI homepage](/) and choose the matching tab.\n\nThe recognition pages show a staff preview, detected key and note count before you commit to full export, so you can apply the same listening discipline described above. If you only have a short melodic idea and enjoy typing, stay with ABC here. If the music already exists as printed notation, let optical music recognition do the initial reading and spend your time checking the result."
+      "id": "take-into-workflow",
+      "title": "Bring the result into your arranging or notation workflow",
+      "body": "A MIDI file is performance data, not engraved sheet music. The .mid you download from the editor above is a standard single-track file at 112 BPM carrying note-on and note-off events for each pitch and duration you typed. Drop it into a DAW such as Logic Pro, Ableton Live, Reaper or GarageBand to assign a piano or synth instrument, loop the phrase with accompaniment, or build other tracks around your melody.\n\nIn notation programs such as MuseScore, Sibelius or Finale, importing a .mid creates editable notes on a staff that you can then harmonize, arrange and print. Expect to tidy engraving details after import — key-signature spelling, rests, beaming and enharmonic accidentals belong to notation layout rather than raw MIDI events. To try another phrase straight away, [open the ABC to MIDI editor](#abc-tool). And when the music already exists as a printed page rather than text, convert it straight from the document with [PDF to MIDI](/pdf-to-midi/) or [picture to MIDI](/image-to-midi/) so optical music recognition reads the notes for you."
     }
   ],
   "faq": [
     {
-      "question": "What is ABC notation?",
-      "answer": "ABC notation is a plain-text way to write music. Note letters A–G specify pitches, duration numbers adjust note lengths, K: sets the key and L: sets the default note length. Spaces can separate letters for readability, while bar lines mark measure boundaries."
+      "question": "Can this abc to midi tool convert text into a downloadable MIDI file?",
+      "answer": "Yes. Paste or edit ABC notation in the box above, press Play to preview it on piano, then use Download .mid to save a standard MIDI file. The conversion and playback both run locally in your browser, free, with no upload and no sign-up."
     },
     {
-      "question": "How is ABC notation different from printed sheet music?",
-      "answer": "Printed sheet music places noteheads on staff lines and shows duration through symbol shapes such as stems and beams. ABC states pitches and durations directly as characters and header fields. They describe musical ideas in different forms: visual symbols for a human reader versus explicit text instructions that software can parse."
+      "question": "What is ABC notation and why write music as text?",
+      "answer": "ABC notation uses plain characters for musical symbols: A through G for pitches, numbers and slashes for durations, bar lines | to group measures, and headers such as K: and L: for key and default note length. It is quick to type, easy to share in plain text, and converts directly into pitches and timings."
     },
     {
-      "question": "How do I fix a note that sounds wrong?",
-      "answer": "Press Play to confirm which part of the phrase sounds off, then change one note letter at a time and listen again. If the pitch is right but the timing feels wrong, check the note's duration number against the L: default unit and recount the surrounding bar between | symbols. Also check the note total and key readout above the staff for clues about accidental edits or a mistyped header."
+      "question": "Why does K:G play F natural instead of F sharp?",
+      "answer": "The key header names the key in the readout, but this lightweight in-browser player applies explicit accidentals in the melody line rather than key-signature rules. Write ^F where you want F sharp: a single ^ raises a note by one semitone and a single _ lowers it by one semitone."
     },
     {
-      "question": "Can I download a MIDI or MusicXML file from the ABC box?",
-      "answer": "The ABC box's verified features are editing ABC text, viewing the drawn staff and note chips, and playing the result with piano sound in your browser. It does not provide a verified .mid or MusicXML download button. Full MIDI and MusicXML downloads belong to the site's score recognition workflow after conversion."
+      "question": "Does the MIDI download include tempo, chords or notation layout?",
+      "answer": "The download encodes your melodic line as one MIDI track at 112 BPM with note pitches, start times and durations. It does not engrave printed layout, choose beaming, spell key signatures or expand chords. Open the file in a DAW to change its instrument and playback tempo, or in notation software to clean up rests, beams and key spelling."
     },
     {
-      "question": "What should I use for a PDF or photo score?",
-      "answer": "Use PDF to MIDI at /pdf-to-midi/ for a PDF score, or picture to MIDI at /image-to-midi/ for a JPG or PNG score image. Both start from printed notation through optical music recognition rather than typed ABC. Check and play the preview against your page before relying on or downloading the result."
+      "question": "Can I use this ABC editor for chords and rests?",
+      "answer": "Single melodic lines convert most predictably. In the current in-browser player, rest characters such as z are skipped without adding silence and bracket chords such as [CEG] are read as consecutive letters rather than simultaneous notes. Write a single-note line for exact timing, then build harmony in your DAW or notation program."
+    },
+    {
+      "question": "What should I use if my music is a PDF or a photo instead of ABC text?",
+      "answer": "Do not retype a whole printed score by hand. Use [PDF to MIDI](/pdf-to-midi/) for a multi-page PDF document or [picture to MIDI](/image-to-midi/) for a JPG or PNG photo of sheet music. Those tools read printed notation with optical music recognition and let you hear a preview before exporting."
     }
   ]
 }

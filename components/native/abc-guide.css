@@ -1,26 +1,55 @@
 /* ABC to MIDI guide styles, using the site design tokens */
 
-.smt-abc-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.smt-abc-hero-actions a { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding: 10px 22px; text-decoration: none; }
-.smt-abc-editor { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--surface); color: var(--text); }
+.smt-abc-hero { padding-block-end: 20px; }
+.smt-abc-hero .smt-abc-hint { margin: 8px 0 0; max-width: 76ch; font-size: 1.05rem; line-height: 1.5; }
+.smt-abc-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.smt-abc-hero-actions a { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding: 8px 20px; text-decoration: none; }
+.smt-abc-tool-section { margin-block: 0 48px; }
+
+.smt-abc-editor { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--surface); color: var(--text); }
 .smt-abc-preset-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
 .smt-abc-preset-label { font-weight: 700; font-size: 0.95rem; }
 .smt-abc-templates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.smt-abc-quiet-btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; min-inline-size: 44px; padding: 8px 14px; border: 1px solid var(--edge); border-radius: var(--radius-inner); background: transparent; color: var(--text); font: inherit; font-size: 0.92rem; line-height: 1.2; white-space: nowrap; cursor: pointer; text-decoration: none; }
+.smt-abc-quiet-btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; min-inline-size: 44px; padding: 8px 14px; border: 1px solid var(--edge); border-radius: var(--radius-inner); background: transparent; color: var(--text); font: inherit; font-size: 0.92rem; line-height: 1.2; cursor: pointer; text-decoration: none; }
 .smt-abc-quiet-btn:hover { background: var(--surface-alt); }
 .smt-abc-quiet-btn[aria-pressed="true"] { border-color: var(--brass); color: var(--brass); }
 .smt-abc-field { display: grid; gap: 8px; }
 .smt-abc-label { font-weight: 700; }
-.smt-abc-field textarea { inline-size: 100%; min-block-size: 160px; padding: 12px 14px; border: 1px solid var(--edge); border-radius: var(--radius-inner); background: var(--paper); color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1rem; line-height: 1.5; resize: vertical; }
-.smt-abc-help { margin: 0; font-size: 0.9rem; opacity: 0.85; }
+.smt-abc-field textarea { inline-size: 100%; min-block-size: 150px; padding: 12px 14px; border: 1px solid var(--edge); border-radius: var(--radius-inner); background: var(--paper); color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.98rem; line-height: 1.5; resize: vertical; }
+.smt-abc-help { margin: 0; font-size: 0.9rem; opacity: 0.85; max-width: 78ch; }
 .smt-abc-summary { display: flex; flex-wrap: wrap; gap: 20px; font-size: 0.95rem; }
-.smt-abc-staff { padding: 12px; border-radius: var(--radius-inner); background: var(--surface-alt); color: var(--text); }
+.smt-abc-staff { width: 100%; padding: 12px; border-radius: var(--radius-inner); background: var(--surface-alt); color: var(--text); }
 .smt-abc-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .smt-abc-play-btn { min-block-size: 44px; min-inline-size: 96px; padding: 10px 26px; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.smt-abc-download-btn { min-block-size: 44px; padding: 10px 22px; cursor: pointer; font: inherit; font-weight: 700; }
+.smt-abc-download-btn:disabled { opacity: 0.7; cursor: progress; }
+.smt-abc-export-status { margin: 0; font-size: 0.95rem; }
+.smt-abc-scope { margin: 0; font-size: 0.88rem; line-height: 1.5; max-width: 80ch; opacity: 0.85; }
+
+.smt-abc-prose { max-width: 76ch; }
+.smt-abc-prose p { margin: 0 0 14px; line-height: 1.65; }
+.smt-abc-prose a, .smt-guide-card a { color: var(--brass); text-decoration: underline; }
+
+.smt-abc-steps { display: grid; gap: 16px; max-width: 80ch; margin: 20px 0 0; padding-left: 1.4rem; }
+.smt-abc-steps li { padding-left: 4px; line-height: 1.6; }
+.smt-abc-steps li strong { display: block; margin-bottom: 4px; }
+.smt-abc-steps li p { margin: 0; }
+
+.smt-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
 .smt-guide-card { display: flex; flex-direction: column; gap: 12px; min-inline-size: 0; padding: 20px; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--surface); color: var(--text); }
 .smt-guide-card h3 { margin: 0; font-size: 1.15rem; line-height: 1.35; }
 .smt-guide-card-body { margin: 0; line-height: 1.6; }
 .smt-guide-card-action { margin-block-start: auto; align-self: flex-start; }
+
+.smt-abc-table-fig { margin: 20px 0 0; }
+.smt-table { min-width: 680px; }
+.smt-table td, .smt-table th { vertical-align: top; line-height: 1.5; }
+
 .smt-last-updated { max-width: 1200px; margin: 0 auto; padding: 0 24px 24px; font-size: 0.88rem; opacity: 0.75; }
-.smt-section > .ss-container > .ss-body .smt-para { max-width: 72ch; }
-.smt-section .ss-container > a, .smt-abc-prose a { color: var(--brass); text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .smt-guide-grid { grid-template-columns: minmax(0, 1fr); }
+  .smt-abc-editor { padding: 14px; }
+  .smt-abc-templates { gap: 6px; }
+  .smt-abc-quiet-btn { padding: 8px 10px; font-size: 0.86rem; }
+}
