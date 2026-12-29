@@ -60,6 +60,8 @@
 .smt-faq .ss-faq {
   max-width: 62ch;
 }
+/* Reading measure in Karla at 18px: 64ch keeps body lines around 75–80 characters (within 45–90). */
+.ss-hero-intro > p, .ss-flow > p { max-inline-size: 64ch; margin-inline: 0; }
 /* Headings share the prose measure in px, not ch: their larger type would push
    80ch past the container and leave headings wider than the text under them.
    Text-only sections carry data-reading, so frame.css centres their whole

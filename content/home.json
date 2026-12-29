@@ -21,7 +21,7 @@
     {
       "id": "how-a-page-becomes-midi",
       "title": "The 30-second answer: how a page becomes MIDI",
-      "body": "This sheet music to MIDI converter reads a page in three moves. You drop in a PDF, a scan or a phone photo; the reader finds the staff lines and noteheads right in your browser — on the free preview nothing is uploaded; and the recognized notes appear as chips you can play on a built-in piano before anything is downloaded.\n\nTo convert sheet music to MIDI completely — every page of the score, not just the first — the same file goes to the cloud recognition model, which hands back two files: a .mid for your DAW and a MusicXML for MuseScore or Sibelius.",
+      "body": "This sheet music to MIDI converter reads a page in three moves. The reader finds the staff lines and noteheads right in your browser — on the free preview nothing is uploaded; and the recognized notes appear as chips you can play on a built-in piano before anything is downloaded.\n\nTo convert sheet music to MIDI completely — every page of the score, not just the first — the same file goes to the cloud recognition model, which hands back two files: a .mid for your DAW and a MusicXML for MuseScore or Sibelius.",
       "flow": [
         "Drop in a page",
         "Read in your browser",
@@ -90,7 +90,7 @@
         },
         {
           "title": "Unlock the full export",
-          "body": "For the whole score, cloud pages convert the complete PDF or image run and download .mid and MusicXML files. A page that fails to convert returns its credit automatically."
+          "body": "For the whole score, cloud pages convert the complete PDF or image run and download .mid and MusicXML files."
         }
       ]
     },
