@@ -23,6 +23,7 @@ export default function PdfToMidiPage() {
       ) : null}
       <section className="ss-section smt-section" aria-label="Related converter">
         <div className="ss-container">
+          <p className="smt-para">If you write or edit plain-text melodies rather than scanning scores, our <a href="/abc-to-midi/">ABC to MIDI guide</a> lets you type ABC notation and hear it played in the browser.</p>
           <p className="smt-para">
             Working from phone photos or a mixed stack of scanned pages instead of a PDF? <a href="/sheet-music-scanner/">Use the Sheet Music Scanner</a> to convert scans and photos in one place. For a two-staff grand staff score, our <a href="/piano-sheet-music-to-midi/">piano sheet music to MIDI</a> page shows how to check each hand before export.
           </p>

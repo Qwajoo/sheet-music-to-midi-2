@@ -288,6 +288,17 @@
       "navLabel": "Piano to MIDI",
       "lastModified": "2026-12-27",
       "canonical": "/piano-sheet-music-to-midi/"
+    },
+    {
+      "path": "/abc-to-midi/",
+      "contentKey": "abc-to-midi",
+      "role": "guide",
+      "title": "ABC to MIDI: Play and Edit ABC Notation in Your Browser",
+      "description": "What ABC to MIDI means, how to edit and play ABC notation melodies with in-browser playback, and when to use optical music recognition on PDF or photo scores instead.",
+      "index": true,
+      "navLabel": "ABC to MIDI",
+      "lastModified": "2026-12-29",
+      "canonical": "/abc-to-midi/"
     }
   ],
   "nav": [
@@ -319,6 +330,10 @@
         {
           "label": "Piano to MIDI",
           "href": "/piano-sheet-music-to-midi/"
+        },
+        {
+          "label": "ABC to MIDI",
+          "href": "/abc-to-midi/"
         }
       ]
     }
@@ -1481,6 +1496,10 @@
         {
           "label": "Piano to MIDI",
           "href": "/piano-sheet-music-to-midi/"
+        },
+        {
+          "label": "ABC to MIDI",
+          "href": "/abc-to-midi/"
         }
       ]
     },
@@ -1523,11 +1542,10 @@
   "attribution": false,
   "contactEmail": "hello@sheetmusictomidi.app",
   "freeFirstLaunch": {
-    "reason": "accounts_missing",
+    "reason": "owner_chose",
     "deferred": [
       "google_sign_in"
-    ],
-    "reviewPricing": true
+    ]
   },
   "analyticsTags": {
     "ga4": "G-T16SEKWF3T",
