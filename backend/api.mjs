@@ -10,6 +10,9 @@
 // limit, reported to the owner) every stored route answers
 // 503 db_not_configured instead of failing obscurely.
 
+import { handleSessionMe, handleSessionLogout } from "./auth.mjs";
+import { fulfillStripeEvent } from "./stripe.mjs";
+
 const HEX = "0123456789abcdef";
 function randomId(prefix, len = 16) {
   const bytes = new Uint8Array(len / 2);
@@ -320,29 +323,85 @@ async function handleEvents(request, env) {
   return jsonResponse({ ok: true, stored: true });
 }
 
+async function handleStripeWebhook(request, env) {
+  if (request.method !== "POST") return errorJson(405, "method_not_allowed");
+  const signature = request.headers.get("stripe-signature") || "";
+  const secret = env.STRIPE_WEBHOOK_SECRET || "";
+  if (!secret) return errorJson(503, "webhook_not_configured");
+  if (!signature) return new Response(null, { status: 204 });
+  const raw = await request.text();
+  if (!(await verifyStripeSignature(raw, signature, secret))) {
+    return errorJson(400, "invalid_signature");
+  }
+  let event;
+  try { event = JSON.parse(raw); } catch { return errorJson(400, "invalid_json"); }
+  try {
+    const result = await fulfillStripeEvent(event, env);
+    if (!result || result.received !== true) return errorJson(500, "fulfillment_failed");
+    return jsonResponse({ received: true });
+  } catch (err) {
+    console.error("stripe_webhook_fulfillment_error", err?.message || err);
+    return errorJson(500, "fulfillment_failed");
+  }
+}
+
+async function verifyStripeSignature(rawBody, header, secret) {
+  let timestamp = "";
+  const signatures = [];
+  for (const part of String(header).split(",")) {
+    const idx = part.indexOf("=");
+    if (idx < 0) continue;
+    const k = part.slice(0, idx).trim();
+    const v = part.slice(idx + 1).trim();
+    if (k === "t") timestamp = v;
+    else if (k === "v1" && v) signatures.push(v);
+  }
+  const ts = Number(timestamp);
+  if (!Number.isFinite(ts) || Math.abs(Date.now() / 1000 - ts) > 300 || !signatures.length) return false;
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, enc.encode(`${timestamp}.${rawBody}`));
+  const expected = Array.from(new Uint8Array(mac)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  let ok = false;
+  for (const sig of signatures) {
+    if (sig.length !== expected.length) continue;
+    let diff = 0;
+    for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ sig.charCodeAt(i);
+    if (diff === 0) ok = true;
+  }
+  return ok;
+}
+
 // ── Router ────────────────────────────────────────────────────────────────
 export async function handleSiteApi(request, env, ctx, handleShipsiteAuth) {
   const url = new URL(request.url);
   const path = url.pathname;
 
   if (path === "/api/auth/google/start" || path === "/api/auth/google/callback") {
-    const answer = await handleShipsiteAuth(request, env);
-    if (answer) return answer;
-    return errorJson(503, "sign_in_not_configured", { detail: "Google sign-in is being prepared." });
+    if (typeof handleShipsiteAuth === "function") {
+      const answer = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (answer) return answer;
+    }
+    const isCallback = path === "/api/auth/google/callback";
+    const wantsHtml = (request.headers.get("accept") || "").includes("text/html") || (request.headers.get("sec-fetch-mode") || "").toLowerCase() === "navigate";
+    if (wantsHtml) {
+      return new Response(null, { status: 302, headers: { Location: `/?sign_in=${isCallback ? "auth_callback_failed" : "unavailable"}`, "Cache-Control": "no-store" } });
+    }
+    return errorJson(409, "sign_in_unavailable", { detail: "Google sign-in is not configured on this site." });
   }
   if (path === "/api/auth/config") {
     const ready = Boolean(env.SHIPSITE_SIGN_IN_BROKER && env.SHIPSITE_SIGN_IN_BROKER_KEY);
     return jsonResponse({ provider: "google", sign_in_ready: ready });
   }
-  if (path === "/api/auth/me" && request.method === "GET") return handleAuthMe(request, env);
-  if (path === "/api/auth/logout" && request.method === "POST") return handleAuthLogout(request, env);
+  if (path === "/api/auth/me" && (request.method === "GET" || request.method === "HEAD")) return handleSessionMe(request, env);
+  if (path === "/api/auth/logout" && (request.method === "GET" || request.method === "POST")) return handleSessionLogout(request, env);
   if (path === "/api/convert") return handleConvert(request, env, ctx);
   if (path.startsWith("/tmp/")) return handleTmpFile(request, env, url);
   if (path === "/api/pay/plan") return handlePayPlan();
   if (path === "/api/pay/status") return handlePayStatus(env);
   if (path === "/api/pay/checkout") return handlePayCheckout(request, env);
   if (path === "/api/pay/return") return errorJson(503, "payments_not_ready", { detail: "Checkout is being prepared. Nothing is charged." });
-  if (path === "/api/pay/webhook") return new Response(null, { status: 204 });
+  if (path === "/api/pay/webhook") return handleStripeWebhook(request, env);
   if (path === "/api/pay/portal") return errorJson(503, "payments_not_ready", { detail: "No subscriptions on this site: packs never expire and stack." });
   if (path === "/api/_site/contact") return handleContact(request, env);
   if (path === "/api/_site/events") return handleEvents(request, env);

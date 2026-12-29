@@ -21,6 +21,8 @@
 // observable.
 const cspManifestCache = new WeakMap();
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/stripe.mjs";
 import { handleSiteApi as handleApi } from "./backend/api.mjs";
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -206,6 +208,8 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID }); if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) }); if (relayResponse) return relayResponse;
     const apiPath = new URL(request.url).pathname;
     if (apiPath === "/api" || apiPath.startsWith("/api/") || apiPath.startsWith("/tmp/")) {
       const apiResponse = await handleApi(request, env, ctx, handleShipsiteAuth);
