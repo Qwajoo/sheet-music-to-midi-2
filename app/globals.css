@@ -71,9 +71,10 @@
 /* Narrow screens: the label column of the free-vs-full tables keeps its words on
    one line; the table itself scrolls inside .ss-scroll if it then overflows */
 @media (max-width: 480px) {
-  .smt-table { min-width: 34rem; }
-  .smt-table th { white-space: nowrap; }
-  .smt-table th:first-child, .smt-table td:first-child { min-width: 9rem; }
+  .smt-table { min-width: 44rem; }
+  .smt-table th:first-child { white-space: nowrap; }
+  .smt-table td:first-child { min-width: 7rem; }
+  .smt-table th:last-child, .smt-table td:last-child { min-width: 12rem; }
 }
 
 /* The "Last updated" marker sits inside the closing section, under its action */

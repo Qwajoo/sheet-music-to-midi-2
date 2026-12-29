@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Section } from "@/components/Layout";
 
 type MdLink = { text: string; href: string };
 
@@ -119,16 +120,63 @@ export function PageSections({ sections, title, heroText, legal, lastUpdated }: 
           {heroText ? <div className="ss-body"><div className="ss-flow"><p className="smt-lede">{heroText}</p></div></div> : null}
         </header>
       ) : null}
-      {sections.map((s, i) => (
-        <section
-          key={s.id}
-          id={s.id}
-          className="ss-section smt-section"
-          aria-labelledby={s.id === "closing" ? undefined : `${s.id}-h`}
-          data-reading={s.table || s.items?.length || s.steps?.length ? undefined : ""}
-        >
-            <div className="ss-container">
-          {s.id === "closing" ? (
+      {sections
+        .filter((s) => s.id !== "closing")
+        .map((s) => {
+          const paragraphs = s.body ? s.body.split(/\n\n+/).filter(Boolean) : [];
+          const supporting = (
+            <>
+              {s.flow?.length ? <FlowDiagram stages={s.flow} /> : null}
+              {s.steps?.length ? (
+                <ol className="ss-points smt-points">
+                  {s.steps.map((st, j) => (
+                    <li key={st.title ?? j}>
+                      {st.title ? <strong className="smt-step-title">{richText(st.title)}</strong> : null}
+                      {st.title && st.body ? " " : null}
+                      {st.body ? <span className="smt-step-body">{richText(st.body)}</span> : null}
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {s.items?.length ? (
+                <ul className="ss-points smt-points">
+                  {s.items.map((it, j) => (
+                    <li key={it.title ?? j}>
+                      {it.title ? <strong className="smt-step-title">{richText(it.title)}</strong> : null}
+                      {it.title && it.body ? " " : null}
+                      {it.body ? <span className="smt-step-body">{richText(it.body)}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </>
+          );
+          const hasSupporting = Boolean(s.flow?.length || s.steps?.length || s.items?.length);
+          const wideTable = Boolean(s.table && (s.table.columns?.length ?? 0) >= 4);
+          const asideNode =
+            s.table && !wideTable && paragraphs.length > 0 ? (
+              <Table table={s.table} />
+            ) : hasSupporting && paragraphs.length > 0 ? (
+              supporting
+            ) : undefined;
+          return (
+            <Section
+              key={s.id}
+              id={s.id}
+              title={s.title}
+              aside={asideNode}
+            >
+              {paragraphs.map((para, i) => (
+                <p key={i}>{richText(para)}</p>
+              ))}
+              {s.table && !asideNode ? <Table table={s.table} /> : null}
+              {!asideNode && hasSupporting ? supporting : null}
+            </Section>
+          );
+        })}
+      {sections.filter((s) => s.id === "closing").map((s) => (
+        <section key={s.id} id={s.id} className="ss-section smt-section">
+          <div className="ss-container">
             <div className="smt-closing">
               <h2 className="ss-h2">{s.title}</h2>
               {s.body ? <p className="smt-para">{richText(s.body)}</p> : null}
@@ -141,49 +189,7 @@ export function PageSections({ sections, title, heroText, legal, lastUpdated }: 
                 </p>
               ) : null}
             </div>
-          ) : (
-            <>
-              <h2 id={`${s.id}-h`} className="ss-h2">
-                {s.title}
-              </h2>
-              {s.body
-                ? s.body
-                    .split(/\n\n+/)
-                    .filter(Boolean)
-                    .map((para, pi) => (
-                      <p key={pi} className="smt-para">
-                        {richText(para)}
-                      </p>
-                    ))
-                : null}
-              {s.flow?.length ? <FlowDiagram stages={s.flow} /> : null}
-              {s.table ? <Table table={s.table} /> : null}
-              {s.steps?.length ? (
-                <ol className="ss-points smt-points" data-columns={(s.steps?.length ?? 0) > 2 ? "2" : undefined}>
-                  {s.steps.map((st, j) => (
-                    <li key={st.title ?? j}>
-                      {st.title ? <strong className="smt-step-title">{richText(st.title)}</strong> : null}
-                      {st.title && st.body ? " " : null}
-                      {st.body ? <span className="smt-step-body">{richText(st.body)}</span> : null}
-                    </li>
-                  ))}
-                </ol>
-              ) : null}
-              {s.items?.length ? (
-                <ul className="ss-points smt-points" data-columns={(s.items?.length ?? 0) > 2 ? "2" : undefined}>
-                  {s.items.map((it, j) => (
-                    <li key={it.title ?? j}>
-                      {it.title ? <strong className="smt-step-title">{richText(it.title)}</strong> : null}
-                      {it.title && it.body ? " " : null}
-                      {it.body ? <span className="smt-step-body">{richText(it.body)}</span> : null}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </>
-          )}
-          {i === sections.length - 1 ? null : null}
-            </div>
+          </div>
         </section>
       ))}
     </>
