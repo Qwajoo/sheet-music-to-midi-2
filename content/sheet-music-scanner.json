@@ -18,7 +18,7 @@
     {
       "id": "how-to-scan",
       "title": "How to scan sheet music to MIDI",
-      "body": "The scanner is preset for pages from a scanner or phone camera. It accepts PDF files and common photo images such as JPG and PNG, and handles the recognition automatically rather than asking you to enter notes by hand. Working from a PDF specifically? The [PDF to MIDI converter](/pdf-to-midi/) gives that file type its own workflow. Prefer a direct PDF conversion path? Try our [pdf to midi](/pdf-to-midi/) converter. Starting from a loose JPG or PNG instead? See [picture to MIDI](/image-to-midi/).",
+      "body": "The scanner is preset for pages from a scanner or phone camera. It accepts PDF files and common photo images such as JPG and PNG, and handles the recognition automatically rather than asking you to enter notes by hand. For a direct PDF conversion path with a workflow built for that file type, use our [PDF to MIDI converter](/pdf-to-midi/). Starting from a loose JPG or PNG instead? See [picture to MIDI](/image-to-midi/).",
       "items": [
         {
           "title": "1. Upload the scan or photo",
@@ -96,8 +96,8 @@
     },
     {
       "id": "limits-and-checking",
-      "title": "Know the limits, then check by ear",
-      "body": "This scanner is designed for printed, engraved notation from publishers and notation software. Handwriting is not supported reliably, and it is not an audio-transcription tool: it cannot listen to a recording and transcribe the performance. For the same recognition approach with another starting point, use the main [sheet music to MIDI converter](/).\n\nBefore downloading .mid or MusicXML, listen to the preview and compare problem bars directly against the original page, especially around chords, accidentals, ties and clef changes. The preview is there to catch recognition errors before you commit to an export. [Convert sheet music to MIDI](/sheet-music-scanner/)"
+      "title": "Check left-hand and right-hand parts in scanned scores",
+      "body": "In a scanned piano or grand staff score, the right hand usually sits on the upper staff and the left hand on the lower staff, and a sheet music scanner can misread one hand while reading the other cleanly. This scanner is designed for printed, engraved notation from publishers and notation software: handwriting is not supported reliably, and it is not an audio-transcription tool. For the same recognition approach with another starting point, use the main [sheet music to MIDI converter](/).\n\nBefore downloading .mid or MusicXML, play the preview and check each hand on its own against the original page, listening for missing bass notes in the left hand, wrong octaves, and accidentals or ties that shift a chord in either part. Where a score changes clef or crosses hands, compare those measures bar by bar, because catching the slip here is what makes the exported tracks match your score. [Convert sheet music to MIDI](/sheet-music-scanner/)"
     }
   ],
   "faq": [
