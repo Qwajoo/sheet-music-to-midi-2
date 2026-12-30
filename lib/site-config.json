@@ -1229,9 +1229,9 @@
       "Convert an uploaded MIDI, MusicXML or ABC file into sheet music or MIDI playback entirely in the visitor's browser with no server call."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1541,12 +1541,6 @@
   "footerNote": "An independent converter run by one person. Free previews run on your own device; page credits are one-time and never expire, and a page that fails conversion is credited back automatically.",
   "attribution": false,
   "contactEmail": "hello@sheetmusictomidi.app",
-  "freeFirstLaunch": {
-    "reason": "owner_chose",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-T16SEKWF3T",
     "clarity": "zycj9pnbg9",

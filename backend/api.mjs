@@ -11,7 +11,7 @@
 // 503 db_not_configured instead of failing obscurely.
 
 import { handleSessionMe, handleSessionLogout } from "./auth.mjs";
-import { fulfillStripeEvent } from "./stripe.mjs";
+import { payKeys, createCheckoutSession, findOrderByRef, verifyWebhookSignature, graphql, listProducts } from "./waffo.mjs";
 
 const HEX = "0123456789abcdef";
 function randomId(prefix, len = 16) {
@@ -79,21 +79,19 @@ function readCookie(request, name) {
 // ── Pricing contract (read once; /api/pay/plan and the buy buttons charge it)
 const PLANS = [
   { id: "free", label: "Free", price_usd: 0, amount_cents: 0, period: "none", billing_period: "none", pages: 1, scope: "page 1 / first 12 measures, on-device", download: false, checkout: "disabled" },
-  { id: "single-3", label: "Single Score", price_usd: 2.99, amount_cents: 299, period: "one-time", billing_period: "none", pages: 3, scope: "3 full pages, cloud recognition", download: true, checkout: "disabled" },
-  { id: "starter-15", label: "Starter Pack", price_usd: 4.99, amount_cents: 499, period: "one-time", billing_period: "none", pages: 15, scope: "15 full pages, cloud recognition", download: true, recommended: true, checkout: "disabled" },
-  { id: "plus-40", label: "Plus Pack", price_usd: 9.99, amount_cents: 999, period: "one-time", billing_period: "none", pages: 40, scope: "40 full pages, cloud recognition", download: true, checkout: "disabled" },
-  { id: "max-100", label: "Max Pack", price_usd: 19.99, amount_cents: 1999, period: "one-time", billing_period: "none", pages: 100, scope: "100 full pages, cloud recognition", download: true, checkout: "disabled" },
+  { id: "single-3", label: "Single Score", price_usd: 2.99, amount_cents: 299, period: "one-time", billing_period: "none", pages: 3, scope: "3 full pages, cloud recognition", download: true, checkout: "enabled" },
+  { id: "starter-15", label: "Starter Pack", price_usd: 4.99, amount_cents: 499, period: "one-time", billing_period: "none", pages: 15, scope: "15 full pages, cloud recognition", download: true, recommended: true, checkout: "enabled" },
+  { id: "plus-40", label: "Plus Pack", price_usd: 9.99, amount_cents: 999, period: "one-time", billing_period: "none", pages: 40, scope: "40 full pages, cloud recognition", download: true, checkout: "enabled" },
+  { id: "max-100", label: "Max Pack", price_usd: 19.99, amount_cents: 1999, period: "one-time", billing_period: "none", pages: 100, scope: "100 full pages, cloud recognition", download: true, checkout: "enabled" },
 ];
 const ENTRY_TIER_ID = "single-3";
 
 function paymentMode(env) {
-  const test = Boolean(env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY);
-  const live = Boolean(env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY);
-  if (env.SHIPSITE_ENVIRONMENT === "preview") return test ? "test" : "setup";
-  return live ? "live" : test ? "test" : "setup";
+  const keys = payKeys(env); // same keys checkout charges with: test on the preview, live on production
+  return keys ? keys.mode : "setup";
 }
 function keysBound(env) {
-  return paymentMode(env) !== "setup";
+  return Boolean(payKeys(env));
 }
 
 // ── Auth ──────────────────────────────────────────────────────────────────
@@ -231,39 +229,282 @@ async function handleTmpFile(request, env, url) {
   });
 }
 
-// ── Payments ──────────────────────────────────────────────────────────────
-async function handlePayPlan() {
-  return jsonResponse({ entry_tier: ENTRY_TIER_ID, currency: "USD", plans: PLANS });
+// ── Payments (Waffo one-time credit packs) ────────────────────────────────
+const PAID_TIERS = PLANS.filter((p) => p.checkout === "enabled");
+const tierProductVar = (tierId) => `WAFFO_PRODUCT_${tierId.toUpperCase().replace(/-/g, "_")}`;
+
+async function recordPayEvent(env, name, props) {
+  try {
+    if (!env.DB) return;
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid, probe) VALUES (?,?,?,?,?,?,0)")
+      .bind(randomId("evt_", 12), name, "/api/pay/checkout", props ? JSON.stringify(props) : null, new Date().toISOString(), "")
+      .run();
+  } catch {}
 }
-async function handlePayStatus(env) {
-  const mode = paymentMode(env);
-  const products = {};
-  for (const tier of PLANS) {
-    if (tier.id === "free") continue;
-    const pid = env[`STRIPE_PRICE_${tier.id.toUpperCase().replace(/-/g, "_")}`];
-    if (typeof pid === "string" && pid.trim()) products[tier.id] = pid.trim();
-  }
-  return jsonResponse({
-    keysBound: keysBound(env),
-    mode,
-    project: env.SHIPSITE_PROJECT_ID ?? null,
-    ready: false,
+const orderDigest = async (orderId) => {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(orderId));
+  return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+
+async function sessionRow(request, env) {
+  const token = readCookie(request, SESSION_COOKIE);
+  if (!token) return null;
+  const tokenHash = await sha256Hex(token);
+  return env.DB
+    .prepare("SELECT user_sub, user_email FROM shipsite_sessions WHERE token_hash = ? AND expires_at > ?")
+    .bind(tokenHash, new Date().toISOString())
+    .first();
+}
+
+async function handlePayPlan(request, env) {
+  const base = {
+    entry_tier: ENTRY_TIER_ID,
+    currency: "USD",
     plans: PLANS,
-    products,
+    limits: { free: { pages: 1, download: false }, "single-3": { pages: 3, download: true }, "starter-15": { pages: 15, download: true }, "plus-40": { pages: 40, download: true }, "max-100": { pages: 100, download: true } },
+    paid: false,
+    plan: "free",
+    used: { pages_converted: 0 },
+  };
+  if (!env.DB) return jsonResponse(base);
+  const session = await sessionRow(request, env);
+  if (!session) return jsonResponse(base);
+  const credits = await env.DB.prepare("SELECT COALESCE(SUM(pages), 0) AS pages FROM shipsite_credits WHERE user_sub = ?").bind(session.user_sub).first();
+  const usedRow = await env.DB.prepare("SELECT COALESCE(SUM(-delta), 0) AS used FROM shipsite_credit_ledger WHERE user_sub = ? AND delta < 0").bind(session.user_sub).first();
+  const packRow = await env.DB.prepare("SELECT plan_id FROM orders WHERE user_id = ? AND status = 'paid' AND plan_id != 'free' ORDER BY created_at DESC LIMIT 1").bind(session.user_sub).first();
+  const pages = credits?.pages ?? 0;
+  return jsonResponse({
+    ...base,
+    signed_in: true,
+    credits: { pages },
+    used: { pages_converted: usedRow?.used ?? 0 },
+    paid: pages > 0,
+    plan: packRow?.plan_id ?? (pages > 0 ? "single-3" : "free"),
   });
 }
-async function handlePayCheckout(request, env) {
+
+function payProductIds(env) {
+  const products = {};
+  for (const tier of PAID_TIERS) {
+    const pid = env[tierProductVar(tier.id)];
+    if (typeof pid === "string" && pid.trim()) products[tier.id] = pid.trim();
+  }
+  return products;
+}
+
+// Per-isolate cache of the tier→product map built from the store's product list (5 minutes).
+let tierProductMapCache = null;
+async function tierProductMap(env) {
+  const byVar = {};
+  for (const tier of PAID_TIERS) {
+    const pid = env[tierProductVar(tier.id)];
+    if (typeof pid === "string" && pid.trim()) byVar[tier.id] = pid.trim();
+  }
+  if (Object.keys(byVar).length) return byVar;
+  const keys = payKeys(env);
+  if (!keys) return {};
+  if (
+    tierProductMapCache &&
+    Date.now() - tierProductMapCache.at < 5 * 60 * 1000 &&
+    tierProductMapCache.store === keys.storeId &&
+    tierProductMapCache.mode === keys.mode
+  ) {
+    return tierProductMapCache.map;
+  }
+  const map = {};
+  try {
+    const products = await listProducts(keys);
+    for (const p of Array.isArray(products) ? products : []) {
+      if (p && p.status && p.status !== "active") continue;
+      let tierId = p?.metadata?.shipsite_tier_id;
+      if (!tierId && typeof p?.metadata === "string") {
+        try { tierId = JSON.parse(p.metadata).shipsite_tier_id; } catch { tierId = undefined; }
+      }
+      if (typeof tierId === "string" && PAID_TIERS.some((t) => t.id === tierId) && !map[tierId]) {
+        map[tierId] = p.id;
+      }
+    }
+  } catch (err) {
+    console.error("waffo_list_products_failed", err && err.message ? err.message : err);
+  }
+  tierProductMapCache = { at: Date.now(), store: keys.storeId, mode: keys.mode, map };
+  return map;
+}
+async function handlePayStatus(env) {
+  return jsonResponse({
+    keysBound: keysBound(env),
+    mode: paymentMode(env),
+    project: env.SHIPSITE_PROJECT_ID ?? null,
+    products: await tierProductMap(env),
+    plans: PLANS,
+  });
+}
+
+async function handlePayCheckout(request, env, url) {
   const accept = request.headers.get("accept") || "";
   const isNavigation = request.headers.get("sec-fetch-mode") === "navigate" || accept.includes("text/html");
-  if (!keysBound(env)) {
+  const tier = PAID_TIERS.find((p) => p.id === url.searchParams.get("plan"));
+  // A signed-out browser link goes to sign-in first, back to this exact URL —
+  // before any price or product check, so the visitor never sees raw JSON.
+  const session = env.DB ? await sessionRow(request, env) : null;
+  if (!session) {
+    const returnTo = url.pathname + url.search;
     if (isNavigation) {
-      const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Credit packs coming soon</title></head><body><main><h1>Credit packs are coming soon</h1><p>Paid credit packs are not on sale yet, and nothing has been charged. The free page preview works today without an account.</p><p><a href="/pricing/">Back to pricing</a> · <a href="/">Try the free converter</a></p></main></body></html>';
-      return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+      return new Response(null, { status: 302, headers: { Location: `/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`, "Cache-Control": "no-store" } });
     }
-    return errorJson(503, "payments_not_ready", { detail: "Checkout is being prepared. Nothing is charged." });
+    return errorJson(401, "sign_in_required", { detail: "Sign in to buy a credit pack." });
   }
+  if (!tier) return errorJson(404, "unknown_plan");
+  const comingSoon = () => isNavigation
+    ? new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Credit packs coming soon</title></head><body><main><h1>Credit packs are coming soon</h1><p>Paid credit packs are not on sale yet, and nothing has been charged. The free page preview works today without an account.</p><p><a href="/pricing/">Back to pricing</a> · <a href="/">Try the free converter</a></p></main></body></html>', { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } })
+    : errorJson(503, "payments_not_ready", { detail: "Checkout is being prepared. Nothing is charged." });
+  const keys = payKeys(env);
+  if (!keys || !env.SHIPSITE_PROJECT_ID || !keys.storeId) return comingSoon();
+  const productId = (await tierProductMap(env))[tier.id];
+  if (!productId) return comingSoon();
   if (!env.DB) return errorJson(503, "db_not_configured");
-  return errorJson(503, "payments_not_ready", { detail: "Checkout is being prepared. Nothing is charged." });
+
+  const orderId = randomId("ord_", 16); // unique merchant reference, persisted before redirect
+  await env.DB.prepare(
+    "INSERT INTO orders (id, user_id, plan, plan_id, status, amount_cents, currency, mode, project_id, store_id, buyer_email, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)"
+  ).bind(orderId, session.user_sub, tier.id, tier.id, "pending", tier.amount_cents, "USD", keys.mode, env.SHIPSITE_PROJECT_ID, keys.storeId, session.user_email ?? null, new Date().toISOString()).run();
+  await recordPayEvent(env, "checkout_started", { order_id: await orderDigest(orderId), tier: tier.id, provider: "waffo", mode: keys.mode, amount_usd: tier.price_usd });
+
+  let session_;
+  try {
+    session_ = await createCheckoutSession({ env, keys, productId, tierId: tier.id, origin: url.origin, orderId });
+  } catch (err) {
+    console.error("waffo_checkout_failed", err?.message ?? err);
+    return comingSoon();
+  }
+  await env.DB.prepare("UPDATE orders SET session_id = ?, provider_order_id = ?, updated_at = ? WHERE id = ?")
+    .bind(session_.sessionId, session_.sessionId ?? null, new Date().toISOString(), orderId).run();
+  return new Response(null, { status: 302, headers: { Location: session_.checkoutUrl, "Cache-Control": "no-store" } });
+}
+
+// One atomic, idempotent grant keyed by store, mode and order. Only an order
+// still pending and owned by the caller's account is granted.
+async function grantPaidOrder(env, orderId, amountCents, providerOrderId) {
+  const order = await env.DB.prepare("SELECT id, user_id, plan_id, amount_cents, currency, mode, project_id, store_id, status FROM orders WHERE id = ?").bind(orderId).first();
+  if (!order || order.status === "refunded") return "rejected";
+  if (order.status !== "pending") return "already_granted";
+  if (Number(amountCents) !== Number(order.amount_cents) || String(order.currency) !== "USD") return "mismatch";
+  const updated = await env.DB.prepare(
+    "UPDATE orders SET status = 'paid', provider_order_id = COALESCE(?, provider_order_id), granted_at = ?, updated_at = ? WHERE id = ? AND store_id = ? AND mode = ? AND status = 'pending'"
+  ).bind(providerOrderId ?? null, new Date().toISOString(), new Date().toISOString(), orderId, order.store_id, order.mode).run();
+  if (!updated.meta.changes) return "already_granted";
+  return "granted";
+}
+
+async function grantPaidOrderFull(env, order, providerOrderId) {
+  const result = await grantPaidOrder(env, order.id, order.amount_cents, providerOrderId);
+  if (result !== "granted") return result;
+  const tier = PAID_TIERS.find((p) => p.id === order.plan_id);
+  await env.DB.prepare("INSERT OR IGNORE INTO shipsite_credits (user_sub, pages, order_id) VALUES (?,?,?)")
+    .bind(order.user_id, tier?.pages ?? 0, order.id).run();
+  await env.DB.prepare("INSERT INTO shipsite_credit_ledger (id, user_sub, delta, reason, created_at) VALUES (?,?,?,?,?)")
+    .bind(randomId("pck_", 12), order.user_id, tier?.pages ?? 0, `purchase:${order.id}`, new Date().toISOString()).run();
+  const digest = await orderDigest(order.id);
+  await recordPayEvent(env, "checkout_completed", { order_id: digest, tier: order.plan_id, provider: "waffo", mode: order.mode, amount_usd: (order.amount_cents ?? 0) / 100 });
+  await recordPayEvent(env, "purchase", { order_id: digest, tier: order.plan_id, provider: "waffo", mode: order.mode, amount_usd: (order.amount_cents ?? 0) / 100, test: order.mode === "test" });
+  return "granted";
+}
+
+// Relay fulfillment: the relay hands us a verified, deduped payment event whose
+// data.object carries this project's metadata. Grant only through the same
+// atomic path the /api/pay/webhook uses, keyed by the order's merchant
+// reference, never by session id or the last pending row.
+export async function fulfillRelayEvent(event, env) {
+  const object = event?.data?.object ?? {};
+  const ref = object.metadata?.order_id ?? object.client_reference_id ?? null;
+  if (typeof ref !== "string" || !ref) return { received: true, matched: false };
+  const order = await env.DB.prepare("SELECT id, user_id, plan_id, amount_cents, currency, mode, project_id, store_id, status FROM orders WHERE id = ?").bind(ref).first();
+  if (!order || order.project_id !== env.SHIPSITE_PROJECT_ID || order.store_id !== env.WAFFO_STORE_ID) return { received: true, matched: false };
+  if (String(event.type || "").includes("refund")) {
+    await env.DB.prepare("UPDATE orders SET status = 'refunded', updated_at = ? WHERE id = ? AND status = 'paid'").bind(new Date().toISOString(), order.id).run();
+    return { received: true, matched: true };
+  }
+  const result = await grantPaidOrderFull(env, order, object.id ?? null);
+  return { received: true, matched: result === "granted" || result === "already_granted", result };
+}
+
+async function handlePayReturn(request, env, url) {
+  const accept = request.headers.get("accept") || "";
+  const isNavigation = request.headers.get("sec-fetch-mode") === "navigate" || accept.includes("text/html");
+  const orderId = String(url.searchParams.get("order") ?? "");
+  const session = env.DB && orderId.startsWith("ord_") ? await sessionRow(request, env) : null;
+  if (!session) {
+    const returnTo = url.pathname + url.search;
+    if (isNavigation) return new Response(null, { status: 302, headers: { Location: `/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`, "Cache-Control": "no-store" } });
+    return errorJson(401, "sign_in_required");
+  }
+  const order = await env.DB.prepare("SELECT * FROM orders WHERE id = ? AND user_id = ?").bind(orderId, session.user_sub).first();
+  const finish = (state) => new Response(null, { status: 302, headers: { Location: `/pricing/?payment=${state}`, "Cache-Control": "no-store" } });
+  if (!order) return finish("unknown_order");
+  if (order.status === "paid") return finish("already_active");
+  if (order.status === "refunded") return finish("refunded");
+  const keys = payKeys(env);
+  if (!keys || keys.mode !== order.mode) return finish("unverified");
+  // Retrieve the exact original checkout server-side and verify every binding.
+  const provider = (await findOrderByRef(keys, orderId)) ?? (order.provider_order_id ? await findOrderById(keys, order.provider_order_id) : null);
+  if (!provider) return finish("unverified");
+  const meta = provider.metadata ?? {};
+  if (meta.shipsite_project_id !== env.SHIPSITE_PROJECT_ID || meta.shipsite_tier_id !== order.plan_id || meta.order_id !== order.id
+    || provider.orderMerchantExternalId !== order.id || provider.storeId !== order.store_id) return finish("unverified");
+  const status = String(provider.status ?? "").toLowerCase();
+  if (!(status === "paid" || status === "completed" || status === "settled")) return finish(status === "refunded" ? "refunded" : "pending");
+  const providerCents = Math.round(Number(provider.priceSnapshot?.total ?? 0) * 100);
+  const result = await grantPaidOrderFull(env, order, provider.id);
+  return finish(result === "granted" ? "success" : result === "mismatch" ? "mismatch" : "already_active");
+}
+
+async function handlePayWebhook(request, env) {
+  if (request.method !== "POST") return errorJson(405, "method_not_allowed");
+  if (!env.DB) return errorJson(503, "db_not_configured");
+  const raw = await request.text();
+  if ((await verifyWebhookSignature(env, request.headers, raw)) !== "ok") return errorJson(400, "invalid_signature");
+  let event;
+  try { event = JSON.parse(raw); } catch { return errorJson(400, "invalid_json"); }
+  const order = event?.data?.order ?? event?.data ?? event?.order ?? null;
+  if (!order || typeof order !== "object") return jsonResponse({ received: true }); // unrelated notification, no side effects
+  const kind = String(event.type ?? event.event ?? "");
+  const ref = order.orderMerchantExternalId ?? order.metadata?.order_id ?? null;
+  const providerId = order.id ?? null;
+  let row = null;
+  if (ref) {
+    row = await env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(String(ref)).first();
+  } else if (providerId) {
+    // No merchant reference on the signed event: join this provider order to
+    // our own record by the provider order id we stored at checkout, never by
+    // "the last pending row".
+    row = await env.DB.prepare("SELECT * FROM orders WHERE provider_order_id = ?").bind(String(providerId)).first();
+  }
+  if (!row) return jsonResponse({ received: true, matched: false });
+  const isRefund = kind.includes("refund") || String(order.status ?? "").toLowerCase() === "refunded";
+  if (isRefund) {
+    await env.DB.prepare("UPDATE orders SET status = 'refunded', updated_at = ? WHERE id = ? AND status = 'paid'").bind(new Date().toISOString(), row.id).run();
+    const digest = await orderDigest(row.id);
+    await recordPayEvent(env, "refund", { order_id: digest, tier: row.plan_id, provider: "waffo", mode: row.mode, amount_usd: (row.amount_cents ?? 0) / 100 });
+    return jsonResponse({ received: true, matched: true, action: "refunded" });
+  }
+  const status = String(order.status ?? "").toLowerCase();
+  if (!(status === "paid" || status === "completed" || status === "settled")) return jsonResponse({ received: true, matched: true, action: "ignored" });
+  const meta = order.metadata ?? {};
+  if (meta.shipsite_project_id && meta.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) return jsonResponse({ received: true, matched: false, action: "rejected_project" });
+  const providerCents = Math.round(Number(order.priceSnapshot?.total ?? 0) * 100);
+  const result = await grantPaidOrderFull(env, row, providerId);
+  return jsonResponse({ received: true, matched: true, action: result });
+}
+
+async function handlePayPortal(request, env) {
+  // One-time credit packs never renew, so there is no billing subscription to
+  // manage; credits stack and never expire. Nothing to cancel.
+  const accept = request.headers.get("accept") || "";
+  const isNavigation = request.headers.get("sec-fetch-mode") === "navigate" || accept.includes("text/html");
+  if (isNavigation) {
+    return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Billing</title></head><body><main><h1>Nothing to manage</h1><p>Credit packs on this site are one-time purchases: they never renew, never expire, and simply stack. There is no subscription to cancel.</p><p><a href="/pricing/">Back to pricing</a></p></main></body></html>', { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  }
+  return jsonResponse({ portal: null, reason: "one_time_packs", detail: "Credit packs never renew and never expire; there is no subscription billing to manage." });
 }
 
 // ── Contact form ──────────────────────────────────────────────────────────
@@ -339,55 +580,6 @@ async function handleEvents(request, env) {
   return jsonResponse({ ok: true, stored: true });
 }
 
-async function handleStripeWebhook(request, env) {
-  if (request.method !== "POST") return errorJson(405, "method_not_allowed");
-  const signature = request.headers.get("stripe-signature") || "";
-  const secret = env.STRIPE_WEBHOOK_SECRET || "";
-  if (!secret) return errorJson(503, "webhook_not_configured");
-  if (!signature) return new Response(null, { status: 204 });
-  const raw = await request.text();
-  if (!(await verifyStripeSignature(raw, signature, secret))) {
-    return errorJson(400, "invalid_signature");
-  }
-  let event;
-  try { event = JSON.parse(raw); } catch { return errorJson(400, "invalid_json"); }
-  try {
-    const result = await fulfillStripeEvent(event, env);
-    if (!result || result.received !== true) return errorJson(500, "fulfillment_failed");
-    return jsonResponse({ received: true });
-  } catch (err) {
-    console.error("stripe_webhook_fulfillment_error", err?.message || err);
-    return errorJson(500, "fulfillment_failed");
-  }
-}
-
-async function verifyStripeSignature(rawBody, header, secret) {
-  let timestamp = "";
-  const signatures = [];
-  for (const part of String(header).split(",")) {
-    const idx = part.indexOf("=");
-    if (idx < 0) continue;
-    const k = part.slice(0, idx).trim();
-    const v = part.slice(idx + 1).trim();
-    if (k === "t") timestamp = v;
-    else if (k === "v1" && v) signatures.push(v);
-  }
-  const ts = Number(timestamp);
-  if (!Number.isFinite(ts) || Math.abs(Date.now() / 1000 - ts) > 300 || !signatures.length) return false;
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const mac = await crypto.subtle.sign("HMAC", key, enc.encode(`${timestamp}.${rawBody}`));
-  const expected = Array.from(new Uint8Array(mac)).map((b) => b.toString(16).padStart(2, "0")).join("");
-  let ok = false;
-  for (const sig of signatures) {
-    if (sig.length !== expected.length) continue;
-    let diff = 0;
-    for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ sig.charCodeAt(i);
-    if (diff === 0) ok = true;
-  }
-  return ok;
-}
-
 // ── Router ────────────────────────────────────────────────────────────────
 export async function handleSiteApi(request, env, ctx, handleShipsiteAuth) {
   const url = new URL(request.url);
@@ -413,12 +605,12 @@ export async function handleSiteApi(request, env, ctx, handleShipsiteAuth) {
   if (path === "/api/auth/logout" && (request.method === "GET" || request.method === "POST")) return handleSessionLogout(request, env);
   if (path === "/api/convert") return handleConvert(request, env, ctx);
   if (path.startsWith("/tmp/")) return handleTmpFile(request, env, url);
-  if (path === "/api/pay/plan") return handlePayPlan();
+  if (path === "/api/pay/plan") return handlePayPlan(request, env);
   if (path === "/api/pay/status") return handlePayStatus(env);
-  if (path === "/api/pay/checkout") return handlePayCheckout(request, env);
-  if (path === "/api/pay/return") return errorJson(503, "payments_not_ready", { detail: "Checkout is being prepared. Nothing is charged." });
-  if (path === "/api/pay/webhook") return handleStripeWebhook(request, env);
-  if (path === "/api/pay/portal") return errorJson(503, "payments_not_ready", { detail: "No subscriptions on this site: packs never expire and stack." });
+  if (path === "/api/pay/checkout") return handlePayCheckout(request, env, url);
+  if (path === "/api/pay/return") return handlePayReturn(request, env, url);
+  if (path === "/api/pay/webhook") return handlePayWebhook(request, env);
+  if (path === "/api/pay/portal") return handlePayPortal(request, env);
   if (path === "/api/_site/contact") return handleContact(request, env);
   if (path === "/api/_site/events") return handleEvents(request, env);
   return errorJson(404, "not_found");
