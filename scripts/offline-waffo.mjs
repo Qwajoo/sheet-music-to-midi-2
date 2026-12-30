@@ -106,10 +106,11 @@ function signWebhook(raw) {
   return `t=${t},v1=${s.sign(privateKey).toString("base64")}`;
 }
 
+const FIXTURE_PROJECT_ID = process.env.OFFLINE_FIXTURE_PROJECT_ID || process.env.SHIPSITE_PROJECT_ID || "prj_offline_fixture";
 const env = {
-  SHIPSITE_PROJECT_ID: "prj_d07b3370-854",
+  SHIPSITE_PROJECT_ID: FIXTURE_PROJECT_ID,
   SHIPSITE_ENVIRONMENT: "preview",
-  WAFFO_STORE_ID: "STO_7FXOvzb1f10whcHNhZyjxM",
+  WAFFO_STORE_ID: process.env.OFFLINE_FIXTURE_STORE_ID || "STO_OFFLINE_FIXTURE",
   WAFFO_PRODUCT_SINGLE_3: "prod_single3_test",
   PAYMENT_TEST_MERCHANT_ID: "MER_OFFLINETESTMERCHANT000",
   PAYMENT_TEST_PRIVATE_KEY: pemPrivate,
