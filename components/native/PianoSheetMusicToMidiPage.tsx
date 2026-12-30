@@ -29,7 +29,12 @@ export default function PianoSheetMusicToMidiPage() {
       >
         <ConverterTool strings={t} initialTab="preview" onlyTabs={["preview"]} />
       </HeroTool>
-      <PageSections sections={content.sections} lastUpdated={lastModified} />
+      <PageSections sections={content.sections} />
+      {lastModified ? (
+        <p className="smt-last-updated">
+          Last updated <time dateTime={lastModified}>{lastModified}</time>
+        </p>
+      ) : null}
     </Page>
   );
 }

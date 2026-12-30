@@ -151,26 +151,13 @@ export function PageSections({ sections, title, heroText, legal, lastUpdated }: 
               ) : null}
             </>
           );
-          const hasSupporting = Boolean(s.flow?.length || s.steps?.length || s.items?.length);
-          const wideTable = Boolean(s.table && (s.table.columns?.length ?? 0) >= 4);
-          const asideNode =
-            s.table && !wideTable && paragraphs.length > 0 ? (
-              <Table table={s.table} />
-            ) : hasSupporting && paragraphs.length > 0 ? (
-              supporting
-            ) : undefined;
           return (
-            <Section
-              key={s.id}
-              id={s.id}
-              title={s.title}
-              aside={asideNode}
-            >
+            <Section key={s.id} id={s.id} title={s.title} className="smt-section">
               {paragraphs.map((para, i) => (
                 <p key={i}>{richText(para)}</p>
               ))}
-              {s.table && !asideNode ? <Table table={s.table} /> : null}
-              {!asideNode && hasSupporting ? supporting : null}
+              {s.table ? <Table table={s.table} /> : null}
+              {supporting}
             </Section>
           );
         })}
