@@ -19,7 +19,13 @@ export function Analytics() {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
     if (typeof document === "undefined") return;
     if (window.__shipsiteAnalyticsLoaded) return;
-    const tags = siteConfig.analyticsTags as { ga4?: string; clarity?: string; gtm?: string; cloudflare?: string; plausible?: { src?: string; domain?: string } };
+    const tags = siteConfig.analyticsTags as {
+      ga4?: string;
+      clarity?: string;
+      gtm?: string;
+      cloudflare?: string;
+      plausible?: { src?: string; domain?: string };
+    };
     if (!tags) return;
     window.__shipsiteAnalyticsLoaded = true;
 
@@ -39,7 +45,7 @@ export function Analytics() {
       const ga4 = tags.ga4;
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () {
-        window.dataLayer!.push(arguments);
+        (window.dataLayer as unknown[]).push(arguments);
       };
       window.gtag("js", new Date());
       window.gtag("config", ga4);
@@ -47,14 +53,14 @@ export function Analytics() {
     }
 
     if (typeof tags.clarity === "string" && tags.clarity) {
+      const clarityId = tags.clarity;
       window.clarity =
         window.clarity ||
         function () {
-          const c = window.clarity!;
-          c.q = c.q || [];
-          c.q.push(arguments);
+          const w = window as Window & { clarity: ClarityFn };
+          (w.clarity.q = w.clarity.q || []).push(arguments);
         };
-      append(`https://www.clarity.ms/tag/${tags.clarity}`);
+      append(`https://www.clarity.ms/tag/${clarityId}`);
     }
 
     if (typeof tags.gtm === "string" && tags.gtm) {
