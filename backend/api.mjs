@@ -11,7 +11,7 @@
 // 503 db_not_configured instead of failing obscurely.
 
 import { handleSessionMe, handleSessionLogout } from "./auth.mjs";
-import { payKeys, createCheckoutSession, findOrderByRef, verifyWebhookSignature, graphql, listProducts } from "./waffo.mjs";
+import { payKeys, createCheckoutSession, findOrderByRef, findOrderById, verifyWebhookSignature, graphql, listProducts } from "./waffo.mjs";
 
 const HEX = "0123456789abcdef";
 function randomId(prefix, len = 16) {
@@ -448,14 +448,21 @@ async function handlePayReturn(request, env, url) {
   // Retrieve the exact original checkout server-side and verify every binding.
   const provider = (await findOrderByRef(keys, orderId)) ?? (order.provider_order_id ? await findOrderById(keys, order.provider_order_id) : null);
   if (!provider) return finish("unverified");
-  const meta = provider.metadata ?? {};
+  const meta = parseMeta(provider.orderMetadata ?? provider.metadata);
   if (meta.shipsite_project_id !== env.SHIPSITE_PROJECT_ID || meta.shipsite_tier_id !== order.plan_id || meta.order_id !== order.id
-    || provider.orderMerchantExternalId !== order.id || provider.storeId !== order.store_id) return finish("unverified");
+    || provider.orderMerchantExternalId !== order.id) return finish("unverified");
   const status = String(provider.status ?? "").toLowerCase();
   if (!(status === "paid" || status === "completed" || status === "settled")) return finish(status === "refunded" ? "refunded" : "pending");
-  const providerCents = Math.round(Number(provider.priceSnapshot?.total ?? 0) * 100);
+  const providerCents = Math.round(Number(provider.listPrice?.total ?? provider.priceSnapshot?.total ?? 0) * 100);
   const result = await grantPaidOrderFull(env, order, provider.id);
   return finish(result === "granted" ? "success" : result === "mismatch" ? "mismatch" : "already_active");
+}
+
+/** Waffo order metadata is a JSON string over GraphQL, an object in webhook payloads. */
+function parseMeta(m) {
+  if (m && typeof m === "object") return m;
+  if (typeof m === "string" && m.trim().startsWith("{")) { try { return JSON.parse(m); } catch {} }
+  return {};
 }
 
 async function handlePayWebhook(request, env) {
@@ -465,11 +472,18 @@ async function handlePayWebhook(request, env) {
   if ((await verifyWebhookSignature(env, request.headers, raw)) !== "ok") return errorJson(400, "invalid_signature");
   let event;
   try { event = JSON.parse(raw); } catch { return errorJson(400, "invalid_json"); }
+  // Official Waffo commerce envelope: top-level `eventType` (also the
+  // `X-Waffo-Event` header), top-level `mode` ("test"|"prod"), and the order
+  // inside `data` with `orderId`, `orderStatus`, `orderMetadata`,
+  // `orderMerchantExternalId`, `listPrice.total`, `currency`.
   const order = event?.data?.order ?? event?.data ?? event?.order ?? null;
   if (!order || typeof order !== "object") return jsonResponse({ received: true }); // unrelated notification, no side effects
-  const kind = String(event.type ?? event.event ?? "");
-  const ref = order.orderMerchantExternalId ?? order.metadata?.order_id ?? null;
-  const providerId = order.id ?? null;
+  const kind = String(event.eventType ?? request.headers.get("x-waffo-event") ?? event.type ?? event.event ?? "");
+  const mode = String(event.mode ?? "").toLowerCase();
+  const modeOk = mode === "" || mode === "prod" || mode === "test";
+  const ref = order.orderMerchantExternalId ?? parseMeta(order.orderMetadata).order_id ?? parseMeta(order.metadata).order_id ?? null;
+  const providerId = order.orderId ?? order.id ?? null;
+  const status = String(order.orderStatus ?? order.status ?? "").toLowerCase();
   let row = null;
   if (ref) {
     row = await env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(String(ref)).first();
@@ -480,18 +494,19 @@ async function handlePayWebhook(request, env) {
     row = await env.DB.prepare("SELECT * FROM orders WHERE provider_order_id = ?").bind(String(providerId)).first();
   }
   if (!row) return jsonResponse({ received: true, matched: false });
-  const isRefund = kind.includes("refund") || String(order.status ?? "").toLowerCase() === "refunded";
+  const isRefund = kind.includes("refund") || status === "refunded";
   if (isRefund) {
     await env.DB.prepare("UPDATE orders SET status = 'refunded', updated_at = ? WHERE id = ? AND status = 'paid'").bind(new Date().toISOString(), row.id).run();
     const digest = await orderDigest(row.id);
     await recordPayEvent(env, "refund", { order_id: digest, tier: row.plan_id, provider: "waffo", mode: row.mode, amount_usd: (row.amount_cents ?? 0) / 100 });
     return jsonResponse({ received: true, matched: true, action: "refunded" });
   }
-  const status = String(order.status ?? "").toLowerCase();
+  // A "prod" event must never grant a test order, and vice versa.
+  if (!modeOk || (mode && ((mode === "prod") !== (row.mode === "live")))) return jsonResponse({ received: true, matched: true, action: "mode_mismatch" });
   if (!(status === "paid" || status === "completed" || status === "settled")) return jsonResponse({ received: true, matched: true, action: "ignored" });
-  const meta = order.metadata ?? {};
+  const meta = parseMeta(order.orderMetadata ?? order.metadata);
   if (meta.shipsite_project_id && meta.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) return jsonResponse({ received: true, matched: false, action: "rejected_project" });
-  const providerCents = Math.round(Number(order.priceSnapshot?.total ?? 0) * 100);
+  const providerCents = Math.round(Number(order.listPrice?.total ?? order.priceSnapshot?.total ?? 0) * 100);
   const result = await grantPaidOrderFull(env, row, providerId);
   return jsonResponse({ received: true, matched: true, action: result });
 }
