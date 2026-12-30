@@ -46,7 +46,45 @@
           "title": "Press play",
           "body": "Hear your edit on the built-in piano, then run [the same check on a page of your own](#panel-preview)."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The built-in C-major phrase note by note",
+        "columns": [
+          "ABC field or note",
+          "What it sets",
+          "What to check on the staff"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "K:C (key of C major)",
+              "No sharps or flats in the key signature",
+              "No sharp or flat symbols after the treble clef"
+            ]
+          },
+          {
+            "cells": [
+              "M:4/4 (time signature)",
+              "Four quarter-note beats in each bar",
+              "Two numbers 4 over 4 at the start of the staff"
+            ]
+          },
+          {
+            "cells": [
+              "L:1/4 (unit note length)",
+              "Each bare letter is a quarter note",
+              "Filled notehead with a stem and no flag"
+            ]
+          },
+          {
+            "cells": [
+              "C D E F (four notes)",
+              "Quarter notes C4, D4, E4 and F4 in order",
+              "Four rising stepwise notes starting on middle C's ledger line"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "check-before-download",
@@ -69,7 +107,45 @@
           "title": "Fix, don't restart",
           "body": "A page that fails to read keeps your file and the last result in place: read it again, or paste the passage you know into the Notation tab."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Four checks between preview and download",
+        "columns": [
+          "Check",
+          "Where to look",
+          "What confirms a clean read"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Play the preview",
+              "Built-in piano playback",
+              "The melody sounds like the passage you uploaded"
+            ]
+          },
+          {
+            "cells": [
+              "Compare the count",
+              "Note total and key above the staff",
+              "Count and key match the density of the page"
+            ]
+          },
+          {
+            "cells": [
+              "Scan the staff",
+              "Drawn noteheads on the staves",
+              "Noteheads sit on lines and spaces, not oddly off them"
+            ]
+          },
+          {
+            "cells": [
+              "Fix, don't restart",
+              "Re-read or Notation tab",
+              "Your file and last result stay in place while you adjust"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "how-it-works",
@@ -111,6 +187,12 @@
           "title": "And the way back",
           "body": "Already have a MIDI? Upload a MIDI, MusicXML or ABC file and the tool builds sheet music from it, or plays it back, entirely in your browser — free, with no server call."
         }
+      ],
+      "flow": [
+        "PDF, image or MIDI input",
+        "Local browser preview & playback",
+        "MIDI for GarageBand, Logic or Ableton",
+        "MusicXML for MuseScore or Sibelius"
       ]
     },
     {
@@ -130,7 +212,45 @@
           "title": "The scan decides a lot",
           "body": "A sharp, flat, evenly lit page reads far better than a wrinkled or angled photo — see the [image to MIDI converter](/image-to-midi/) for photo-specific guidance, and how to photograph a page in the questions below."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What converts cleanly and what stays out of scope",
+        "columns": [
+          "Source or task",
+          "Supported?",
+          "Why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Engraved scores, method books, hymnals, clean printouts",
+              "Yes",
+              "Printed notation reads reliably in the local preview"
+            ]
+          },
+          {
+            "cells": [
+              "Sharp, flat, evenly lit pages",
+              "Best results",
+              "Even lighting and flat edges keep noteheads where expected"
+            ]
+          },
+          {
+            "cells": [
+              "Handwritten manuscripts or handwriting fonts",
+              "No",
+              "Outside what optical recognition reads reliably"
+            ]
+          },
+          {
+            "cells": [
+              "Song recordings or video clips (audio transcription)",
+              "No",
+              "This converter turns notation into MIDI, not recordings"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "why-here",

@@ -67,7 +67,10 @@
    Text-only sections carry data-reading, so frame.css centres their whole
    .ss-container on the one measure at >=60rem; headings cap at that measure. */
 :where(.smt-section, .smt-faq) > .ss-container > .ss-h2 { max-width: 50rem; }
-.smt-section > .ss-container { inline-size: auto; margin-inline: 0; }
+.smt-section > .ss-container { inline-size: min(var(--ss-measure, 50rem), 100% - 2 * var(--ss-gutter, 16px)); margin-inline: auto; }
+/* One reading measure inside Section flows: paragraphs and list items share the
+   same centred 80ch column (45–90 characters a line, no narrow side column) */
+.smt-section .ss-flow > p, .smt-section .ss-points { max-inline-size: 100%; margin-inline: 0; }
 .smt-last-updated { font-size: 0.875rem; color: var(--text-muted, inherit); }
 
 /* Narrow screens: the label column of the free-vs-full tables keeps its words on
