@@ -12,6 +12,7 @@
 
 import { handleSessionMe, handleSessionLogout } from "./auth.mjs";
 import { payKeys, createCheckoutSession, findOrderByRef, findOrderById, verifyWebhookSignature, graphql, listProducts } from "./waffo.mjs";
+import { recordTrialTask } from "./trial-task.mjs";
 
 const HEX = "0123456789abcdef";
 function randomId(prefix, len = 16) {
@@ -160,6 +161,37 @@ async function handleConvert(request, env, ctx) {
   const available = balance?.pages ?? 0;
   if (available < 1) return errorJson(402, "insufficient_credits", { credits_remaining: available });
 
+  // Server-only trial_task settlement: uses only verified server facts (pack-credit
+  // entitlement actually reserved above, and whether usable files were delivered).
+  // Never trusts lane, page claims, price or plan for access; unknowns stay null.
+  const isProbe = Boolean(request.headers.get("x-shipsite-probe") || request.headers.get("x-shipsite-qa-visit"));
+  const optedOut = request.headers.get("sec-gpc") === "1" || request.headers.get("dnt") === "1";
+  const rawJobId = String(form.get("job_id") || request.headers.get("x-shipsite-job-id") || "").trim();
+  const logicalJobId = `${session.user_sub}:${/^[A-Za-z0-9_-]{6,128}$/.test(rawJobId) ? rawJobId : randomId("job_", 24)}`;
+  const settleTrial = async (outcome, costMicros = null) => {
+    try {
+      await recordTrialTask(env.DB, {
+        projectId: "prj_6279257d-cbc",
+        jobId: logicalJobId,
+        completedAt: new Date().toISOString(),
+        outcome,
+        access: "paid", // pack credits from shipsite_credits are the entitlement reserved
+        costMicros: Number.isSafeInteger(costMicros) && costMicros >= 0 ? costMicros : null,
+        allowance: null,
+        hit: null,
+        coveredFrom: null,
+        production: env.SHIPSITE_ENVIRONMENT === "production",
+        realVisitor: true,
+        analyticsAllowed: !optedOut,
+        probe: isProbe,
+        test: isProbe,
+        sample: form.get("sample") === "true",
+      });
+    } catch {
+      // Measurement must never fail or change a conversion response.
+    }
+  };
+
   // Hand the page to the owner's OMR microservice (Audiveris/homr on cloud GPU).
   const upstream = new FormData();
   upstream.append("file", file, file.name || "score");
@@ -172,19 +204,27 @@ async function handleConvert(request, env, ctx) {
       signal: AbortSignal.timeout(300_000),
     });
   } catch (err) {
+    await settleTrial("error");
     return errorJson(502, "omr_unreachable", { detail: String(err?.message ?? err) });
   }
-  if (!omr.ok) return errorJson(omr.status === 422 ? 422 : 502, "could not find printed music");
+  if (!omr.ok) {
+    await settleTrial("error");
+    return errorJson(omr.status === 422 ? 422 : 502, "could not find printed music");
+  }
   let result;
   try {
     result = await omr.json();
   } catch {
+    await settleTrial("error");
     return errorJson(502, "omr_bad_response");
   }
   const pages = Math.max(1, Math.min(Number(result.pages) || 1, available));
   const midiB64 = typeof result.midi_base64 === "string" ? result.midi_base64 : null;
   const xmlB64 = typeof result.musicxml_base64 === "string" ? result.musicxml_base64 : null;
-  if (!midiB64 && !xmlB64) return errorJson(502, "could not find printed music");
+  if (!midiB64 && !xmlB64) {
+    await settleTrial("error");
+    return errorJson(502, "could not find printed music");
+  }
 
   const id = randomId("", 12);
   const expiresAt = new Date(Date.now() + 1800_000).toISOString();
@@ -204,6 +244,9 @@ async function handleConvert(request, env, ctx) {
     .run();
   await env.DB.prepare("INSERT INTO shipsite_credits (user_sub, pages) VALUES (?, ?)").bind(session.user_sub, -pages).run();
   const remaining = await env.DB.prepare("SELECT COALESCE(SUM(pages), 0) AS pages FROM shipsite_credits WHERE user_sub = ?").bind(session.user_sub).first();
+
+  const usableDelivery = (format !== "musicxml" && Boolean(midiUrl)) || (format !== "mid" && Boolean(xmlUrl));
+  await settleTrial(usableDelivery ? "ok" : "error", result?.cost_micros ?? null);
 
   return jsonResponse({ pages, credits_spent: pages, credits_remaining: remaining?.pages ?? 0, midi_url: midiUrl, musicxml_url: xmlUrl });
 }
@@ -550,7 +593,7 @@ async function handleContact(request, env) {
 
 // ── Event sink (aggregate; no identifiers beyond the consented sid) ───────
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
-const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "paid_task", "checkout_started", "checkout_completed", "checkout_expired", "payment_failed"]);
+const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "paid_task", "trial_task", "checkout_started", "checkout_completed", "checkout_expired", "payment_failed"]);
 let eventsSchemaPromise = null;
 function ensureEventsSchema(env) {
   if (!eventsSchemaPromise) {

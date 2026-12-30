@@ -12,7 +12,7 @@
 export async function recordTrialTask(db, task) {
   if (!task || task.analyticsAllowed !== true || task.production !== true ||
       task.realVisitor !== true || task.probe || task.test || task.sample ||
-      !task.projectId || typeof task.jobId !== "string" || !task.jobId.trim() ||
+      task.projectId !== "prj_6279257d-cbc" || typeof task.jobId !== "string" || !task.jobId.trim() ||
       !["ok","error"].includes(task.outcome)) return false;
   const time = Date.parse(task.completedAt);
   if (!Number.isFinite(time)) return false;
@@ -22,14 +22,14 @@ export async function recordTrialTask(db, task) {
   const valid = n => Number.isSafeInteger(n) && n >= 0 && n <= 1000000000000;
   const props = {
     shipsite_project_id: task.projectId,
-    access: ["free","paid"].includes(task.access) ? task.access : "unknown",
+    access: ["free","paid"].includes(task.access) ? task.access : null,
     outcome: task.outcome,
     cost_micros: valid(task.costMicros) ? task.costMicros : null,
     allowance: valid(task.allowance) ? task.allowance : null,
     hit: typeof task.hit === "boolean" ? Number(task.hit) : null,
     covered_from: typeof task.coveredFrom === "string" && Date.parse(task.coveredFrom) <= time ? new Date(task.coveredFrom).toISOString() : null
   };
-  await db.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES (?,'trial_task','/',?,?,'') ON CONFLICT(id) DO NOTHING")
+  await db.prepare("INSERT OR IGNORE INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES (?,'trial_task','/',?,?,'')")
     .bind(id,JSON.stringify(props),new Date(time).toISOString()).run();
   return true;
 }
