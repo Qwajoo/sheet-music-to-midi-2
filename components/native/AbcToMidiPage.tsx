@@ -50,7 +50,7 @@ export default function AbcToMidiPage() {
 
   return (
     <Page contentKey="abc-to-midi">
-      <header className="ss-section smt-abc-hero" id="page-top">
+      <header className="ss-section ss-lines smt-abc-hero" id="page-top">
         <div className="ss-container">
           <h1 className="ss-h1">{content.h1}</h1>
           <p className="smt-lede smt-para">{richText(content.heroText)}</p>
