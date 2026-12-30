@@ -148,7 +148,7 @@ export async function findOrderById(keys, providerId) {
 export async function listProducts(keys) {
   const data = await graphql(keys,
     `query($storeId: String!) {
-       onetimeProducts(storeId: $storeId) { id name status metadata prices }
+       onetimeProducts(storeId: $storeId) { id name status metadata prices { currency priceInfo { amount } } }
      }`,
     { storeId: keys.storeId });
   return data?.onetimeProducts ?? [];
