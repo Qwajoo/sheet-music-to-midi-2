@@ -1,5 +1,5 @@
 {
-  "title": "Picture to MIDI – Free Photo & Scan Converter | Sheet Music to MIDI",
+  "title": "Picture to MIDI – Free Photo & Scan Converter Online",
   "description": "Turn a photo or scan of sheet music into MIDI. Free preview of page 1 with playback, then full MIDI and MusicXML export with a page credit pack from $2.99.",
   "h1": "Image to MIDI: Turn a Picture of Sheet Music into MIDI",
   "heroText": "Paste or drop in a photo or scan of printed sheet music below. Your browser reads the first page locally at no cost, you audition it on the built-in piano, and a credit pack unlocks the full MIDI and MusicXML export.",
@@ -113,6 +113,142 @@
       "id": "closing",
       "title": "Convert a photo now",
       "body": "Got a page that lies flat and reads clearly? Convert a photo to MIDI right on this page: the first-page preview is free and plays on the built-in piano, and a credit pack unlocks the full MIDI and MusicXML download."
+    },
+    {
+      "id": "photo-to-midi-steps",
+      "title": "Photo to MIDI in four steps",
+      "body": "The same free preview runs on a phone shot as on a scanner page: page 1 of the sheet music, or its first 12 measures, read on your device at no cost.",
+      "steps": [
+        {
+          "title": "Photograph one page straight on",
+          "body": "Flat page, even light, notation filling the frame — the four habits in the photo tips above cover the shot."
+        },
+        {
+          "title": "Drop the picture in",
+          "body": "JPG or PNG from your camera roll or desktop. The free photo to MIDI preview uploads nothing; recognition runs in your browser."
+        },
+        {
+          "title": "Listen on the built-in piano",
+          "body": "Play the recognized notes back at tempo and against the printed page before you trust a single measure."
+        },
+        {
+          "title": "Unlock the remaining pages with credits",
+          "body": "One page credit per page sends that page to the cloud reader, and the MIDI and MusicXML downloads come back together."
+        }
+      ]
+    },
+    {
+      "id": "photo-to-midi-accuracy",
+      "title": "How accurate is photo to MIDI conversion?",
+      "body": "A flat, evenly lit picture of clean printed sheet music reads nearly as well as a scan, and the free preview lets you prove it on your own page before spending anything. Accuracy falls with every physical defect: a page curved out of a binding bends staff lines, a lamp straight overhead washes whole measures white, and a tilted shot stretches the spacing the reader measures. The habit is to fix the shot, not the software. Flat, side-lit, square, filling the frame — those four cover nearly every bad photo to MIDI result. And after every photo to MIDI conversion, play the preview against the printed page: your ear catches a wrong pitch in one pass and a wrong octave in two."
+    },
+    {
+      "id": "photo-vs-scan-table",
+      "title": "Phone photo or flatbed scan: which picture converts better?",
+      "body": "Both feed the same image to MIDI reader, so the photo to MIDI result inherits whatever the shot delivers. They differ in what arrives at it:",
+      "table": {
+        "caption": "Phone photo versus flatbed scan, for sheet music",
+        "columns": [
+          "",
+          "Phone photo",
+          "Flatbed scan"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Lighting",
+              "Whatever the room gives you",
+              "The scanner's own even lamp"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Geometry",
+              "Needs a square, steady hand",
+              "Deskewed by the glass bed"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Resolution",
+              "Lens-limited, auto-sharpened",
+              "True 300 dpi grayscale"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Output",
+              "Same MIDI and MusicXML exports",
+              "Same MIDI and MusicXML exports"
+            ],
+            "status": "working"
+          }
+        ]
+      }
+    },
+    {
+      "id": "photo-vs-scan-verdict",
+      "title": "Scan when you can, photograph when you must",
+      "body": "If the sheet music matters, scan it. If the page lives in a library book that cannot leave the building, a careful photo to MIDI conversion still works — just budget one extra listen-through before export."
+    },
+    {
+      "id": "image-to-midi-uses",
+      "title": "What people make with image to MIDI results",
+      "body": "A picture of sheet music stops being a picture once an image to MIDI conversion has read it. The most common jobs, in rough order:",
+      "items": [
+        {
+          "title": "Practice from a library page",
+          "body": "Photograph a public-domain score for a quick photo to MIDI practice session: hear it played, then rehearse hands separately at any tempo without re-entering a note."
+        },
+        {
+          "title": "Play along with an accompaniment",
+          "body": "Export the MIDI, mute your own line in a practice app, and play with the rest of the music behind you."
+        },
+        {
+          "title": "Transpose to a singable key",
+          "body": "Drop a hymn a third in your DAW and the choir finds its notes without a page of mental arithmetic."
+        },
+        {
+          "title": "Repair a dog-eared arrangement",
+          "body": "Convert the page, delete the damaged measure in MuseScore, and print a clean replacement of the sheet music."
+        }
+      ]
+    },
+    {
+      "id": "photo-problems",
+      "title": "Fixing an image to MIDI result that came out wrong",
+      "body": "Most failed photo to MIDI jobs trace to one of four shot problems, and each has a physical fix:",
+      "items": [
+        {
+          "title": "Skewed staves",
+          "body": "The shot was tilted. Re-shoot with the lens parallel to the paper, or run the image through a straighten step first."
+        },
+        {
+          "title": "Missing measures",
+          "body": "Glare or a shadow erased a system. Move the lamp so light rakes across the sheet music and re-shoot."
+        },
+        {
+          "title": "Wrong octaves",
+          "body": "Ledger lines were too faint at that distance. Move closer until the staves fill the frame."
+        },
+        {
+          "title": "Everything off tempo",
+          "body": "The staff finder lost a system line because the page curled. Weight the sheet flat, or scan it if you can."
+        }
+      ]
+    },
+    {
+      "id": "image-to-midi-stages",
+      "title": "From image to MIDI: what happens between upload and playback",
+      "body": "Turning an image to MIDI is a three-stage read. First, the staff finder locates the five-line systems on the image and straightens them, because a phone photo is rarely perfectly level. Second, the note recognizer walks each system left to right, reading noteheads against their staff positions, measuring stems, flags and beams for duration, and collecting accidentals, dots and ties as they appear. Third, the sequencer rebuilds what it read as timed performance data: pitches placed on a grid, durations stretched or fitted to the measure, hands kept apart. Play the result immediately and you will hear the difference between an image that read cleanly and one that did not — a sharp, evenly lit image of printed sheet music converts with few surprises, while a dim or angled image of handwritten notes usually asks for a better photo before it asks for editing. That pipeline is what an image to MIDI conversion runs every single time, on every upload."
+    },
+    {
+      "id": "photo-vs-image-capture",
+      "title": "Photo to MIDI and image to MIDI: same engine, different capture",
+      "body": "People ask whether photo to MIDI and image to MIDI are different conversions. They are not: both feed the same recognizer and both produce the same MIDI file. The words describe the source, not the method. A photo is an image taken this minute, usually of paper on a desk; an image also covers scans, downloads, whiteboard shots and cropped excerpts, and the converter treats every image the same way. What changes the result is how the image was captured, and three rules cover nearly every case. Shoot square-on, because each degree of tilt slides noteheads off their staff lines. Light the sheet evenly, because a shadow across a line reads as a gap. Fill the frame with the music itself, since wide margins force the staff finder to guess where the notation begins. A quick sanity check before uploading: look at the image and ask whether another person could read the music from it — if the answer is no, the recognizer will struggle too. Follow these rules and a phone photo converts nearly as well as a flatbed scan; ignore them and no amount of editing rescues the upload. In short, treat every upload as an image to MIDI job, whichever word you use for it."
     }
   ],
   "faq": [

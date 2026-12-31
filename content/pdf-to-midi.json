@@ -138,6 +138,119 @@
           "body": "Already have a .musicxml or .mxl score in MuseScore, Finale or Sibelius? Use that editor's Export → MIDI command. After a PDF conversion here, you can also open the downloaded .musicxml score in one of those editors to edit notes and layout before exporting a fresh MIDI."
         }
       ]
+    },
+    {
+      "id": "why-pdf-input",
+      "title": "Why a PDF is the best sheet music input to convert",
+      "body": "A PDF carries the score exactly as it was printed: flat, straight, evenly spaced and free of camera artifacts. Where a phone photograph brings tilt, glare and compression, a PDF page gives the recognition model a clean rectangle of sheet music to measure, which is why PDF to MIDI conversion has the highest success rate of any input this site accepts. Good sources of PDF sheet music include publisher downloads, IMSLP scans of out-of-copyright works and the print-to-PDF output of MuseScore, Sibelius or Finale. One caution: a PDF of scanned pages behaves like a stack of images, so check that the underlying scan is clean — the PDF wrapper cannot straighten a warped original page."
+    },
+    {
+      "id": "which-pdfs-convert-best",
+      "title": "Which PDF sheet music converts best",
+      "body": "The recognition model is trained on printed engraving, so the closer your PDF is to a typeset page of sheet music, the fewer corrections the preview will need. Four kinds of PDF convert well almost every time:",
+      "items": [
+        {
+          "title": "Publisher PDFs",
+          "body": "Store-bought and publisher-downloaded scores are engraved professionally: consistent staff spacing, crisp noteheads, no artifacts. This is the sheet music PDF to MIDI workflow was built around."
+        },
+        {
+          "title": "Public-domain scans",
+          "body": "IMSLP and library scans of famous works read well at 300 DPI. When a title offers several scans of the same sheet music, pick the highest-resolution one."
+        },
+        {
+          "title": "Print-to-PDF from notation software",
+          "body": "A MuseScore or Sibelius print-to-PDF of an arrangement is the cleanest PDF sheet music input there is — sharper than any scan of the same page."
+        },
+        {
+          "title": "Multi-page songbooks",
+          "body": "A whole book converts page by page, one credit per page, with the same preview-and-listen check repeated on each sheet music page before you unlock it."
+        }
+      ]
+    },
+    {
+      "id": "pdf-checking-routine",
+      "title": "A two-minute checking routine for every PDF",
+      "body": "Run the free PDF to MIDI preview, play it back once at written tempo, and note every place your ear disagrees with the printed sheet music. Then follow the bass line measure by measure — dropped low notes are the most common error on dense pages. Compare the displayed note count against the page, and zoom into one system to check a chord voicing directly. On a multi-page PDF, spend your listening time on the first sheet music page: its layout tells you how the rest of the document will read. Export only when the previewed measures all check out; the full PDF to MIDI export then reads the remaining pages with the same settings."
+    },
+    {
+      "id": "pdf-midi-uses",
+      "title": "What musicians do with a PDF converted to MIDI",
+      "body": "Once a PDF score becomes MIDI, the sheet music stops being fixed on paper and starts being editable. The most common jobs:",
+      "items": [
+        {
+          "title": "Slow practice",
+          "body": "Load the MIDI into a practice app and rehearse at half tempo before touching the real tempo of the piece."
+        },
+        {
+          "title": "Transposing an accompaniment",
+          "body": "Move a hymn or a piano part into a singable key in your DAW without re-entering a single note of the sheet music."
+        },
+        {
+          "title": "Rehearsal tracks",
+          "body": "Split hands or voices into separate tracks, mute your own part, and play along with the rest of the music."
+        },
+        {
+          "title": "Arranging",
+          "body": "Open the MusicXML export in MuseScore, simplify or expand the arrangement, and print a new version of the sheet music for a student."
+        }
+      ]
+    },
+    {
+      "id": "pdf-accuracy-table",
+      "title": "How input quality changes PDF to MIDI accuracy",
+      "body": "Every PDF to MIDI result inherits the quality of the page behind it. A publisher PDF and a warped photocopy both arrive as PDF files, and the reader treats them very differently:",
+      "table": {
+        "caption": "What the reader sees, and what it costs",
+        "columns": [
+          "PDF input",
+          "What the reader sees",
+          "Likely result"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Publisher PDF or print-to-PDF",
+              "Sharp, straight engraving",
+              "Near-perfect; spot-check only"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Flat 300 DPI scan",
+              "Even grayscale, level staves",
+              "Very good; check dense chords"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Warped photocopy in a PDF",
+              "Curved staves, faded ink",
+              "Errors; expect note-by-note fixes"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Sideways or cropped pages",
+              "Missing or rotated systems",
+              "Fails or misreads; re-scan first"
+            ],
+            "status": "working"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pdf-input-next-steps",
+      "title": "After the PDF converts",
+      "body": "If your PDF sits in the bottom rows of the table, fix the source before uploading again: re-scan the sheet music flat, rotate it upright, crop nothing off. Ten minutes at the scanner saves an hour of note-by-note repair in the MIDI file. And whatever the input, the workflow stays the same — preview free, listen, then unlock the full sheet music export with credits."
+    },
+    {
+      "id": "pdf-midi-keeps",
+      "title": "What a PDF to MIDI conversion keeps — and what it leaves behind",
+      "body": "A PDF to MIDI conversion is a reading job, not a visual one. The converter reads the notation printed on each sheet — pitches, rhythms, key and time signatures, accidentals, dots, ties — and rebuilds it as performance data a synthesizer can play. It does not keep the file's appearance: lyrics, fingerings, dynamics text and layout stay behind, because the MIDI format has nowhere to put them. Slurs and articulation marks translate only where the reading pass is confident about their meaning. That is the honest trade at the heart of every PDF to MIDI job: you give up the engraving and gain something the printed file could never do, which is play itself. When you also need editable notation, export the MusicXML alongside the audio file — full conversions produce both from a single reading pass, so nothing has to be uploaded twice."
     }
   ],
   "faq": [
