@@ -2,7 +2,7 @@
   "title": "Piano Sheet Music to MIDI Converter – Free Preview",
   "description": "Convert piano sheet music to MIDI online. Preview your score in the browser, hear it on a built-in piano, then export MIDI and MusicXML.",
   "h1": "Piano Sheet Music to MIDI Converter",
-  "heroText": "Drop in a PDF, JPG or PNG of a piano score and hear the first page played back on the built-in piano — free, online, with no sign-up. Page 1, or its first 12 measures, is read locally in your browser rather than uploaded, so you can check the notes before choosing a full export.",
+  "heroText": "Convert piano sheet music to MIDI: drop in a PDF, JPG or PNG of a piano score and hear the first page played back on the built-in piano — free, online, with no sign-up. Page 1, or its first 12 measures, is read locally in your browser rather than uploaded, so you can check the notes before choosing a full export.",
   "ctas": [
     {
       "label": "See full-export plans",
@@ -59,9 +59,99 @@
       "body": "Choose by the file you already have and by how clean the page is. A publisher PDF with selectable, sharp notation usually gives the cleanest starting image and avoids camera distortion, so use the [PDF to MIDI converter](/pdf-to-midi/) for that workflow. A phone photograph is more practical when the score is a bound book that will not lie flat; crop and straighten it first, and use the [image to MIDI converter](/image-to-midi/) for JPG or PNG pages. If you are working through loose sheets or a stack of pages, the [sheet music scanner](/sheet-music-scanner/) is the better starting point for capturing and converting them.\n\nWhichever route you take, the job here is the same: piano score to MIDI with playback before you trust the download. You can also convert piano sheet music to MIDI directly in the embedded converter above without changing tools."
     },
     {
+      "id": "piano-score-to-midi-basics",
+      "title": "Piano sheet music to MIDI: the basics",
+      "body": "A piano score puts two staves in front of the reader — treble for the right hand, bass for the left — plus chords, finger numbers, pedal marks and tempo words. Piano sheet music to MIDI conversion reads both staves and turns every printed notehead into a timed note event. What survives is the notes themselves: pitches, octaves, lengths and horizontal timing. What does not survive is the paper's teaching layer of the printed sheet music — fingering suggestions, phrase marks, pedal indications — which belongs to the performer, not to the MIDI file.",
+      "items": [
+        {
+          "title": "Two staves, one grid",
+          "body": "The grand staff is read as a single musical grid, so chords spanning both hands stay aligned; timing comes from the shared measure, not from each staff separately."
+        },
+        {
+          "title": "Octaves matter",
+          "body": "Left-hand octaves sit far below the treble staff; a misread clef or ledger line moves a whole piano passage by an octave, which is easy to hear and easy to fix."
+        },
+        {
+          "title": "Chords export as vertical events",
+          "body": "Every notehead in a chord becomes its own MIDI note at the same timestamp, so your DAW shows the chord shape exactly as the sheet music printed it."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-grand-staff",
+      "title": "Reading the grand staff: what the converter sees first",
+      "body": "Before any note is named, the reader finds five things on a piano page: the staff lines, the two clefs, the key signature, the time signature and the bar lines. Everything else — noteheads, stems, dots, ties — is measured against that frame. This is why a clean scan matters so much on piano sheet music: a smudged clef or an unclear key signature mislocates every note that follows it, while a crisp page lets the reader move through the grand staff measure by measure with confidence."
+    },
+    {
+      "id": "which-piano-scores-convert-cleanly",
+      "title": "Which piano scores convert cleanly",
+      "body": "Years of scanned pages point at a short list. These kinds of piano sheet music convert well almost every time:",
+      "items": [
+        {
+          "title": "Publisher editions and method books",
+          "body": "Faber, ABRSM-style exam pieces, hymnals — engraved by professionals at consistent sizes, with clear staff spacing on every sheet music page."
+        },
+        {
+          "title": "Notation-software printouts",
+          "body": "MuseScore, Sibelius and Finale print at full resolution; a print-to-PDF of a piano arrangement is the cleanest piano sheet music input there is."
+        },
+        {
+          "title": "Out-of-copyright scans at 300 DPI",
+          "body": "Library scans of well-known piano sonatas read well when the scan is flat and evenly lit; pick the highest-resolution scan on offer."
+        },
+        {
+          "title": "Single-system exercise pages",
+          "body": "Hanon, Czerny and scale pages: few voices, predictable spacing, almost no corrections needed on the sheet music itself."
+        }
+      ]
+    },
+    {
+      "id": "piano-scores-that-fight-back",
+      "title": "Piano scores that need extra care",
+      "body": "The harder end: handwritten piano manuscripts, dense orchestral reductions, tiny 19th-century engravings and photocopies of photocopies. They still convert, but budget extra listening-check time on every piano sheet music page before export."
+    },
+    {
+      "id": "piano-midi-checking",
+      "title": "A two-minute checking routine for piano MIDI",
+      "body": "Play the piano MIDI preview straight through at written tempo — your ear flags anything obviously wrong in one pass. Then run it again slowly and follow the left hand only: dropped bass octaves are the most common piano sheet music error, because ledger lines below the bass staff are the thinnest marks on the page. Compare the displayed note count with the printed sheet music; a hymn or accompaniment figure repeats its pattern, so one corrected measure often fixes eight bars. Finish by checking one measure of each hand against the printed page, and export only when both hands check out — piano sheet music to MIDI conversion rewards two minutes of listening far more than any other instrument's."
+    },
+    {
+      "id": "piano-midi-uses",
+      "title": "What pianists do with piano MIDI",
+      "body": "A piano score turned into MIDI stops being a page of sheet music and becomes material. The most common jobs:",
+      "items": [
+        {
+          "title": "Practice tools",
+          "body": "Load the file into Synthesia, Piano Marvel or a keyboard's learning mode and practise hands separately at any tempo the sheet music allows."
+        },
+        {
+          "title": "Transposing",
+          "body": "Move an accompaniment into a singable key in your DAW without re-reading the printed notes — the MIDI transpose keeps every voicing of the piano part."
+        },
+        {
+          "title": "Backing tracks",
+          "body": "Record the left-hand part as MIDI, then rehearse the melody over it — or mute your own line and play along with the piano."
+        },
+        {
+          "title": "Re-arranging",
+          "body": "Open the MusicXML export in MuseScore, simplify the chords, and print an easier version of the sheet music for a younger student."
+        }
+      ]
+    },
+    {
+      "id": "piano-midi-not-recording",
+      "title": "Piano MIDI is not a recording",
+      "body": "A piano MIDI file carries instructions, not sound. Played through a good piano sample library it can be convincing, but it has no pedal noise, no string resonance, no human timing unless something adds them later. Do not expect the exported file to sound like a recorded performance straight out of the converter: the sheet music to MIDI job here is to get the printed page's pitches and timing into your software correctly, and the expressive decisions belong to the player at the other end. That separation is a feature — it means you can change tempo, split hands, quantise or humanise the piano notes after converting instead of being locked to one interpretation."
+    },
+    {
       "id": "verify-before-export",
       "title": "Verify the result before you export",
       "body": "A reproducible check beats assuming that a good-looking staff view is correct. Play the preview from its opening measure and listen specifically for notes you can see on the page but do not hear, and notes you hear that are not printed. Then compare the tool's note count with a careful count of a short passage, and follow the bass movement measure by measure to catch dropped octaves, wrong clefs and shifted ledger-line notes.\n\nExport only after those checks. Import both the .mid and the MusicXML into your notation app or DAW and confirm pitches, rhythm, tempo and measure alignment there as well. Check the MIDI track and channel layout for hand layout rather than assuming two tracks exist. If the file differs from what you heard in the preview, treat the file inspection as the final word and correct it in your notation software.\n\n[Convert piano sheet music to MIDI](#converter)"
+    },
+    {
+      "id": "piano-midi-into-a-track",
+      "title": "From piano MIDI to a finished track",
+      "body": "The piano MIDI file you download is the beginning of an arrangement, not the end of one. Import it into your DAW and check the hand split first: a clean conversion keeps left hand and right hand where the printed score put them, which makes balancing the bass against the melody a one-fader job. Next, quantize lightly. The conversion follows the written rhythm, so heavy quantization usually drags notes away from where the sheet music placed them rather than toward it. Set the tempo from the score's marking, add a sustain-pedal line by ear, and the plain piano sound becomes a rehearsal track, a backing loop or the sketch of a full arrangement. If you also exported MusicXML, open it beside the MIDI and repair any surviving misread in the notation first, then re-export, so the score and the performance stay in agreement. When you edit the notation later, export the corrected score to MIDI again so playback and print never disagree. This is the practical payoff of converting piano sheet music to MIDI: printed piano sheet music becomes editable, playable data you can slow down, transpose or hand to other musicians, without a photocopier in sight."
     }
   ]
 }

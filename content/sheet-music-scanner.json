@@ -2,7 +2,7 @@
   "title": "Sheet Music Scanner – Turn Scans & Photos into MIDI",
   "description": "Scan sheet music to MIDI online. Convert a scanned PDF or phone photo with a free page-1 piano preview, then unlock full MIDI and MusicXML downloads.",
   "h1": "Sheet Music Scanner: Turn Scans and Photos into MIDI",
-  "heroText": "Use the sheet music scanner above to turn a scanned sheet music PDF or a phone photo of a printed score into MIDI, with MusicXML also available in the full export. Recognition runs automatically, and the free first-page preview lets you inspect and hear the notes on the in-browser piano before deciding whether to export.",
+  "heroText": "Use the sheet music scanner above to turn a scanned sheet music PDF or a phone photo of a printed score into MIDI, with MusicXML also available in the full export. Recognition runs automatically, and the free first-page preview lets you inspect and hear the notes on the in-browser piano before deciding whether to export. One clean scan to MIDI in a single pass: upload, listen, download.",
   "ctas": [
     {
       "label": "Convert my sheet music",
@@ -98,6 +98,95 @@
       "id": "limits-and-checking",
       "title": "Check left-hand and right-hand parts in scanned scores",
       "body": "In a scanned piano or grand staff score, the right hand usually sits on the upper staff and the left hand on the lower staff, and a sheet music scanner can misread one hand while reading the other cleanly. This scanner is designed for printed, engraved notation from publishers and notation software: handwriting is not supported reliably, and it is not an audio-transcription tool. For the same recognition approach with another starting point, use the main [sheet music to MIDI converter](/).\n\nBefore downloading .mid or MusicXML, play the preview and check each hand on its own against the original page, listening for missing bass notes in the left hand, wrong octaves, and accidentals or ties that shift a chord in either part. Where a score changes clef or crosses hands, compare those measures bar by bar, because catching the slip here is what makes the exported tracks match your score. [Convert sheet music to MIDI](/sheet-music-scanner/)"
+    },
+    {
+      "id": "scan-to-midi-steps",
+      "title": "Scan sheet music to MIDI, one pass at a time",
+      "body": "Every scan to MIDI job on this page follows the same shape: capture one clean page, let the sheet music scanner read it, audition the notes, then export. Work a page at a time rather than batching a whole book, because each scan gives you immediate feedback — the preview shows the recognized staff while the page is still in front of you, so a bad capture costs seconds, not an afternoon.\n\nThe scanner treats each scan as its own conversion: one page, one preview, one page credit at export. That makes a scan-to-MIDI workflow easy to repeat across a multi-page work. Keep camera position and lighting identical from page to page, and recognition behaves consistently from page to page too.",
+      "items": [
+        {
+          "title": "Scan a single page",
+          "body": "Place one page of sheet music on a flatbed scanner or shoot it square with a phone. A scan to MIDI conversion reads one printed page at a time, so keep each scan to a single page with clean margins."
+        },
+        {
+          "title": "Let the scanner read the notation",
+          "body": "The sheet music scanner detects staff lines, clefs, key signatures and noteheads automatically and turns the scan into timed notes — no manual entry, no template to align."
+        },
+        {
+          "title": "Audition the scan on the piano",
+          "body": "Play the recognized notes on the built-in piano and compare them with the printed page. A scan that reads cleanly plays back cleanly; a smeared scan exposes itself immediately."
+        },
+        {
+          "title": "Export MIDI or MusicXML",
+          "body": "Download the full score as .mid for playback in a DAW or practice app, or MusicXML when you want editable notation. The first-page scan to MIDI preview is free; further pages use page credits."
+        }
+      ]
+    },
+    {
+      "id": "scan-quality-table",
+      "title": "What a scan to MIDI conversion needs from your file",
+      "body": "The table below is the short version of the scan-quality rules this page goes into: what the scanner expects from a scan, and what tends to go wrong when a page falls short of it.",
+      "table": {
+        "caption": "Scan quality and its effect on recognition",
+        "columns": [
+          "Scan property",
+          "Reads well",
+          "Risks when it fails"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Focus",
+              "Sharp noteheads, crisp stems at 300 DPI or more",
+              "Missed or extra notes, wrong durations"
+            ],
+            "status": "working",
+            "recordKey": "scan-focus"
+          },
+          {
+            "cells": [
+              "Lighting",
+              "Even light, no shadows across staves",
+              "Broken staff detection, shifted pitches"
+            ],
+            "status": "working",
+            "recordKey": "scan-lighting"
+          },
+          {
+            "cells": [
+              "Geometry",
+              "Flat page, staff lines level",
+              "Skewed pitch assignment, warped measures"
+            ],
+            "status": "working",
+            "recordKey": "scan-geometry"
+          },
+          {
+            "cells": [
+              "Framing",
+              "One page, notation fills the frame",
+              "Clutter read as noise around the music"
+            ],
+            "status": "working",
+            "recordKey": "scan-framing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scan-to-midi-vs-musicxml",
+      "title": "Scan to MIDI or scan to MusicXML?",
+      "body": "Both exports come from the same scan and the same recognition pass, so choose by what you plan to do next. Scan to MIDI is the right choice when the notes are the point: a MIDI file plays in a DAW, a practice app, a synthesizer or a player piano, and it carries tempo, pitches and timing but not the page's engraving. Scan to MusicXML is the choice when the score itself is the point: MusicXML opens in MuseScore, Sibelius and Finale as editable notation, so you can fix a misread accidental, transpose the piece, or re-engrave it in your own house style.\n\nMany scan-to-MIDI sessions use both files: MusicXML first, to verify and correct the notation against the scan, then MIDI from the corrected score for playback. Because a full export produces both, verifying in notation software does not cost an extra page credit."
+    },
+    {
+      "id": "multi-page-scans",
+      "title": "Multi-page scans and page credits",
+      "body": "A typical scan to MIDI project covers more than one page: a sonata movement, a hymn arrangement, a set of leadsheets for a rehearsal. Convert sheet by sheet and let the free preview do its job on each one — the preview costs nothing and needs no account, and it tells you whether that scan is good enough before you spend a credit on it. When a preview looks right, export it; when it does not, rescan that sheet and try again. One page credit converts one exported page, credits never expire, and a sheet the recognition cannot read is credited back automatically. Pack sizes and current prices are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "scanner-session-rhythm",
+      "title": "A sheet music scanner session, from first scan to export",
+      "body": "A practical sheet music scanner session has a rhythm to it. Scan the first sheet, study the free preview, then decide: export this sheet or rescan it. Working one sheet at a time keeps mistakes cheap, because a misread caught immediately costs one rescan, while the same misread caught after a ten-sheet batch costs ten corrections. The scanner rewards steady habits more than expensive equipment. Rest the sheet music flat, hold the camera square-on, and let the preview tell you whether the recognition caught the key signature before you scan the next sheet. Between scans, glance at two numbers: the note count, which should rise roughly with how dense the notation is, and the tempo readout, which should match the marking printed on the score. When either looks wrong, the scan is the usual suspect, not the recognition engine. Collect the sheets that passed, export each with a credit, and assemble the MIDI files in playing order in your DAW. That loop — scan, preview, decide — is the whole workflow, and it is why a sheet music scanner handles a single melody line as comfortably as a full sonata movement. Musicians who adopt it rarely think about the technology at all; they think about the music, and let the scanner do the reading."
     }
   ],
   "faq": [
@@ -112,6 +201,18 @@
     {
       "question": "What happens if a paid page fails to convert?",
       "answer": "Its page credit is returned automatically. If a converted page looks plainly wrong, send the input file and what you expected through the contact form."
+    },
+    {
+      "question": "Can I scan sheet music to MIDI from a phone photo instead of a scanner?",
+      "answer": "Yes. The sheet music scanner accepts JPG and PNG photos as well as scanned PDFs, and a sharp, evenly lit photo converts nearly as well as a flatbed scan. Scan when you can; photograph when the score will not leave the book."
+    },
+    {
+      "question": "Does the scanner read handwriting?",
+      "answer": "No. The scanner is built for printed, engraved notation from publishers and notation software. Handwritten manuscripts read unreliably, and the tool says so rather than guessing notes."
+    },
+    {
+      "question": "How many pages can I scan in one session?",
+      "answer": "As many as you need, one page at a time. The first-page preview of every scan is free and needs no account; full exports use page credits, one per exported page."
     }
   ]
 }

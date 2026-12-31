@@ -2,7 +2,7 @@
   "title": "Sheet Music to MIDI – Free Online Converter",
   "description": "Convert sheet music to MIDI free: a page is read in your browser, played back on a piano, then exported to .mid and MusicXML. Full scores from $2.99 once.",
   "h1": "Sheet Music to MIDI",
-  "heroText": "Upload a page of printed sheet music and this converter reads the notation and turns it into playable note data right in your browser. The free preview recognizes page 1, or the first 12 measures, and plays it back on a built-in piano before you decide anything, and the file never leaves your device. To convert a whole score, a stronger cloud model handles the full PDF or image run and exports .mid and MusicXML files, sold as one-time page credit packs starting at $2.99.",
+  "heroText": "Upload a page of printed sheet music and this sheet music to MIDI converter reads the notation and turns it into playable note data right in your browser. The free preview recognizes page 1, or the first 12 measures, and plays it back on a built-in piano before you decide anything, and the file never leaves your device. To convert a whole score, a stronger cloud model handles the full PDF or image run and exports .mid and MusicXML files, sold as one-time page credit packs starting at $2.99.",
   "ctas": [
     {
       "label": "Convert a page free",
@@ -305,13 +305,73 @@
       ]
     },
     {
+      "id": "why-sheet-music-to-midi",
+      "title": "Why convert sheet music to MIDI?",
+      "body": "Printed notation is written for eyes; MIDI is written for software. When you convert sheet music to MIDI, a page only a trained reader could open becomes something a DAW, a practice app, a keyboard or a notation editor can play, transpose and rearrange. A piano student slows a hard passage to half tempo. A choir singer mutes every voice but their own line. An arranger drops an out-of-copyright hymn into a project without typing a note. The printed sheet keeps its engraving; the MIDI keeps the pitches and timing a program needs. That division of labour is the whole reason this conversion exists."
+    },
+    {
+      "id": "sheet-music-to-midi-three-ways",
+      "title": "Sheet music to MIDI from PDF, photo or scanner",
+      "body": "The tool at the top of this page reads one page of sheet music at a time, and the same reading engine sits behind this site's other converters. A publisher PDF reads most cleanly, so start from [PDF to MIDI](/pdf-to-midi/) when you have one. A phone photo of a page in a bound book works too — [image to MIDI](/image-to-midi/) has the framing tips. Working through a stack of pages? The [sheet music scanner](/sheet-music-scanner/) keeps the workflow tight. Grand-staff scores get their own page: [piano sheet music to MIDI](/piano-sheet-music-to-midi/)."
+    },
+    {
+      "id": "sheet-music-to-midi-accuracy",
+      "title": "How accurate is sheet music to MIDI conversion?",
+      "body": "Honesty first: no optical music recognition reads every note of every sheet music page perfectly. A clean engraved page at 300 DPI reads with very few errors; a warped photocopy or a shadowed photo lowers the result. That is why this tool always plays the recognition back before it lets you download anything — the built-in piano is your accuracy check on the MIDI preview, and the note count and detected key give you a second one. When a passage sounds wrong, re-read that sheet of music or paste the passage into the Notation tab. Accuracy in sheet music to MIDI work comes from checking, not hoping."
+    },
+    {
+      "id": "sheet-music-to-midi-cost",
+      "title": "What sheet music to MIDI costs here",
+      "body": "The free preview costs nothing: page 1, or the first 12 measures of a sheet music page, is read and played in your browser with no account, and you can hear it as MIDI before any money changes hands. Full multi-page exports are paid through one-time page credit packs — never a subscription, and credits never expire. The entry pack is $2.99 once, and larger packs cover a whole songbook of sheet music. When a page cannot be read, its credit returns automatically. Current pack sizes and prices live on the [pricing and page credits page](/pricing/)."
+    },
+    {
+      "id": "midi-vs-sheet-music",
+      "title": "MIDI and sheet music answer different questions",
+      "body": "A MIDI file is not a recording and not a page. It is a list of note events — which pitch starts when, how long it lasts, how hard it is struck — which is why the same file plays as a piano in one app and a string section in another. Sheet music, by contrast, is instructions for a human performer: dynamics, fingering, phrasing. A sheet music to MIDI conversion keeps that second group out of the file by design, which is why the two formats travel together in every full export."
+    },
+    {
+      "id": "sheet-music-to-midi-checklist",
+      "title": "A quick sheet music to MIDI checklist",
+      "body": "Run these four checks on any page of sheet music before you export it, and most recognition mistakes never reach your MIDI files.",
+      "items": [
+        {
+          "title": "Count before you listen",
+          "body": "Compare the displayed note count with the printed sheet: a dense hymn page reads many more notes than a single melody line."
+        },
+        {
+          "title": "Listen at full tempo first",
+          "body": "Play the preview straight through once; your ear catches a wrong pitch faster than your eye finds it in the MIDI."
+        },
+        {
+          "title": "Then listen bar by bar",
+          "body": "For left-hand work on a grand staff, follow the bass movement measure by measure through the sheet music."
+        },
+        {
+          "title": "Spot-check in notation software",
+          "body": "Open the MusicXML export and compare one suspect measure against the printed sheet music."
+        }
+      ]
+    },
+    {
       "id": "closing",
       "title": "Convert a page now",
-      "body": "Scroll back to the tool, drop in a page, and hear the notes before you decide anything.",
+      "body": "Scroll back to the sheet music to MIDI tool, drop in a page, and hear the notes as MIDI before you decide anything.",
       "items": []
     }
   ],
   "faq": [
+    {
+      "question": "What does sheet music to MIDI conversion actually produce?",
+      "answer": "Two files from a full export: a .mid you can play in any DAW, keyboard or practice app, and a MusicXML you can open as editable notation in MuseScore or Sibelius. The free preview produces a playable in-browser check of page 1 — the sheet music to MIDI full export is what completes every page of the score."
+    },
+    {
+      "question": "Is the free sheet music to MIDI preview usable without an account?",
+      "answer": "Yes. The preview runs on your device, needs no sign-in and plays the recognized notes immediately, so you can judge a page of sheet music before paying for anything."
+    },
+    {
+      "question": "Which input gives the best sheet music to MIDI result?",
+      "answer": "A clean publisher PDF, then a flat scan, then a good phone photo of the sheet music. Whatever you start from, the same preview-and-listen check applies before export."
+    },
     {
       "question": "How should I photograph sheet music so it reads well?",
       "answer": "Lay the page flat, fill the frame with it, and shoot in even light with no shadow across the staves. Hold the camera square to the page, because an angled shot skews the staff lines. A scan or a PDF beats a photo when you have one."
