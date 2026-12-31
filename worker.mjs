@@ -43,6 +43,11 @@ const MEASUREMENT_SCRIPT_HOSTS = [
   "https://plausible.io",
   "https://plausible.shipsolo.io",
 ];
+const MEASUREMENT_IMG_HOSTS = [
+  "https://www.googletagmanager.com", "https://*.googletagmanager.com",
+  "https://www.google-analytics.com", "https://*.google-analytics.com",
+  "https://www.clarity.ms", "https://*.clarity.ms",
+];
 const MEASUREMENT_CONNECT_HOSTS = [
   ...MEASUREMENT_SCRIPT_HOSTS,
   "https://*.analytics.google.com", "https://www.google.com",
@@ -50,12 +55,12 @@ const MEASUREMENT_CONNECT_HOSTS = [
   "https://cloudflareinsights.com", "https://plausible.shipsolo.io",
 ];
 
-/** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */
+/** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src, script-src and img-src. */
 export function withMeasurementHosts(policy, extraHosts = []) {
   const parts = String(policy ?? "").split(";").map((part) => part.trim()).filter(Boolean);
   const named = (name) => parts.findIndex((part) => part.split(/\s+/)[0].toLowerCase() === name);
   const fallback = named("default-src");
-  for (const [directive, hosts] of [["connect-src", MEASUREMENT_CONNECT_HOSTS], ["script-src", MEASUREMENT_SCRIPT_HOSTS]]) {
+  for (const [directive, hosts] of [["connect-src", MEASUREMENT_CONNECT_HOSTS], ["script-src", MEASUREMENT_SCRIPT_HOSTS], ["img-src", MEASUREMENT_IMG_HOSTS]]) {
     let at = named(directive);
     if (at < 0) {
       if (fallback < 0) continue;

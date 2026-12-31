@@ -7,7 +7,10 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
-import { Analytics } from "@/components/Analytics";
+// AnalyticsTags is server-rendered inside <head> by PageRenderer, which owns
+// the document's <html> and <head> elements. The previous client-only
+// <Analytics /> returned null on SSR, so the live HTML carried none of the
+// tag IDs and risked double-counting once hydrated.
 
 export const metadata = {
   // Native home pages can bypass PageRenderer. Stamp the shared layout once.
@@ -18,13 +21,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // One analytics loader for the whole rendered tree (returns null, so it
-  // stamps nothing into the DOM; PageRenderer owns <html>/<body>). On a
-  // production build its effect appends each configured tag once to <head>.
-  return (
-    <>
-      <Analytics />
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }
