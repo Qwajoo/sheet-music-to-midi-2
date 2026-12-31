@@ -206,12 +206,8 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
-
-// Production analytics tags (GA4, Clarity, GTM) injected into every HTML <head>.
-// Loaded as external scripts only: /analytics-init.js runs synchronously first to
-// create the gtag/dataLayer and Clarity queues, then the three async vendor
-// scripts execute in any order without losing queued events. Avoids inline
-// scripts (CSP script-src hashes) and keeps authored JSX free of <script>.
+// Production GA4, Clarity and GTM tags in every served HTML <head>; the
+// body Analytics loader adds any missing tag (such as Plausible) once.
 const PRODUCTION_ANALYTICS = {
   ga4: "G-T16SEKWF3T",
   clarity: "zycj9pnbg9",
@@ -290,7 +286,7 @@ export default {
       const hashes = manifest?.routes?.[routeKey];
       if (Array.isArray(hashes)) {
         const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
-        const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval' blob:", ...hosts, ...hashes.map((hash) => `'${hash}'`)].join(" ");
+        const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval' blob: https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://static.cloudflareinsights.com https://plausible.shipsolo.io", ...hosts, ...hashes.map((hash) => `'${hash}'`)].join(" ");
         headers.set("Content-Security-Policy", `${headers.get("Content-Security-Policy")}; ${scriptSrc}; worker-src 'self' blob:`);
       } else if (manifest) {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
