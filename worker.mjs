@@ -43,6 +43,11 @@ const MEASUREMENT_SCRIPT_HOSTS = [
   "https://plausible.io",
   "https://plausible.shipsolo.io",
 ];
+const MEASUREMENT_IMG_HOSTS = [
+  "https://www.googletagmanager.com", "https://*.googletagmanager.com",
+  "https://www.google-analytics.com", "https://*.google-analytics.com",
+  "https://www.clarity.ms", "https://*.clarity.ms",
+];
 const MEASUREMENT_CONNECT_HOSTS = [
   ...MEASUREMENT_SCRIPT_HOSTS,
   "https://*.analytics.google.com", "https://www.google.com",
@@ -50,12 +55,12 @@ const MEASUREMENT_CONNECT_HOSTS = [
   "https://cloudflareinsights.com", "https://plausible.shipsolo.io",
 ];
 
-/** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */
+/** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src, script-src and img-src. */
 export function withMeasurementHosts(policy, extraHosts = []) {
   const parts = String(policy ?? "").split(";").map((part) => part.trim()).filter(Boolean);
   const named = (name) => parts.findIndex((part) => part.split(/\s+/)[0].toLowerCase() === name);
   const fallback = named("default-src");
-  for (const [directive, hosts] of [["connect-src", MEASUREMENT_CONNECT_HOSTS], ["script-src", MEASUREMENT_SCRIPT_HOSTS]]) {
+  for (const [directive, hosts] of [["connect-src", MEASUREMENT_CONNECT_HOSTS], ["script-src", MEASUREMENT_SCRIPT_HOSTS], ["img-src", MEASUREMENT_IMG_HOSTS]]) {
     let at = named(directive);
     if (at < 0) {
       if (fallback < 0) continue;
@@ -201,6 +206,44 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+
+// Production analytics tags (GA4, Clarity, GTM) injected into every HTML <head>.
+// Loaded as external scripts only: /analytics-init.js runs synchronously first to
+// create the gtag/dataLayer and Clarity queues, then the three async vendor
+// scripts execute in any order without losing queued events. Avoids inline
+// scripts (CSP script-src hashes) and keeps authored JSX free of <script>.
+const PRODUCTION_ANALYTICS = {
+  ga4: "G-T16SEKWF3T",
+  clarity: "zycj9pnbg9",
+  gtm: "GTM-556NBP8L",
+};
+
+function injectProductionAnalytics(response, env) {
+  const contentType = (response.headers.get("Content-Type") ?? "").toLowerCase();
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !contentType.includes("text/html")) return response;
+  const ids = {
+    ga4: env.NEXT_PUBLIC_GA4_ID || PRODUCTION_ANALYTICS.ga4,
+    clarity: env.NEXT_PUBLIC_CLARITY_ID || PRODUCTION_ANALYTICS.clarity,
+    gtm: env.NEXT_PUBLIC_GTM_ID || PRODUCTION_ANALYTICS.gtm,
+  };
+  let injected = false;
+  return new HTMLRewriter()
+    .on("head", {
+      element(el) {
+        if (injected) return;
+        injected = true;
+        el.append(
+          `<script src="/analytics-init.js" data-ga4="${ids.ga4}" data-gtm="${ids.gtm}" data-clarity="${ids.clarity}"></script>` +
+            `<script async src="https://www.googletagmanager.com/gtag/js?id=${ids.ga4}"></script>` +
+            `<script async src="https://www.googletagmanager.com/gtm.js?id=${ids.gtm}"></script>` +
+            `<script async src="https://www.clarity.ms/tag/${ids.clarity}"></script>`,
+          { html: true },
+        );
+      },
+    })
+    .transform(response);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -259,6 +302,7 @@ export default {
       headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
     }
     const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    const finalResponse = new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    return injectProductionAnalytics(finalResponse, env);
   },
 };

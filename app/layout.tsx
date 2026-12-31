@@ -7,7 +7,9 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
-import { Analytics } from "@/components/Analytics";
+// Production analytics tags (GA4, Clarity, GTM) are injected into <head> of live
+// HTML responses by worker.mjs, with /analytics-init.js setting up the queues
+// synchronously first so client-side scripts never load a second copy.
 
 export const metadata = {
   // Native home pages can bypass PageRenderer. Stamp the shared layout once.
@@ -18,13 +20,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // One analytics loader for the whole rendered tree (returns null, so it
-  // stamps nothing into the DOM; PageRenderer owns <html>/<body>). On a
-  // production build its effect appends each configured tag once to <head>.
-  return (
-    <>
-      <Analytics />
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }

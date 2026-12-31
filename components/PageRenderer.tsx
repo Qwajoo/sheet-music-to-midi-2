@@ -382,6 +382,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     <html lang={pageLanguage}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: CHUNK_RELOAD_SCRIPT }} />
+
         {/* charset, viewport, title and description come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
