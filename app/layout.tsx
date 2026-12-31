@@ -7,9 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
-// Production analytics tags (GA4, Clarity, GTM) are injected into <head> of live
-// HTML responses by worker.mjs, with /analytics-init.js setting up the queues
-// synchronously first so client-side scripts never load a second copy.
+// PageRenderer owns the body and mounts the production analytics loader.
 
 export const metadata = {
   // Native home pages can bypass PageRenderer. Stamp the shared layout once.

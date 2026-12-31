@@ -3,6 +3,14 @@
 import { useEffect } from "react";
 import siteConfig from "@/lib/site-config.json";
 
+type AnalyticsTags = {
+  ga4?: string;
+  clarity?: string;
+  gtm?: string;
+  cloudflare?: string;
+  plausible?: { src?: string; domain?: string };
+};
+
 type ClarityFn = ((...args: unknown[]) => void) & { q?: IArguments[] };
 
 declare global {
@@ -14,79 +22,73 @@ declare global {
   }
 }
 
-export function Analytics() {
+/**
+ * Loads the configured analytics tags in the browser on production builds only.
+ * Renders nothing and appends each vendor script at most once to <head>.
+ */
+export default function Analytics() {
   useEffect(() => {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
-    if (typeof document === "undefined") return;
-    if (window.__shipsiteAnalyticsLoaded) return;
-    const tags = siteConfig.analyticsTags as {
-      ga4?: string;
-      clarity?: string;
-      gtm?: string;
-      cloudflare?: string;
-      plausible?: { src?: string; domain?: string };
-    };
+
+    const tags = siteConfig.analyticsTags as AnalyticsTags | undefined;
     if (!tags) return;
-    window.__shipsiteAnalyticsLoaded = true;
 
-    const append = (src: string, attrs: Record<string, string> = {}) => {
-      const exists = Array.from(document.querySelectorAll("script")).some(
-        (node) => node.getAttribute("src") === src || node.src === src,
-      );
-      if (exists) return;
-      const script = document.createElement("script");
-      script.src = src;
-      script.async = true;
-      for (const [key, value] of Object.entries(attrs)) script.setAttribute(key, value);
-      document.head.appendChild(script);
+    const addScript = (src: string, setup?: (el: HTMLScriptElement) => void, defer = false) => {
+      if (document.querySelector(`script[src="${CSS.escape(src)}"]`)) return;
+      const el = document.createElement("script");
+      el.src = src;
+      el.async = !defer;
+      if (defer) el.defer = true;
+      setup?.(el);
+      document.head.appendChild(el);
     };
 
-    if (typeof tags.ga4 === "string" && tags.ga4) {
+    if (tags.ga4) {
       const ga4 = tags.ga4;
       window.dataLayer = window.dataLayer || [];
-      window.gtag = function () {
-        (window.dataLayer as unknown[]).push(arguments);
-      };
+      window.gtag = window.gtag || function () { window.dataLayer!.push(arguments); };
       window.gtag("js", new Date());
       window.gtag("config", ga4);
-      append(`https://www.googletagmanager.com/gtag/js?id=${ga4}`);
+      addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`);
     }
 
-    if (typeof tags.clarity === "string" && tags.clarity) {
-      const clarityId = tags.clarity;
-      window.clarity =
-        window.clarity ||
-        function () {
-          const w = window as Window & { clarity: ClarityFn };
-          (w.clarity.q = w.clarity.q || []).push(arguments);
-        };
-      append(`https://www.clarity.ms/tag/${clarityId}`);
+    if (tags.clarity) {
+      const id = tags.clarity;
+      window.clarity = window.clarity || (function () { (window.clarity!.q = window.clarity!.q || []).push(arguments); }) as ClarityFn;
+      addScript(`https://www.clarity.ms/tag/${encodeURIComponent(id)}`);
     }
 
-    if (typeof tags.gtm === "string" && tags.gtm) {
+    if (tags.gtm) {
       const gtm = tags.gtm;
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-      append(`https://www.googletagmanager.com/gtm.js?id=${gtm}`);
+      addScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtm)}`);
     }
 
-    if (typeof tags.cloudflare === "string" && tags.cloudflare) {
+    if (tags.cloudflare) {
       const token = tags.cloudflare;
-      append("https://static.cloudflareinsights.com/beacon.min.js", {
-        "data-cf-beacon": JSON.stringify({ token }),
-      });
+      addScript(
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        (el) => el.setAttribute("data-cf-beacon", JSON.stringify({ token })),
+        true,
+      );
     }
 
     const plausible = tags.plausible;
-    if (plausible && typeof plausible.src === "string" && plausible.src) {
+    if (plausible?.src && plausible.domain) {
+      let valid = false;
       try {
-        if (new URL(plausible.src).protocol === "https:") {
-          append(plausible.src, plausible.domain ? { "data-domain": plausible.domain } : {});
-        }
+        valid = new URL(plausible.src).protocol === "https:";
       } catch {
-        // Skip invalid Plausible URLs.
+        valid = false;
+      }
+      if (valid) {
+        const src = plausible.src;
+        const domain = plausible.domain;
+        addScript(src, (el) => el.setAttribute("data-domain", domain), true);
       }
     }
   }, []);
+
   return null;
 }
