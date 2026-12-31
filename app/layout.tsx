@@ -7,10 +7,9 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
-// AnalyticsTags is server-rendered inside <head> by PageRenderer, which owns
-// the document's <html> and <head> elements. The previous client-only
-// <Analytics /> returned null on SSR, so the live HTML carried none of the
-// tag IDs and risked double-counting once hydrated.
+// Production analytics tags (GA4, Clarity, GTM) are injected into <head> of live
+// HTML responses by worker.mjs, with /analytics-init.js setting up the queues
+// synchronously first so client-side scripts never load a second copy.
 
 export const metadata = {
   // Native home pages can bypass PageRenderer. Stamp the shared layout once.
