@@ -34,7 +34,7 @@ function BuyLink({ pack, label }: { pack: Pack; label: string }) {
 export default function PricingPage() {
   return (
     <Page contentKey="pricing">
-      <Section id="packs" title={content.h1} lead={content.heroText} band>
+      <Section id="packs" level={1} title={content.h1} lead={content.heroText} band>
         <Plans>
           <PlanCard
             name={PACKS[0].name}
