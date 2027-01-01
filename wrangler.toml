@@ -50,6 +50,13 @@ NEXT_PUBLIC_SITE_URL = "https://prj-6279257d-cbc-sheet-music-to.shipsite-preview
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_6279257d-cbc"
 WAFFO_STORE_ID = "STO_1GmKC1csvKFyjUEImaeCD8"
+# Test product ids (Waffo store STO_1GmKC1csvKFyjUEImaeCD8, tagged
+# shipsite_project_id + shipsite_tier_id) for the preview's test checkout.
+# Never put test product ids in [env.production.vars].
+WAFFO_PRODUCT_SINGLE_3 = "PROD_6I3AVdmVGLMREb2769Cuc7"
+WAFFO_PRODUCT_STARTER_15 = "PROD_1OwdxsrTHWub9b1FfpUqZE"
+WAFFO_PRODUCT_PLUS_40 = "PROD_0AQDhE3jyVcWpgL9eaMfrz"
+WAFFO_PRODUCT_MAX_100 = "PROD_4NoStSzqxLwE3NXfU4hWHs"
 
 [env.production]
 name = "sheet-music-to-midi-2"
