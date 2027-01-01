@@ -317,17 +317,12 @@
     {
       "id": "sheet-music-to-midi-accuracy",
       "title": "How accurate is sheet music to MIDI conversion?",
-      "body": "Honesty first: no optical music recognition reads every note of every sheet music page perfectly. A clean engraved page at 300 DPI reads with very few errors; a warped photocopy or a shadowed photo lowers the result. That is why this tool always plays the recognition back before it lets you download anything — the built-in piano is your accuracy check on the MIDI preview, and the note count and detected key give you a second one. When a passage sounds wrong, re-read that sheet of music or paste the passage into the Notation tab. Accuracy in sheet music to MIDI work comes from checking, not hoping."
+      "body": "Honesty first: no optical music recognition reads every note of every sheet music page perfectly.\n\nA clean engraved page at 300 DPI reads with very few errors; a warped photocopy or a shadowed photo lowers the result. That is why **this tool always plays the recognition back before it lets you download anything** — the built-in piano is your accuracy check on the MIDI preview, and the note count and detected key give you a second one.\n\nWhen a passage sounds wrong, re-read that sheet of music or paste the passage into the Notation tab. Accuracy in sheet music to MIDI work comes from **checking, not hoping**."
     },
     {
       "id": "sheet-music-to-midi-cost",
       "title": "What sheet music to MIDI costs here",
       "body": "The free preview costs nothing: page 1, or the first 12 measures of a sheet music page, is read and played in your browser with no account, and you can hear it as MIDI before any money changes hands. Full multi-page exports are paid through one-time page credit packs — never a subscription, and credits never expire. The entry pack is $2.99 once, and larger packs cover a whole songbook of sheet music. When a page cannot be read, its credit returns automatically. Current pack sizes and prices live on the [pricing and page credits page](/pricing/)."
-    },
-    {
-      "id": "midi-vs-sheet-music",
-      "title": "MIDI and sheet music answer different questions",
-      "body": "A MIDI file is not a recording and not a page. It is a list of note events — which pitch starts when, how long it lasts, how hard it is struck — which is why the same file plays as a piano in one app and a string section in another. Sheet music, by contrast, is instructions for a human performer: dynamics, fingering, phrasing. A sheet music to MIDI conversion keeps that second group out of the file by design, which is why the two formats travel together in every full export."
     },
     {
       "id": "sheet-music-to-midi-checklist",
@@ -351,6 +346,11 @@
           "body": "Open the MusicXML export and compare one suspect measure against the printed sheet music."
         }
       ]
+    },
+    {
+      "id": "midi-vs-sheet-music",
+      "title": "MIDI and sheet music answer different questions",
+      "body": "A MIDI file is not a recording and not a page. It is a list of note events — which pitch starts when, how long it lasts, how hard it is struck — which is why the same file plays as a piano in one app and a string section in another. Sheet music, by contrast, is instructions for a human performer: dynamics, fingering, phrasing. A sheet music to MIDI conversion keeps that second group out of the file by design, which is why the two formats travel together in every full export."
     },
     {
       "id": "closing",
