@@ -9,6 +9,7 @@ import {
   type Detection, type PitchedNote,
 } from "@/lib/sheet-engine";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { inspectTaskFile } from "@/lib/shipsite-file-check";
 
 type Tab = "preview" | "export" | "abc";
 
@@ -175,12 +176,15 @@ function StaffSvg({ notes, staves, width, height, detected }: {
 
 /* ---- One shared read: file → canvas → detection ---- */
 
-async function readPage(file: File, setStage: (s: string) => void): Promise<Detection> {
+async function readPage(file: File, setStage: (s: string) => void, signal?: AbortSignal): Promise<Detection> {
   setStage("staff");
   await new Promise((r) => setTimeout(r, 30));
+  signal?.throwIfAborted();
   const cv = await fileToCanvas(file);
+  signal?.throwIfAborted();
   setStage("heads");
   await new Promise((r) => setTimeout(r, 30));
+  signal?.throwIfAborted();
   const det = detectNotes(cv);
   setStage("build");
   return det;
@@ -192,6 +196,54 @@ type ReadState =
   | { phase: "working"; file: File; stage: string }
   | { phase: "done"; detection: Detection; file: File }
   | { phase: "error"; file: File; code: string; message: string };
+
+const PREVIEW_ACCEPT = "application/pdf,image/png,image/jpeg";
+
+/** One native picker for the visible action and one delivery path for drops. */
+function PreviewPicker({ t, onFile }: { t: UiStrings; onFile: (file: File) => void }) {
+  const picker = useRef<HTMLInputElement>(null);
+  const [over, setOver] = useState(false);
+
+  useEffect(() => {
+    // A static page can accept a file before React attaches its handlers.
+    // Re-enter the normal change/check path only for an unconsumed selection.
+    const input = picker.current;
+    if (input?.files?.length && !("shipsiteFileReady" in input)) {
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }, []);
+
+  return (
+    <div className={`ss-drop smt-preview-drop${over ? " is-over" : ""}`}
+      onDragOver={(e) => { e.preventDefault(); setOver(true); }}
+      onDragLeave={(e) => {
+        if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget)) setOver(false);
+      }}
+      onDrop={(e) => {
+        e.preventDefault();
+        setOver(false);
+        const file = e.dataTransfer.files[0];
+        if (file) onFile(file);
+      }}>
+      <p className="smt-drop-word">{t.dropHere}</p>
+      <p className="smt-drop-hint" id="preview-file-hint">{t.dropHint}</p>
+      <label className="ss-file ss-secondary smt-preview-picker" htmlFor="preview-file">
+        {t.chooseFile}
+        <input ref={picker} id="preview-file" type="file" accept={PREVIEW_ACCEPT}
+          data-tool-input="score" className="smt-preview-input" aria-label={t.chooseFile}
+          aria-describedby="preview-file-hint"
+          onChange={(e) => {
+            const file = e.currentTarget.files?.[0];
+            if (!file) return;
+            // Keep the File in React, not the picker value. Cancelling is a no-op,
+            // and selecting the same file again produces a fresh change event.
+            e.currentTarget.value = "";
+            onFile(file);
+          }} />
+      </label>
+    </div>
+  );
+}
 
 export default function ConverterTool({ strings: t, initialTab = "preview", onlyTabs }: {
   strings: UiStrings;
@@ -219,26 +271,89 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
     void label;
   }, []);
 
-  const [preview, setPreview] = useState<ReadState>({ phase: "empty" });
+  const [preview, setPreview] = useState<ReadState | { phase: "checking"; file: File }>({ phase: "empty" });
   const [previewBpm] = useState(120);
   const previewNotes = preview.phase === "done" ? preview.detection.notes : [];
+  const previewRequest = useRef<AbortController | null>(null);
+  const sampleRequest = useRef<AbortController | null>(null);
+  const [sampleStatus, setSampleStatus] = useState<"idle" | "loading" | "error">("idle");
 
-  const runPreview = useCallback(async (file: File) => {
+  useEffect(() => () => {
+    previewRequest.current?.abort();
+    sampleRequest.current?.abort();
+  }, []);
+
+  async function runPreview(file: File, mode: "select" | "read" = "read") {
+    // A new selection supersedes an old read. Repeated action clicks do not.
+    if (mode === "read" && previewRequest.current) return;
+    sampleRequest.current?.abort();
+    sampleRequest.current = null;
+    setSampleStatus("idle");
+    previewRequest.current?.abort();
+    const request = new AbortController();
+    previewRequest.current = request;
+    const { signal } = request;
     player.current?.stop();
-    setPreview({ phase: "working", file, stage: "staff" });
+    if (mode === "select") {
+      setTab("preview");
+      setPreview({ phase: "checking", file });
+    } else {
+      setPreview({ phase: "working", file, stage: "staff" });
+    }
     try {
-      const det = await readPage(file, (stage) => setPreview((s) => (s.phase === "working" ? { ...s, stage } : s)));
+      const alreadyChecked = (preview.phase === "ready" || preview.phase === "done") && preview.file === file;
+      if (mode === "select" || !alreadyChecked) {
+        const check = await inspectTaskFile(file, { accept: PREVIEW_ACCEPT });
+        if (signal.aborted) return;
+        if (check.issue) {
+          setPreview({ phase: "error", file, code: check.issue, message: check.issue === "format" ? t.errRead : check.detail });
+          return;
+        }
+      }
+      // An inconclusive preflight is not a rejection: the existing reader
+      // decides whether it can actually decode and recognize the page.
+      if (mode === "select") {
+        setPreview({ phase: "ready", file });
+        return;
+      }
+      const det = await readPage(file, (stage) => {
+        if (!signal.aborted) setPreview((s) => s.phase === "working" && s.file === file ? { ...s, stage } : s);
+      }, signal);
+      if (signal.aborted) return;
       if (!det.notes.length) {
         setPreview({ phase: "error", file, code: "no_notes", message: t.errNoMusic });
         return;
       }
       setPreview({ phase: "done", detection: det, file });
     } catch (err) {
+      if (signal.aborted) return;
       const code = err instanceof SheetReadError ? err.code : "unreadable";
-      const message = code === "no_staff" || code === "no_notes" ? t.errNoMusic : t.errRead;
+      const message = code === "no_staff" || code === "no_notes" ? t.errNoMusic
+        : err instanceof SheetReadError && err.code === "no_page_image" ? err.message : t.errRead;
       setPreview({ phase: "error", file, code, message });
+    } finally {
+      if (previewRequest.current === request) previewRequest.current = null;
     }
-  }, [t]);
+  }
+
+  async function trySample() {
+    if (previewRequest.current || sampleRequest.current) return;
+    const request = new AbortController();
+    sampleRequest.current = request;
+    setSampleStatus("loading");
+    try {
+      const response = await fetch("/samples/sample-score.png", { signal: request.signal });
+      if (!response.ok) throw new Error("sample_unavailable");
+      const blob = await response.blob();
+      if (request.signal.aborted) return;
+      sampleRequest.current = null;
+      void runPreview(new File([blob], "sample-score.png", { type: "image/png" }));
+    } catch {
+      if (!request.signal.aborted) setSampleStatus("error");
+    } finally {
+      if (sampleRequest.current === request) sampleRequest.current = null;
+    }
+  }
 
   const previewDownload = useMemo(() => {
     if (preview.phase !== "done") return null;
@@ -381,22 +496,23 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
           error={preview.phase === "error" ? preview.code : undefined}
           input={
             <>
-              {fileInput((f) => setPreview({ phase: "ready", file: f }), "application/pdf,image/png,image/jpeg", "preview-file", "score")}
-              {fileName(preview.phase !== "empty" && preview.phase !== "working" ? preview.file : null)}
+              <PreviewPicker t={t} onFile={(file) => { void runPreview(file, "select"); }} />
+              {fileName(preview.phase === "ready" || preview.phase === "done" ? preview.file : null)}
+              {preview.phase === "checking" ? <p className="smt-hint" role="status">{t.working}</p> : null}
               {preview.phase === "working" ? stageLine(preview.stage) : null}
-              {preview.phase === "empty" ? null : (
-                <PrimaryAction className="primary" data-jtbd-action="read-page"
-                  aria-disabled={preview.phase === "working" ? "true" : undefined}
-                  onClick={() => { if (preview.phase !== "working" && "file" in preview) void runPreview(preview.file); }}>
-                  {preview.phase === "working" ? t.working : t.previewAction}
-                </PrimaryAction>
-              )}
               {preview.phase === "error" ? (
                 <div className="smt-error" role="alert" data-error={preview.code} data-tool-error={preview.message}>
                   <p>{preview.message}</p>
-                  <button type="button" className="ss-secondary" onClick={() => setPreview({ phase: "empty" })}>{t.retry}</button>
                 </div>
               ) : null}
+              {preview.phase === "empty" || preview.phase === "checking" ? null : (
+                <PrimaryAction className="primary" data-jtbd-action="read-page"
+                  aria-disabled={preview.phase === "working" ? "true" : undefined}
+                  aria-busy={preview.phase === "working"}
+                  onClick={() => { if (preview.phase !== "working") void runPreview(preview.file); }}>
+                  {preview.phase === "working" ? t.working : preview.phase === "error" ? t.retry : t.previewAction}
+                </PrimaryAction>
+              )}
             </>
           }
           result={preview.phase === "done" ? (
@@ -420,11 +536,11 @@ export default function ConverterTool({ strings: t, initialTab = "preview", only
           ) : preview.phase === "working" ? null : null}
         >
           <div className="smt-sample" data-shipsite-sample>
-            <button type="button" className="ss-quiet" onClick={() => {
-              fetch("/samples/sample-score.png")
-                .then((r) => r.blob())
-                .then((b) => runPreview(new File([b], "sample-score.png", { type: "image/png" })));
-            }}>{t.trySample}</button>
+            {sampleStatus === "error" ? <span role="alert">{t.errRead}</span> : null}
+            <button type="button" className="ss-quiet"
+              disabled={sampleStatus === "loading" || preview.phase === "checking" || preview.phase === "working"}
+              aria-busy={sampleStatus === "loading"}
+              onClick={() => { void trySample(); }}>{t.trySample}</button>
           </div>
         </ToolFrame>
       </div>
