@@ -116,3 +116,31 @@ ol.smt-points > li { padding-left: 1.75em; }
    the next action takes the emphasis once a file is selected */
 .ss-hero-tool .ss-drop > .ss-file { border: 0; background: var(--accent, CanvasText); color: var(--on-accent, Canvas); }
 .ss-hero-tool .ss-drop > .ss-file:where(:hover, :focus-visible) { border-color: transparent; filter: brightness(1.06); }
+
+/* The visible preview action is the native picker's hit area, even before hydration. */
+.smt-converter .smt-preview-drop > .smt-preview-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 48px;
+  padding-inline: 1.25rem;
+  max-inline-size: 100%;
+  cursor: pointer;
+  overflow: hidden;
+}
+.smt-converter .smt-preview-picker > .smt-preview-input {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.smt-converter .smt-preview-picker:focus-within {
+  outline: 3px solid var(--brass, currentColor);
+  outline-offset: 3px;
+}
